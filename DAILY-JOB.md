@@ -185,3 +185,7 @@ Lines up to 17 were scheduled in Metricool. 2026-10-25 ~10:42: all still-pending
 - 2026-12-24 16:00: 124 Love Is A Savings Jar #32 (relationship, winner format, 18 s), sent to Telegram (msg 143)
 - 2026-12-25 18:00: 125 The Door (relationship, format 2 one-sided love, he loves, 28 s), sent to Telegram (msg 144)
 - 2026-12-26 18:00: 126 School Gate (relationship, viral remake 1.35M, 20 s), sent to Telegram (msg 145)
+- 2026-12-27 16:00: 127 Love Is A Sandcastle #33 (relationship, winner format, 18 s), sent to Telegram (msg 146)
+- 2026-12-28 16:00: 128 Love Is A Swing #34 (relationship, winner format, 18 s), sent to Telegram (msg 147)
+- 2026-12-29 18:00: 129 The Scarf (relationship, format 2 one-sided love, she loves, 29 s), sent to Telegram (msg 148)
+- 2026-12-30 18:00: 130 I've Got You (relationship, viral remake 3.81M, 20 s), sent to Telegram (msg 149)

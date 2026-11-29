@@ -124,3 +124,10 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Next run: LOVE IS A #33 + #34, one-sided "she loves", a new viral remake (search again). Slots after Sa 26.12 18:00.
 - 2026-11-28: User: "Schick die Videos hier erst mal" → 123-126 + captions sent in the chat. Telegram still pending (no token).
 - 2026-11-29: Telegram token back (user gave it, kept only in ~/.stickman/telegram.json, not in the repo). 123-126 sent to Telegram (msgs 142-145).
+
+## 2026-11-29 run 22 ("generiere")
+- 127 Sandcastle #33, 128 Swing #34 (winner format), 129 The Scarf (one-sided, she loves), 130 I've Got You (remake, Aesthetic Asmr 3.81M). Telegram msgs 146-149, slots 27.12-30.12.
+- yt-dlp search works again (flat search results with view counts). Filter that worked: sp=CAMSBggFEAEYAQ%3D%3D (by views, this year, video, under 4 min). Single watch pages still fail (proxy blocks www.google.com), so likes/date not readable.
+- Swing: pendulum angle = amp(t)·sin(ωt), pushes at the back end (pushK = max(0,-sin)^6); role swap in the top panel hidden with a short black blink.
+- Kit name clash: don't use SX (kit constant) – renamed to SHX.
+- Next run: LOVE IS A #35 + #36, one-sided "he loves", new viral remake. Slots after Mi 30.12 18:00.
