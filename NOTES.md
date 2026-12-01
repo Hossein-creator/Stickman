@@ -131,3 +131,10 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Swing: pendulum angle = amp(t)·sin(ωt), pushes at the back end (pushK = max(0,-sin)^6); role swap in the top panel hidden with a short black blink.
 - Kit name clash: don't use SX (kit constant) – renamed to SHX.
 - Next run: LOVE IS A #35 + #36, one-sided "he loves", new viral remake. Slots after Mi 30.12 18:00.
+
+## 2026-12-01 run 23 ("generiere")
+- 131 Lantern #35, 132 Sink #36 (winner format), 133 The Last Slice (one-sided, he loves), 134 She Walked (remake, Happily 2.1M). Telegram msgs 150-153, slots 31.12-03.01.
+- Counter scenes: kit arms (64+60) can't reach a counter at y 600 from standing; use counter top ~FL-165 (535) and keep props within ~120 px of the shoulder. Scale the whole panel content (group scale 1.4 around the counter) so figures read big.
+- Pizza lid / anything standing up between two figures: put it in a layer BEFORE the figures (insertBefore figG) so arms stay visible.
+- Bride: skirt path from hip + veil path from head, drawn before the figure.
+- Next run: LOVE IS A #37 + #38, one-sided "she loves", new viral remake (backup: OnaMyst tiny couple argument 1.95M). Slots after So 03.01 18:00.

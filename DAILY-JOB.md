@@ -189,3 +189,7 @@ Lines up to 17 were scheduled in Metricool. 2026-10-25 ~10:42: all still-pending
 - 2026-12-28 16:00: 128 Love Is A Swing #34 (relationship, winner format, 18 s), sent to Telegram (msg 147)
 - 2026-12-29 18:00: 129 The Scarf (relationship, format 2 one-sided love, she loves, 29 s), sent to Telegram (msg 148)
 - 2026-12-30 18:00: 130 I've Got You (relationship, viral remake 3.81M, 20 s), sent to Telegram (msg 149)
+- 2026-12-31 16:00: 131 Love Is A Lantern #35 (relationship, winner format, 18 s), sent to Telegram (msg 150)
+- 2027-01-01 16:00: 132 Love Is A Sink #36 (relationship, winner format, 18 s), sent to Telegram (msg 151)
+- 2027-01-02 18:00: 133 The Last Slice (relationship, format 2 one-sided love, he loves, 30 s), sent to Telegram (msg 152)
+- 2027-01-03 18:00: 134 She Walked (relationship, viral remake 2.1M, 21 s), sent to Telegram (msg 153)
