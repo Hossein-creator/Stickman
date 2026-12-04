@@ -138,3 +138,12 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Pizza lid / anything standing up between two figures: put it in a layer BEFORE the figures (insertBefore figG) so arms stay visible.
 - Bride: skirt path from hip + veil path from head, drawn before the figure.
 - Next run: LOVE IS A #37 + #38, one-sided "she loves", new viral remake (backup: OnaMyst tiny couple argument 1.95M). Slots after So 03.01 18:00.
+
+## 2026-12-04 run 24 ("generieren")
+- 135 Bed #37, 136 Photo #38 (winner format), 137 The Lunch Bag (one-sided, she loves), 138 One Gesture (remake, ATN Bangla 2.13M divorce reunion). Telegram msgs 154-157, slots 04.01-07.01.
+- Kit name clash again: BTOP is a kit constant (renamed to BENCHT). Known clashes: SX, BTOP, BX0, BX1, TOPF, FL.
+- Sitting on a bed: mattress top must be ≤ FL-125 so a sitting hip still reaches the floor with the feet (LEG 154).
+- Sliding figures: when standOn x moves, add a quick gait (feet ±24 px with sin) while moving (gaitAt in 138).
+- Held cards/notes: hold them at chest height (stand-70), not stand-110, or they cover the head.
+- Draw props that should be under a CTA card (gavel) before it, or fade them out at the CTA.
+- Next run: LOVE IS A #39 + #40, one-sided "he loves", new viral remake (backup: OnaMyst tiny couple argument 1.95M, Suraj & Yashi 3.98M). Slots after Do 07.01 18:00.

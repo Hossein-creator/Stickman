@@ -193,3 +193,7 @@ Lines up to 17 were scheduled in Metricool. 2026-10-25 ~10:42: all still-pending
 - 2027-01-01 16:00: 132 Love Is A Sink #36 (relationship, winner format, 18 s), sent to Telegram (msg 151)
 - 2027-01-02 18:00: 133 The Last Slice (relationship, format 2 one-sided love, he loves, 30 s), sent to Telegram (msg 152)
 - 2027-01-03 18:00: 134 She Walked (relationship, viral remake 2.1M, 21 s), sent to Telegram (msg 153)
+- 2027-01-04 16:00: 135 Love Is A Bed #37 (relationship, winner format, 18 s), sent to Telegram (msg 154)
+- 2027-01-05 16:00: 136 Love Is A Photo #38 (relationship, winner format, 18 s), sent to Telegram (msg 155)
+- 2027-01-06 18:00: 137 The Lunch Bag (relationship, format 2 one-sided love, she loves, 29 s), sent to Telegram (msg 156)
+- 2027-01-07 18:00: 138 One Gesture (relationship, viral remake 2.13M, 21 s), sent to Telegram (msg 157)
