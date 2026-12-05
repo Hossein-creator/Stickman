@@ -147,3 +147,10 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Held cards/notes: hold them at chest height (stand-70), not stand-110, or they cover the head.
 - Draw props that should be under a CTA card (gavel) before it, or fade them out at the CTA.
 - Next run: LOVE IS A #39 + #40, one-sided "he loves", new viral remake (backup: OnaMyst tiny couple argument 1.95M, Suraj & Yashi 3.98M). Slots after Do 07.01 18:00.
+
+## 2026-12-05 run 25 ("generieren")
+- 139 Table For Two #39, 140 Picture Frame #40 (winner format), 141 The Umbrella (one-sided, he loves), 142 Dirty Proposal (remake, Taylor Black 2.78M). Telegram msgs 158-161, slots 08.01-11.01.
+- Kit name clash again: SX (renamed to GX in 141). Rain: drops in a top layer, hide the ones under an open canopy (x inside canopy, y below rim).
+- YouTube watch pages now show a bot check and web-fetch only gets the page frame, so a remake story can only be built from title + description. Note that honestly in the viral check.
+- Split screen: keep the couple next to the prop (not in front of it), or their heads cover it.
+- Next run: LOVE IS A #41 + #42, one-sided "she loves", new viral remake (backup: OnaMyst tiny couple argument 1.95M, Suraj & Yashi 3.98M). Slots after Mo 11.01 18:00.

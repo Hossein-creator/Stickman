@@ -197,3 +197,7 @@ Lines up to 17 were scheduled in Metricool. 2026-10-25 ~10:42: all still-pending
 - 2027-01-05 16:00: 136 Love Is A Photo #38 (relationship, winner format, 18 s), sent to Telegram (msg 155)
 - 2027-01-06 18:00: 137 The Lunch Bag (relationship, format 2 one-sided love, she loves, 29 s), sent to Telegram (msg 156)
 - 2027-01-07 18:00: 138 One Gesture (relationship, viral remake 2.13M, 21 s), sent to Telegram (msg 157)
+- 2027-01-08 16:00: 139 Love Is A Table For Two #39 (relationship, winner format, 18 s), sent to Telegram (msg 158)
+- 2027-01-09 16:00: 140 Love Is A Picture Frame #40 (relationship, winner format, 18 s), sent to Telegram (msg 159)
+- 2027-01-10 18:00: 141 The Umbrella (relationship, format 2 one-sided love, he loves, 29 s), sent to Telegram (msg 160)
+- 2027-01-11 18:00: 142 Dirty Proposal (relationship, viral remake 2.78M, 21 s), sent to Telegram (msg 161)
