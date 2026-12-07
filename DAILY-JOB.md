@@ -201,3 +201,7 @@ Lines up to 17 were scheduled in Metricool. 2026-10-25 ~10:42: all still-pending
 - 2027-01-09 16:00: 140 Love Is A Picture Frame #40 (relationship, winner format, 18 s), sent to Telegram (msg 159)
 - 2027-01-10 18:00: 141 The Umbrella (relationship, format 2 one-sided love, he loves, 29 s), sent to Telegram (msg 160)
 - 2027-01-11 18:00: 142 Dirty Proposal (relationship, viral remake 2.78M, 21 s), sent to Telegram (msg 161)
+- 2027-01-12 16:00: 143 Love Is A Seesaw #41 (relationship, winner format, 18 s), sent to Telegram (msg 162)
+- 2027-01-13 16:00: 144 Love Is A Puzzle #42 (relationship, winner format, 18 s), sent to Telegram (msg 163)
+- 2027-01-14 18:00: 145 The Porch Light (relationship, format 2 one-sided love, she loves, 29 s), sent to Telegram (msg 164)
+- 2027-01-15 18:00: 146 Her Empty Chair (relationship, viral remake 3.6M, 21 s), sent to Telegram (msg 165)

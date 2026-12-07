@@ -154,3 +154,11 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - YouTube watch pages now show a bot check and web-fetch only gets the page frame, so a remake story can only be built from title + description. Note that honestly in the viral check.
 - Split screen: keep the couple next to the prop (not in front of it), or their heads cover it.
 - Next run: LOVE IS A #41 + #42, one-sided "she loves", new viral remake (backup: OnaMyst tiny couple argument 1.95M, Suraj & Yashi 3.98M). Slots after Mo 11.01 18:00.
+
+## 2026-12-07 run 26 ("generieren")
+- 143 Seesaw #41, 144 Puzzle #42 (winner format), 145 The Porch Light (one-sided, she loves), 146 Her Empty Chair (remake, Golden Voices 3.6M). Telegram msgs 162-165, slots 12.01-15.01.
+- Kit name clash in sfx: `thump` is a kit sound helper (renamed to thud).
+- Don't `rm` with a glob on a copied folder path (safety check blocks it); the renders folder of a fresh build is empty anyway.
+- Seesaw: rotate the plank around the pivot, compute seat/handle points with the same rotation (PT helper in 143) and pin the riders' hips + hands to them.
+- Split-screen puzzle: clip a heart path into 4 quadrant pieces (clipPath per panel + piece); the missing piece should be a top lobe so the gap reads.
+- Next run: LOVE IS A #43 + #44, one-sided "he loves", new viral remake (backup: OnaMyst tiny couple argument 1.95M, Suraj & Yashi 3.98M, Nightfall Drama train station 4.1M). Slots after Fr 15.01 18:00.
