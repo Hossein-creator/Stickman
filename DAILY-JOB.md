@@ -205,3 +205,7 @@ Lines up to 17 were scheduled in Metricool. 2026-10-25 ~10:42: all still-pending
 - 2027-01-13 16:00: 144 Love Is A Puzzle #42 (relationship, winner format, 18 s), sent to Telegram (msg 163)
 - 2027-01-14 18:00: 145 The Porch Light (relationship, format 2 one-sided love, she loves, 29 s), sent to Telegram (msg 164)
 - 2027-01-15 18:00: 146 Her Empty Chair (relationship, viral remake 3.6M, 21 s), sent to Telegram (msg 165)
+- 2027-01-16 16:00: 147 Love Is A Birthday Cake #43 (relationship, winner format, 18 s), sent to Telegram (msg 166)
+- 2027-01-17 16:00: 148 Love Is A Jacket #44 (relationship, winner format, 18 s), sent to Telegram (msg 167)
+- 2027-01-18 18:00: 149 Two Cups (relationship, format 2 one-sided love, he loves, 29 s), sent to Telegram (msg 168)
+- 2027-01-19 18:00: 150 Came Home Early (relationship, viral remake 5.83M, 21 s), sent to Telegram (msg 169)

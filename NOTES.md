@@ -162,3 +162,12 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Seesaw: rotate the plank around the pivot, compute seat/handle points with the same rotation (PT helper in 143) and pin the riders' hips + hands to them.
 - Split-screen puzzle: clip a heart path into 4 quadrant pieces (clipPath per panel + piece); the missing piece should be a top lobe so the gap reads.
 - Next run: LOVE IS A #43 + #44, one-sided "he loves", new viral remake (backup: OnaMyst tiny couple argument 1.95M, Suraj & Yashi 3.98M, Nightfall Drama train station 4.1M). Slots after Fr 15.01 18:00.
+
+## 2026-12-08 run 27 ("generieren")
+- 147 Birthday Cake #43, 148 Jacket #44 (winner format), 149 Two Cups (one-sided, he loves), 150 Came Home Early (remake, Asher Uncovers 5.83M). Telegram msgs 166-169, slots 16.01-19.01.
+- Candles: flame = teardrop path + fireGlow circle, flicker by scaling with two sines; melt = shrink the candle rect height over time + a growing wax drip ellipse; smoke puffs rise after a flame goes out.
+- Jacket over two figures: one path between two shoulder points (shoulder = hip + 116 along hip→head), so it can sit on one figure or stretch over both; drawn after the figures.
+- World kitchen scenes: counter/island top at FL-200 so a standing figure reaches mugs ~80-150 px away; keep two seated figures ≥250 px apart or their reaching arms cover each other.
+- Yellow "tomorrow"/moral text vanishes on a lit window: put it on a dark part of the frame (bottom at 1770 px in 150).
+- rr.sh snap with >9 frames writes contact-sheet-1/-2.jpg instead of contact-sheet.jpg.
+- Next run: LOVE IS A #45 + #46, one-sided "she loves", new viral remake (backup: Nightfall Drama train station 4.1M, Suraj & Yashi 3.98M, UDY loyalty test 2.2M). Slots after Di 19.01 18:00.
