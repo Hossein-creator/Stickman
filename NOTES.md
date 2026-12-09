@@ -171,3 +171,12 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Yellow "tomorrow"/moral text vanishes on a lit window: put it on a dark part of the frame (bottom at 1770 px in 150).
 - rr.sh snap with >9 frames writes contact-sheet-1/-2.jpg instead of contact-sheet.jpg.
 - Next run: LOVE IS A #45 + #46, one-sided "she loves", new viral remake (backup: Nightfall Drama train station 4.1M, Suraj & Yashi 3.98M, UDY loyalty test 2.2M). Slots after Di 19.01 18:00.
+
+## 2026-12-09 run 28 ("generieren")
+- 151 Plant #45, 152 Campfire #46 (winner format), 153 Goodnight (one-sided, she loves), 154 The Train Station (remake, Nightfall Drama 4.46M). Telegram msgs 170-173, slots 20.01-23.01.
+- Plant: stem = quadratic curve with height H + wilt w (tip droops), leaves placed with qAt/qAng along it; watering can = group at the hand with scale(f,1) rotate(tilt), spout tip computed with the same rotation for the water drops.
+- Campfire: 3 layered flame paths scaled by F + flicker, glow radius grows with F; sticks are tossed on an arc into the fire (stickAt in 152). Seated figures can't reach the floor: grab targets ~G-74.
+- Chat bubbles (153): pop over the sender's phone, fly on an arc to the other phone; "SEEN"/"DELIVERED" as small grey text next to her phone. World camera z 1.85 for two seated figures (1.45 was too small).
+- Train (154): door panels in trainG while he walks in, moved to frontG when they close (so they cover him); his figure gets translate(trainX) while riding away.
+- Kit name clash again: SX (renamed to GX in 154). buzz() in sfx is a FAIL buzz (t, gain) only – use a low tone for phone vibration.
+- Next run: LOVE IS A #47 + #48, one-sided "he loves", new viral remake (backup: Suraj & Yashi 3.98M, UDY loyalty test 2.2M, Hindi AI Kahaniya "husband leaves wife and 3 children, 15 years later" 1.77M). Slots after Sa 23.01 18:00.

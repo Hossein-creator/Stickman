@@ -209,3 +209,7 @@ Lines up to 17 were scheduled in Metricool. 2026-10-25 ~10:42: all still-pending
 - 2027-01-17 16:00: 148 Love Is A Jacket #44 (relationship, winner format, 18 s), sent to Telegram (msg 167)
 - 2027-01-18 18:00: 149 Two Cups (relationship, format 2 one-sided love, he loves, 29 s), sent to Telegram (msg 168)
 - 2027-01-19 18:00: 150 Came Home Early (relationship, viral remake 5.83M, 21 s), sent to Telegram (msg 169)
+- 2027-01-20 16:00: 151 Love Is A Plant #45 (relationship, winner format, 18 s), sent to Telegram (msg 170)
+- 2027-01-21 16:00: 152 Love Is A Campfire #46 (relationship, winner format, 18 s), sent to Telegram (msg 171)
+- 2027-01-22 18:00: 153 Goodnight (relationship, format 2 one-sided love, she loves, 29 s), sent to Telegram (msg 172)
+- 2027-01-23 18:00: 154 The Train Station (relationship, viral remake 4.46M, 21 s), sent to Telegram (msg 173)
