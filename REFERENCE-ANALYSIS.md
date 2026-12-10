@@ -1,5 +1,16 @@
 # New Instagram account — reference style (10 example reels)
 
+## 🚨 NEW RULES 2026-12-10 (user: "ja mach das", after the analysis of 1.-10.12.). These OVERRIDE everything below where they conflict.
+Why: views -84 % (TT) / -93 % (IG). The hits were imbalance stories with an ACTIVE taker (124 Savings Jar "putting in or taking out" 337k IG, 119 Hammock "holding your end" 101k, 123 Couch 42k, 127 Sandcastle wave, 144 Puzzle "last piece" 33.5k TT). December was soft "together" stories, always the same passive villain (on the phone), same 18 s template, conflict only at ~4-5 s, follow zoom = last 30 % of the video, question "Who … for you?" got 0-7 comments.
+1. **Mix per run (4 reels, all relationship):** 1 **sequel of a hit** (order: Puzzle Part 2 → Savings Jar Part 2 → Hammock Part 2 → Couch Part 2 → Sandcastle Part 2, then start over with new angles) + 2 **new LOVE IS A imbalance** reels + 1 **viral remake** (≥1M views) told in the same imbalance shape. ONE-SIDED LOVE (29 s DAY 1…365) is **on hold** until its numbers are in (153 Goodnight: 193 TT views after a few hours).
+2. **Imbalance, not "together":** the bottom panel shows one who gives everything and one who **actively takes / breaks / lets go** (takes coins out, drops his end, eats the last slice, pulls the blanket away, steps off the bridge). Not only "sits on the phone"; use the phone at most in 1 of 4 reels. The top panel stays short (the good version is only the contrast).
+3. **Conflict in frame 1:** at 0.0 s the headline is there and the bottom panel already shows the taking/letting go in motion. The first "taking" beat lands by 1.0 s.
+4. **Length 12-14 s** (all reels). Keep the calm motion speed (user 2026-11-11: never faster); get shorter by leaving beats out: one action per panel, one payoff, no walk-ins.
+5. **Follow moment ≤ 1.5 s**, inside the payoff (no long camera zoom at the end). Still a different object every reel (CTA log). End frame loops back to frame 1.
+6. **Caption question = either-or, answered with one word or number:** "Are you the one carrying or the one sitting? 1 or 2?" style. Never "Who … for you? 👇" again.
+7. **Two captions per reel** in the caption file: `INSTAGRAM:` block (with "Follow @silent.stickman …") and `TIKTOK:` block (no @handle; "Follow for part 2" / "Follow for #N+1"), plus a `YOUTUBE SHORT TITLE:` line ("Love is a … #N #love #relationship").
+8. **Posting:** 1 reel per day at **10:00 (Berlin)**, no gaps, never 2 a day. Every reel also goes up as a YouTube Short.
+
 ## 📊 STATS 2026-11-10 (user's analysis: 47 TikToks + 46 IG reels, https://claude.ai/artifact/MxJf1BA9dey8ZwQGfvZJW2)
 - Totals: TikTok 5.54M views → 7,804 followers (1.4 per 1k views); Instagram 11.69M views → 3,931 followers (0.34 per 1k).
 - **LOVE IS A ___ is the engine:** TT median 333k (6/9 hits ≥40k), IG median 259k, shared by 1.4 % of viewers. Emotional scenes median ~5-10k, tag memes 1.7k (0 hits on TT), motivation 2.2k (0 hits).

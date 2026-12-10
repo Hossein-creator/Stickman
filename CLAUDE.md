@@ -12,7 +12,7 @@ User, 2026-10-27: "diese repo ist deine ordner du speicherst und notierst nichts
 - Never commit secrets (tokens, passwords). They stay out of the repo (see `.gitignore`).
 
 ## "generiere"
-When the user writes "generiere": run `GENERATE.md` (find viral videos with `ig-viral`, check virality first, remake them one to one in our style, **only relationship**: user 2026-10-30 "die relationships videos explodieren gerade bleibe in diese nische").
+When the user writes "generiere": run `GENERATE.md` (find viral videos with `ig-viral`, check virality first, remake them one to one in our style, **only relationship**: user 2026-10-30 "die relationships videos explodieren gerade bleibe in diese nische"). Since 2026-12-10 the newest rules are in `REFERENCE-ANALYSIS.md` → "NEW RULES 2026-12-10" (imbalance stories, sequels of hits, 12-14 s, conflict in frame 1, short follow moment, either-or question, TikTok caption without @handle, post 10:00 daily).
 
 ## When a video is finished
 User, 2026-10-27: "wenn du mit dem video fertig bist schickst du mir nur das video mit passende und virale hashtags und caption auf telegram hier sagst du nur das video wurde erstellt."
