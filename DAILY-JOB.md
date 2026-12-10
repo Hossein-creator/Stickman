@@ -213,3 +213,7 @@ Lines up to 17 were scheduled in Metricool. 2026-10-25 ~10:42: all still-pending
 - 2027-01-21 16:00: 152 Love Is A Campfire #46 (relationship, winner format, 18 s), sent to Telegram (msg 171)
 - 2027-01-22 18:00: 153 Goodnight (relationship, format 2 one-sided love, she loves, 29 s), sent to Telegram (msg 172)
 - 2027-01-23 18:00: 154 The Train Station (relationship, viral remake 4.46M, 21 s), sent to Telegram (msg 173)
+- 2027-01-24 10:00: 155 Love Is A Puzzle Part 2 (relationship, sequel of hit 144, new rules, 13 s), sent to Telegram (msg 174)
+- 2027-01-25 10:00: 156 Love Is A Tower #47 (relationship, imbalance, 13 s), sent to Telegram (msg 175)
+- 2027-01-26 10:00: 157 Love Is A Glass #48 (relationship, imbalance, 13 s), sent to Telegram (msg 176)
+- 2027-01-27 10:00: 158 Go If You Want (relationship, viral remake 2.28M, imbalance shape, 13 s), sent to Telegram (msg 177)

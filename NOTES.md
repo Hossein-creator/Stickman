@@ -188,3 +188,10 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Fixes (to apply when the user agrees): imbalance/active taking in every 2nd reel + sequels of the 4 hits (puzzle first), conflict visible in frame 1, 12-14 s, follow moment ≤ 1.5 s, either-or comment question ("1 or 2?"), no "Follow @silent.stickman" in TikTok captions, post daily ~10:00, no gaps, upload every reel as a YouTube Short, 29 s one-sided format on hold.
 - Research: IG top signals = watch time, likes per reach, sends per reach (sends most for non-followers); TikTok weighs completion + rewatch and avoids showing too much repetitive content in a row (secondhand sources).
 - 2026-12-10 user: "ja mach das" → rules written into REFERENCE-ANALYSIS.md ("NEW RULES 2026-12-10"), GENERATE.md and CLAUDE.md. Next run: Puzzle Part 2 (sequel of 144) + 2 new LOVE IS A imbalance reels (#47, #48) + 1 viral remake in the imbalance shape, all 12-14 s, slots daily 10:00 from So 24.01.
+
+## 2026-12-10 run 29 ("generieren", first run under the NEW RULES 2026-12-10)
+- Mix as planned: 1 sequel (155 Puzzle Part 2), 2 new imbalance LOVE IS A (156 Tower #47, 157 Glass #48), 1 viral remake (158 Go If You Want ← Nightfall Drama 2.28M).
+- All 13 s, headline conflict typed from 0.05 s, taking beat at 0.2-0.5 s, follow moment 1.2 s inside the payoff, no end zoom, either-or captions with INSTAGRAM / TIKTOK / YOUTUBE SHORT TITLE blocks. Phone villain in 0 of 4. Takers: he (155, 158), she (156, 157).
+- Slots: So 24.01., Mo 25.01., Di 26.01., Mi 27.01., all 10:00 (Telegram msgs 174-177). Next slot Do 28.01. 10:00.
+- Build notes: 156/157/158 reuse the 155 kitchen template (one makePanel, sitPose, reachTo); kit sfx already has `wood` (renamed to wtap). New folder needs assets/fonts copied, else ERR_FILE_NOT_FOUND. 158 = single big panel (PK 0.85, Y0 650) + DAY counter under the panel; wall slice right of the door hides her once she is outside.
+- Next run: sequel = Savings Jar Part 2; LOVE IS A #49 + #50 (imbalance); remake candidates in viral/2026-12-10-check.md.
