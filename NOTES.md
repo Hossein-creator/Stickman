@@ -180,3 +180,10 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Train (154): door panels in trainG while he walks in, moved to frontG when they close (so they cover him); his figure gets translate(trainX) while riding away.
 - Kit name clash again: SX (renamed to GX in 154). buzz() in sfx is a FAIL buzz (t, gain) only – use a low tone for phone vibration.
 - Next run: LOVE IS A #47 + #48, one-sided "he loves", new viral remake (backup: Suraj & Yashi 3.98M, UDY loyalty test 2.2M, Hindi AI Kahaniya "husband leaves wife and 3 children, 15 years later" 1.77M). Slots after Sa 23.01 18:00.
+
+## 2026-12-10 analysis 1.-10.12. (user PDF "Silent Stickman Analyse Dez 2026")
+- Views down 84 % (TikTok 53.5k vs 344k) / 93 % (IG 39k vs 528k) vs 21.-30.11. Partly missing outliers, but the median also fell (TT 2,951 → 2,043, IG 4,512 → 2,944).
+- Only hit: "Who holds your last piece?" (144 Puzzle) 33.5k TT, share rate 1.3 %. November hits were imbalance stories: 124 Savings Jar ("putting in or taking out", 337k IG / 234k TT), "holding your end", 123 Couch, 127 Sandcastle wave.
+- Diagnosis: December = soft "together" stories + the same passive villain every time (partner on the phone), same 18 s template, same "Who … for you? 👇" question (0-7 comments). Conflict only starts ~4-5 s in; the follow zoom takes the last ~5.4 s of 18 s (30 % of the video after the story ends). Share rate 0.3-1.0 % (reach follows shares, r 0.73).
+- Fixes (to apply when the user agrees): imbalance/active taking in every 2nd reel + sequels of the 4 hits (puzzle first), conflict visible in frame 1, 12-14 s, follow moment ≤ 1.5 s, either-or comment question ("1 or 2?"), no "Follow @silent.stickman" in TikTok captions, post daily ~10:00, no gaps, upload every reel as a YouTube Short, 29 s one-sided format on hold.
+- Research: IG top signals = watch time, likes per reach, sends per reach (sends most for non-followers); TikTok weighs completion + rewatch and avoids showing too much repetitive content in a row (secondhand sources).
