@@ -217,3 +217,4 @@ Lines up to 17 were scheduled in Metricool. 2026-10-25 ~10:42: all still-pending
 - 2027-01-25 10:00: 156 Love Is A Tower #47 (relationship, imbalance, 13 s), sent to Telegram (msg 175)
 - 2027-01-26 10:00: 157 Love Is A Glass #48 (relationship, imbalance, 13 s), sent to Telegram (msg 176)
 - 2027-01-27 10:00: 158 Go If You Want (relationship, viral remake 2.28M, imbalance shape, 13 s), sent to Telegram (msg 177)
+- 2027-01-28 10:00: 159 Go If You Want: The Full Story (relationship, LONG FORMAT 82 s, expansion of 158), sent to Telegram (msg 178)
