@@ -201,3 +201,8 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Why over 1 minute helps: TikTok Creator Rewards only count videos >1 min; long stories also raise total watch time if every act has a new cut/label/beat.
 - Render takes ~15–20 min for 82 s (run it in the background).
 - Next long ones: full stories of other hits (Puzzle 144/155 → "the whole puzzle story", Train Station 154, Came Home Early 150).
+
+## 2026-12-11 idea: long videos (1 min+) with Google Flow, short ones with Hyperframes
+- User asked if that makes sense. My answer: yes, only if Flow keeps the exact Silent Stickman look (black frame, white stickmen, no realism); headline/labels/bubbles get laid over afterwards with Hyperframes (Veo text is unreliable, clips are ~8 s, characters drift between clips, AI label on TT/IG).
+- The drop in the 1.-10.12. analysis came from repetition (template, villain, late conflict), not from animation quality (only hit Puzzle was simple Hyperframes), so Flow is not the fix by itself.
+- Plan: test 2-3 Flow long videos vs. Hyperframes long videos (like 159), compare watch time, completion, follows after 7 days. Flow is run by the user (no access from here).
