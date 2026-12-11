@@ -195,3 +195,9 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Slots: So 24.01., Mo 25.01., Di 26.01., Mi 27.01., all 10:00 (Telegram msgs 174-177). Next slot Do 28.01. 10:00.
 - Build notes: 156/157/158 reuse the 155 kitchen template (one makePanel, sitPose, reachTo); kit sfx already has `wood` (renamed to wtap). New folder needs assets/fonts copied, else ERR_FILE_NOT_FOUND. 158 = single big panel (PK 0.85, Y0 650) + DAY counter under the panel; wall slice right of the door hides her once she is outside.
 - Next run: sequel = Savings Jar Part 2; LOVE IS A #49 + #50 (imbalance); remake candidates in viral/2026-12-10-check.md.
+
+## 2026-12-11 long format (user: videos longer than 1 minute, 1:20–1:30, "in meinem style oder vielleicht viel bessere")
+- Built 159 Go If You Want: The Full Story, 82 s, 6 acts in one kitchen (template + rules in REFERENCE-ANALYSIS.md "LONG FORMAT 2026-12-11"). Sent to Telegram for Do 28.01. 10:00.
+- Why over 1 minute helps: TikTok Creator Rewards only count videos >1 min; long stories also raise total watch time if every act has a new cut/label/beat.
+- Render takes ~15–20 min for 82 s (run it in the background).
+- Next long ones: full stories of other hits (Puzzle 144/155 → "the whole puzzle story", Train Station 154, Came Home Early 150).
