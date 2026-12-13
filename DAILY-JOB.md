@@ -218,3 +218,7 @@ Lines up to 17 were scheduled in Metricool. 2026-10-25 ~10:42: all still-pending
 - 2027-01-26 10:00: 157 Love Is A Glass #48 (relationship, imbalance, 13 s), sent to Telegram (msg 176)
 - 2027-01-27 10:00: 158 Go If You Want (relationship, viral remake 2.28M, imbalance shape, 13 s), sent to Telegram (msg 177)
 - 2027-01-28 10:00: 159 Go If You Want: The Full Story (relationship, LONG FORMAT 82 s, expansion of 158), sent to Telegram (msg 178)
+- 2027-01-29 10:00: 160 Love Is A Savings Jar Part 2 (relationship, sequel of hit 124, 13 s), sent to Telegram (msg 179)
+- 2027-01-30 10:00: 161 Love Is A Scarf #49 (relationship, imbalance, 13 s), sent to Telegram (msg 180)
+- 2027-01-31 10:00: 162 Love Is A Book #50 (relationship, imbalance, 13 s), sent to Telegram (msg 181)
+- 2027-02-01 10:00: 163 The Card Bounced (relationship, viral remake 17M, imbalance shape, 13 s), sent to Telegram (msg 182)

@@ -206,3 +206,11 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - User asked if that makes sense. My answer: yes, only if Flow keeps the exact Silent Stickman look (black frame, white stickmen, no realism); headline/labels/bubbles get laid over afterwards with Hyperframes (Veo text is unreliable, clips are ~8 s, characters drift between clips, AI label on TT/IG).
 - The drop in the 1.-10.12. analysis came from repetition (template, villain, late conflict), not from animation quality (only hit Puzzle was simple Hyperframes), so Flow is not the fix by itself.
 - Plan: test 2-3 Flow long videos vs. Hyperframes long videos (like 159), compare watch time, completion, follows after 7 days. Flow is run by the user (no access from here).
+
+## 2026-12-13 run 30 ("generieren", NEW RULES 2026-12-10)
+- Mix: 1 sequel (160 Savings Jar Part 2), 2 new imbalance LOVE IS A (161 Scarf #49, 162 Book #50), 1 viral remake (163 The Card Bounced ← Nightfall Drama 17M, 13.1x).
+- All 13 s, taking beat from 0.05 s, follow moment ≤1.5 s, new CTA objects (price tag, knitted patch, bookmark ribbon, card terminal). Phone villain in 0 of 4 (163 phone = filming, not ignoring). Takers: she (160, 163), he (161, 162).
+- Slots: Fr 29.01., Sa 30.01., So 31.01., Mo 01.02., all 10:00 (Telegram msgs 179-182). Next slot Di 02.02. 10:00.
+- Research: YouTube keyword search is full of music videos/trailers now; the channel popular lists (Nightfall Drama `/channel/UCLWaAExPB3GJRgJNW6FdMRw/videos`, Ngozi Drama, Point Of Heart) gave the million-view couple stories. Backups in viral/2026-12-13-check.md.
+- Build notes: 161 = 157 panel without the table (chairs closer, XH/XS ±225); 162 book = flat front-facing pages with scaleX flips; 163 = single big panel (PK 0.85), 3 figures, bottom caption line tracks the beat (DECLINED / PAID / TIP).
+- Next run: sequel = Hammock Part 2; LOVE IS A #51 + #52; remake from the backups (Millionaire party stranger 8.8M, College sweetheart homeless 5.3M, Froze my card 2.1M).
