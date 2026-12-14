@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "HFMono";
+        src: url("assets/fonts/consolab.ttf") format("truetype");
+        font-weight: 700;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      #stage svg {
+        position: absolute;
+        inset: 0;
+      }
+      .mono {
+        position: absolute;
+        font-family: "HFMono", monospace;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      /* everything readable stays inside the Instagram safe area: x 120-960, y 220-1500 */
+      #head {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 222px;
+        text-align: center;
+        font-family: "HFMono", monospace;
+        font-weight: 700;
+        font-size: 38px;
+        letter-spacing: 0.12em;
+        line-height: 1.45;
+        color: #fff;
+        text-shadow: 0 0 16px rgba(255, 255, 255, 0.3);
+      }
+      #head .ghost {
+        visibility: hidden;
+      }
+      #ctr {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 430px;
+        text-align: center;
+        font-family: "HFMono", monospace;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      #ctr .lbl {
+        font-size: 26px;
+        letter-spacing: 0.24em;
+        color: #9a9a9a;
+        vertical-align: middle;
+      }
+      #num {
+        display: inline-block;
+        min-width: 2.4ch;
+        font-size: 58px;
+        letter-spacing: 0.08em;
+        color: #fff;
+        vertical-align: middle;
+        text-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+      }
+      #tag {
+        display: inline-block;
+        min-width: 5.2ch;
+        padding: 6px 12px 4px;
+        font-size: 26px;
+        letter-spacing: 0.18em;
+        vertical-align: middle;
+        visibility: hidden;
+      }
+      #tag.fail {
+        visibility: visible;
+        background: #d62a2a;
+        color: #fff;
+      }
+      #tag.pass {
+        visibility: visible;
+        background: #fff;
+        color: #000;
+        box-shadow: 0 0 22px rgba(255, 255, 255, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="13" data-track-index="0">
+        <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.12" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0.04" />
+            </linearGradient>
+            <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.32" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="dustG" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#b5b5b5" stop-opacity="0.8" />
+              <stop offset="1" stop-color="#b5b5b5" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="ply" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9c29b" />
+              <stop offset="1" stop-color="#8f7858" />
+            </linearGradient>
+            <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#000" stop-opacity="0.45" />
+              <stop offset="1" stop-color="#000" stop-opacity="1" />
+            </linearGradient>
+            <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="12" />
+            </filter>
+            <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+                      <linearGradient id="panelBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0c0c0e" />
+              <stop offset="1" stop-color="#111318" />
+            </linearGradient>
+            <linearGradient id="abyss" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#05070a" />
+              <stop offset="1" stop-color="#1c2433" />
+            </linearGradient>
+            <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ddd6c6" />
+              <stop offset="1" stop-color="#a39a88" />
+            </linearGradient>
+            <linearGradient id="redBeam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff4a4a" stop-opacity="0.75" />
+              <stop offset="0.7" stop-color="#ff6a6a" stop-opacity="0.2" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0.08" />
+            </linearGradient>
+            <radialGradient id="redGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ff3b30" stop-opacity="0.7" />
+              <stop offset="1" stop-color="#ff3b30" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="phoneGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#6aa8ff" stop-opacity="0.75" />
+              <stop offset="0.5" stop-color="#4f8cff" stop-opacity="0.28" />
+              <stop offset="1" stop-color="#4f8cff" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd86a" />
+              <stop offset="1" stop-color="#c8901e" />
+            </linearGradient>
+            <linearGradient id="goldB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b8a870" />
+              <stop offset="1" stop-color="#7a6c44" />
+            </linearGradient>
+            <linearGradient id="woodG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5a4028" />
+              <stop offset="1" stop-color="#2e2014" />
+            </linearGradient>
+            <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1a1c22" />
+              <stop offset="1" stop-color="#121318" />
+            </linearGradient>
+            <radialGradient id="lampG" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffd890" stop-opacity="0.55" />
+              <stop offset="1" stop-color="#ffb347" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="duskG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1c1a34" />
+              <stop offset="1" stop-color="#4a3248" />
+            </linearGradient>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#060a18" />
+              <stop offset="1" stop-color="#18203a" />
+            </linearGradient>
+            <linearGradient id="paperLit" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd27a" />
+              <stop offset="1" stop-color="#ff8a2a" />
+            </linearGradient>
+            <linearGradient id="paperRed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff6a5a" />
+              <stop offset="1" stop-color="#d81e14" />
+            </linearGradient>
+            <radialGradient id="fireGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ff8a2a" stop-opacity="0.7" />
+              <stop offset="1" stop-color="#ff5a1a" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <!-- world: floor at world y 600 -> screen y 1400, world x 400 -> screen x 540 -->
+          <g transform="translate(540 1400) scale(1.45) translate(-400 -600)">
+            <g id="beams"></g>
+            <g id="back"></g>
+            
+            <use href="#world" transform="translate(0 1200) scale(1 -1)" opacity="0.16" />
+            <rect x="-200" y="600" width="1200" height="260" fill="url(#floorFade)" />
+            <rect x="-600" y="858" width="2000" height="1400" fill="#000" />
+            <rect x="-200" y="599" width="1200" height="2" fill="#2a2a2a" />
+            <g id="world"></g>
+          </g>
+        </svg>
+        <style>
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+</style>
+        <div id="head">
+          <div id="h1"></div>
+          <div id="h2"></div>
+        </div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="13" data-track-index="1"></audio>
+    </div>
+
+    <script>
+      (function () {
+        const DUR = 13;
+        const FL = 600, BX0 = 380, BX1 = 520, BTOP = 410, TOPF = 404, SX = 250;
+        const THIGH = 80, SHIN = 78, LEG = 154;
+        const UARM = 64, FARM = 60, TORSO = 116, NECK = 12, HEADR = 31;
+        const NS = "http://www.w3.org/2000/svg";
+        const svgEl = (tag, attrs, parent) => {
+          const e = document.createElementNS(NS, tag);
+          for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+          if (parent) parent.appendChild(e);
+          return e;
+        };
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const lerp = (a, b, p) => a + (b - a) * p;
+        const ease = (p) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(p, 0, 1));
+        const backOut = (p) => { p = clamp(p, 0, 1); const s = 2.2; return 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2); };
+        const win = (t, a, b) => ease((t - a) / (b - a));
+        const rad = (x) => (x * Math.PI) / 180;
+        const down = (a, f) => [Math.sin(rad(a)) * f, Math.cos(rad(a))];
+        const up = (a, f) => [Math.sin(rad(a)) * f, -Math.cos(rad(a))];
+        const r1 = (v) => Math.round(v * 10) / 10;
+        const E = (id) => document.getElementById(id);
+        let seed = 31;
+        const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+        // ---------- rig v2 (from reel 05): blended poses, head/arm follow-through, breathing ----------
+        function makeFig(parent, front, back, glow, id) {
+          const g = svgEl("g", { id }, parent);
+          if (glow) parent.insertBefore(svgEl("use", { href: "#" + id, filter: "url(#blur)", opacity: 0.45 }), g);
+          const parts = { g };
+          for (const [n, col] of [["armB", back], ["legB", back], ["torso", front], ["legF", front], ["armF", front]]) {
+            const o = svgEl("path", { fill: "none", stroke: "#000", "stroke-width": 34, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+            const w = svgEl("path", { fill: "none", stroke: col, "stroke-width": 22, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+            parts[n] = [o, w];
+          }
+          parts.head = svgEl("circle", { r: HEADR, fill: front, stroke: "#000", "stroke-width": 6 }, g);
+          return parts;
+        }
+        function ik(a, b, l1, l2, pick) {
+          let dx = b[0] - a[0], dy = b[1] - a[1];
+          let d = Math.hypot(dx, dy);
+          const maxd = l1 + l2 - 0.5;
+          if (d > maxd) {
+            b = [a[0] + (dx / d) * maxd, a[1] + (dy / d) * maxd];
+            dx = b[0] - a[0];
+            dy = b[1] - a[1];
+            d = maxd;
+          }
+          d = Math.max(d, Math.abs(l1 - l2) + 1);
+          const al = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+          const base = Math.atan2(dy, dx);
+          const c1 = [a[0] + Math.cos(base + al) * l1, a[1] + Math.sin(base + al) * l1];
+          const c2 = [a[0] + Math.cos(base - al) * l1, a[1] + Math.sin(base - al) * l1];
+          return [pick(c1, c2), b];
+        }
+        const P = (pts) => "M" + pts.map((p) => r1(p[0]) + " " + r1(p[1])).join("L");
+        const setD = (pair, d) => {
+          pair[0].setAttribute("d", d);
+          pair[1].setAttribute("d", d);
+        };
+        // flat pose: hx hy torso head ax ay bx by | per arm a*/b*: sh el w tx ty
+        function drawFig(parts, s, f) {
+          const hip = [s.hx, s.hy];
+          const tu = up(s.torso, f);
+          const sh = [hip[0] + tu[0] * TORSO, hip[1] + tu[1] * TORSO];
+          const nk = [hip[0] + tu[0] * (TORSO + NECK), hip[1] + tu[1] * (TORSO + NECK)];
+          const hu = up(s.torso + s.head, f);
+          const hc = [nk[0] + hu[0] * HEADR, nk[1] + hu[1] * HEADR];
+          setD(parts.torso, P([hip, sh, nk]));
+          parts.head.setAttribute("cx", r1(hc[0]));
+          parts.head.setAttribute("cy", r1(hc[1]));
+          const knee = (c1, c2) => (c1[0] * f > c2[0] * f ? c1 : c2);
+          const elbow = (c1, c2) => (c1[1] - 0.5 * f * c1[0] > c2[1] - 0.5 * f * c2[0] ? c1 : c2);
+          [["legF", [s.ax, s.ay]], ["legB", [s.bx, s.by]]].forEach(([n, ft]) => {
+            const [kn, fo] = ik(hip, ft, THIGH, SHIN, knee);
+            setD(parts[n], P([hip, kn, fo]));
+          });
+          const hands = [];
+          [["armF", "a"], ["armB", "b"]].forEach(([n, k]) => {
+            const u = down(s[k + "sh"], f);
+            const el = [sh[0] + u[0] * UARM, sh[1] + u[1] * UARM];
+            const v = down(s[k + "sh"] + s[k + "el"], f);
+            const fk = [el[0] + v[0] * FARM, el[1] + v[1] * FARM];
+            const w = clamp(s[k + "w"], 0, 1);
+            const hand = [lerp(fk[0], s[k + "tx"], w), lerp(fk[1], s[k + "ty"], w)];
+            const [e2, h2] = ik(sh, hand, UARM, FARM, elbow);
+            setD(parts[n], P([sh, e2, h2]));
+            hands.push(h2);
+          });
+          return { head: hc, hands, hip };
+        }
+        const KER = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((k) => [k * 0.03, Math.exp(-((k / 2.3) ** 2))]);
+        function blend(raw, t) {
+          const out = {};
+          let ws = 0;
+          for (const [dt, w] of KER) {
+            const p = raw(clamp(t + dt, 0, DUR));
+            for (const k in p) out[k] = (out[k] || 0) + p[k] * w;
+            ws += w;
+          }
+          for (const k in out) out[k] /= ws;
+          return out;
+        }
+        const LAGGED = ["head", "ash", "ael", "aw", "atx", "aty", "bsh", "bel", "bw", "btx", "bty"];
+        function livePose(raw, t, phase) {
+          const s = blend(raw, t);
+          const lag = blend(raw, t - 0.05);
+          for (const k of LAGGED) s[k] = lag[k];
+          const br = Math.sin(t * 1.9 + phase);
+          s.hy += br * 1.3;
+          s.torso += br * 0.8;
+          s.head += Math.sin(t * 1.2 + phase * 2) * 1.6;
+          return s;
+        }
+        const ARMS = { ash: 8, ael: 12, aw: 0, atx: 0, aty: 0, bsh: -4, bel: 10, bw: 0, btx: 0, bty: 0 };
+        const base = (o) => ({ hx: 0, hy: 0, torso: 3, head: 0, ax: 0, ay: FL, bx: 0, by: FL, ...ARMS, ...o });
+        function standOn(x, f, fy) {
+          return base({ hx: x, hy: fy - Math.sqrt(LEG * LEG - 15 * 15), ax: x + f * 15, ay: fy, bx: x - f * 15, by: fy });
+        }
+        const mixPose = (a, b, p) => {
+          const o = {};
+          for (const k in a) o[k] = lerp(a[k], b[k], p);
+          return o;
+        };
+
+        // ---------- "love is a painting. #51" (new imbalance rules 2026-12-10, 13 s): an easel with a canvas. BOTH PAINT IT: he paints the left half of a heart, she the right half, it fills, glows, heart. ONE PAINTS OVER IT: from second 0 he rolls gray paint over her heart; she paints a new one; he rolls over it again… until the canvas is gray and she lowers her brush. FOLLOW (≤1.5 s): a "+ FOLLOW" label slides onto the easel ledge, she taps it. ----------
+        E("svg").children[1].style.display = "none";
+        const SVG = E("svg");
+        const sm = (t, a, b) => { const p = clamp((t - a) / (b - a), 0, 1); return p * p * (3 - 2 * p); };
+        const PW = 1233, PY0 = 98, PY1 = 815, PK = 535 / 717, PX = 81;
+        const G = 700, JX = 600, TBY = G - 150, SEAT = G - 126, XH = JX - 225, XS = JX + 225;
+        const reachTo = (s, k, p, hand = "a") => { if (s[hand + "w"] < 1e-6) { s[hand + "tx"] = p[0]; s[hand + "ty"] = p[1]; s[hand + "w"] = k; return s; } s[hand + "w"] = Math.max(s[hand + "w"], k); s[hand + "tx"] = lerp(s[hand + "tx"], p[0], k); s[hand + "ty"] = lerp(s[hand + "ty"], p[1], k); return s; };
+        const hold = (s, a, b, r = 0.2) => win(s, a, a + r) * (1 - win(s, b - r, b));
+
+
+        // ---------- beats ----------
+        const TH = [0.3, 1.6], TS = [1.5, 2.8], T_GLOW = 2.9, T_HEART = 3.3;
+        const PAINT = [[-1, 0], [1.2, 2.3], [3.5, 4.6]], ROLL = [[0.05, 1.05], [2.4, 3.4], [4.7, 5.7]], T_SAD = 6.2;
+        const T_H2 = 0.05, T_H3 = 0.8;
+        const T_TAG = 9.0, T_TAP = 10.2;
+        const CX = JX, CY = 415, CW = 250, CH = 190;
+        const rot = (p, a) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; };
+        const add2 = (a, b) => [a[0] + b[0], a[1] + b[1]];
+        function makePanel(y0, id, warm) {
+          const clip = svgEl("clipPath", { id: "clip" + id }, SVG.querySelector("defs"));
+          svgEl("rect", { x: 0, y: PY0, width: PW, height: PY1 - PY0 }, clip);
+          const g = svgEl("g", { transform: `translate(${PX} ${y0}) scale(${PK}) translate(0 ${-PY0})` }, SVG);
+          const inner = svgEl("g", { "clip-path": `url(#clip${id})` }, g);
+          svgEl("rect", { x: 0, y: PY0, width: PW, height: PY1 - PY0, fill: "url(#wallG)" }, inner);
+          svgEl("rect", { x: 0, y: G, width: PW, height: PY1 - G, fill: "#17120d" }, inner);
+          svgEl("path", { d: `M0 ${G} L${PW} ${G}`, stroke: "#000", "stroke-width": 5 }, inner);
+          svgEl("rect", { x: 900, y: 200, width: 200, height: 160, fill: warm ? "#1e2a48" : "#141a28", stroke: "#000", "stroke-width": 6 }, inner);
+          svgEl("path", { d: "M1000 200 L1000 360 M900 280 L1100 280", stroke: "#000", "stroke-width": 5 }, inner);
+          svgEl("path", { d: `M${JX} ${PY0} L${JX} 180`, stroke: "#1a1a1a", "stroke-width": 5 }, inner);
+          svgEl("path", { d: `M${JX - 46} 220 L${JX + 46} 220 L${JX + 24} 180 L${JX - 24} 180 Z`, fill: warm ? "#f6dca0" : "#4a4640", stroke: "#000", "stroke-width": 6, "stroke-linejoin": "round" }, inner);
+          const glow = svgEl("circle", { cx: JX, cy: 380, r: 420, fill: "url(#lampG)", opacity: warm ? 0.6 : 0.12 }, inner);
+          const fglow = svgEl("circle", { cx: JX, cy: TBY - 100, r: 220, fill: "url(#lampG)", opacity: 0 }, inner);
+          const beams = svgEl("g", {}, inner);
+          const blk = svgEl("g", {}, inner); const pit = svgEl("g", {}, inner);
+          const figs = svgEl("g", {}, inner);
+          const fx = svgEl("g", {}, inner);
+          const dark = svgEl("rect", { x: 0, y: PY0, width: PW, height: PY1 - PY0, fill: "#05070c", opacity: 0 }, inner);
+          svgEl("rect", { x: 0, y: PY0, width: PW, height: PY1 - PY0, fill: "none", stroke: "#2c2c30", "stroke-width": 5 }, g);
+          return { g, y0, glow, fglow, beams, figs, fx, dark, blk, pit, id, warm };
+        }
+        const top = makePanel(412, "T", true);
+        const bot = makePanel(1010, "B", false);
+        const heartPt = (s, k = 4.2) => [CX + k * 16 * Math.pow(Math.sin(s), 3), CY + 6 - k * (13 * Math.cos(s) - 5 * Math.cos(2 * s) - 2 * Math.cos(3 * s) - Math.cos(4 * s))];
+        const heartD = (s0, s1, n = 60) => { let d = ""; for (let i = 0; i <= n; i++) { const p = heartPt(s0 + (s1 - s0) * i / n); d += (i ? " L" : "M") + r1(p[0]) + " " + r1(p[1]); } return d; };
+        function makeEasel(P) {
+          const g = svgEl("g", {}, P.blk);
+          for (const [x0, x1] of [[CX - 110, CX - 40], [CX + 110, CX + 40]]) svgEl("path", { d: `M${x0} ${G} L${x1} ${CY - CH / 2 - 40}`, stroke: "#000", "stroke-width": 16, "stroke-linecap": "round" }, g), svgEl("path", { d: `M${x0} ${G} L${x1} ${CY - CH / 2 - 40}`, stroke: P.warm ? "#8a5a34" : "#4e3e30", "stroke-width": 8, "stroke-linecap": "round" }, g);
+          svgEl("path", { d: `M${CX} ${CY} L${CX + 10} ${G}`, stroke: "#000", "stroke-width": 12, "stroke-linecap": "round" }, g);
+          svgEl("rect", { x: CX - CW / 2 - 14, y: CY + CH / 2, width: CW + 28, height: 16, rx: 3, fill: P.warm ? "#8a5a34" : "#4e3e30", stroke: "#000", "stroke-width": 5 }, g);
+          svgEl("rect", { x: CX - CW / 2, y: CY - CH / 2, width: CW, height: CH, fill: P.warm ? "#f6f1e4" : "#9a968c", stroke: "#000", "stroke-width": 6 }, g);
+          const art = svgEl("g", {}, g);
+          const cp = svgEl("clipPath", { id: "cv" + P.id }, SVG.querySelector("defs")); svgEl("rect", { x: CX - CW / 2, y: CY - CH / 2, width: CW, height: CH }, cp);
+          art.setAttribute("clip-path", `url(#cv${P.id})`);
+          svgEl("rect", { x: CX - CW / 2, y: CY - CH / 2, width: CW, height: CH, fill: "none", stroke: "#000", "stroke-width": 6 }, g);
+          return { g, art };
+        }
+        const TE = makeEasel(top), BE = makeEasel(bot);
+        const mkHeart = (parent, col, s0, s1) => { const fill = svgEl("path", { d: heartD(0, 2 * Math.PI) + " Z", fill: col, opacity: 0 }, parent); const st = svgEl("path", { d: heartD(s0, s1), fill: "none", stroke: col, "stroke-width": 14, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1 }, parent); return { fill, st }; };
+        const THL = mkHeart(TE.art, "#e0443a", 2 * Math.PI, Math.PI), THR = mkHeart(TE.art, "#e0443a", 0, Math.PI);
+        const BCOL = ["#9a4a44", "#9a6a44", "#8a4a64"];
+        const layers = BCOL.map((c) => { const h = mkHeart(BE.art, c, 0, 2 * Math.PI); const gray = svgEl("rect", { x: CX - CW / 2, y: CY - CH / 2, width: 0, height: CH, fill: "#55575c" }, BE.art); const streak = svgEl("path", { fill: "none", stroke: "#4a4c50", "stroke-width": 3, opacity: 0 }, BE.art); return { h, gray, streak }; });
+        const brushT = svgEl("path", { stroke: "#000", "stroke-width": 7, "stroke-linecap": "round", fill: "none" }, top.fx);
+        const brushS = svgEl("path", { stroke: "#000", "stroke-width": 7, "stroke-linecap": "round", fill: "none" }, top.fx);
+        const brushB = svgEl("path", { stroke: "#000", "stroke-width": 7, "stroke-linecap": "round", fill: "none" }, bot.fx);
+        const tipT = svgEl("circle", { r: 7, fill: "#e0443a", stroke: "#000", "stroke-width": 2 }, top.fx), tipS = svgEl("circle", { r: 7, fill: "#e0443a", stroke: "#000", "stroke-width": 2 }, top.fx), tipB = svgEl("circle", { r: 7, fill: "#9a4a44", stroke: "#000", "stroke-width": 2 }, bot.fx);
+        const pole = svgEl("path", { stroke: "#000", "stroke-width": 8, "stroke-linecap": "round", fill: "none" }, bot.fx);
+        const roller = svgEl("rect", { x: -12, y: -42, width: 24, height: 84, rx: 8, fill: "#55575c", stroke: "#000", "stroke-width": 4 }, bot.fx);
+        const q01 = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+        // roller head position during roll i
+        function rollerHead(t) {
+          for (const [a, b] of ROLL) if (t > a - 0.4 && t < b + 0.4) { const q = q01(t, a, b); return { p: [CX - CW / 2 + 8 + (CW - 16) * q, CY + 55 * Math.sin(q * 18)], on: t > a && t < b, q }; }
+          return { p: [CX - CW / 2 - 40, CY + 40], on: false, q: 0 };
+        }
+        const sitPose = null;
+        const TAGP = [CX + 60, CY + CH / 2 + 8];
+        function topFig(t, who) {
+          const f = who === "him" ? 1 : -1, x = CX - 200 * f;
+          const st = standOn(x, f, G);
+          const [a, b] = who === "him" ? TH : TS;
+          const k = hold(t, a - 0.3, b + 0.2, 0.3), q = q01(t, a, b);
+          const s = who === "him" ? 2 * Math.PI - Math.PI * q : Math.PI * q;
+          const hp = heartPt(s); reachTo(st, k, [hp[0] - 50 * f, hp[1] + 30]); st.torso += 10 * k;
+          st.head = lerp(st.head, -10, win(t, T_GLOW, T_GLOW + 0.5));
+          if (who === "her") { const tp = hold(t, T_TAP - 0.4, T_TAP + 0.35, 0.2); reachTo(st, tp, [TAGP[0] + 30, TAGP[1] + 4], "b"); st.torso += 14 * tp; st.head = lerp(st.head, 18, hold(t, T_TAG, T_TAP + 0.5, 0.3)); }
+          return st;
+        }
+        const himX = (t) => { const r = rollerHead(t); return r.p[0] - 230; };
+        function botHim(t) {
+          const x = CX - 300;
+          const st = standOn(x, 1, G);
+          const r = rollerHead(t); const k = r.on ? 1 : 0.6;
+          reachTo(st, 1, [x + 70, CY + 60 + 0.4 * (r.p[1] - CY)]); reachTo(st, 1, [x + 40, CY + 90 + 0.3 * (r.p[1] - CY)], "b");
+          st.torso += 6 * k;
+          return st;
+        }
+        function botHer(t) {
+          const x = CX + 185;
+          const st = standOn(x, -1, G);
+          let k = 0, s = 0; for (const [a, b] of PAINT) { k = Math.max(k, hold(t, a - 0.3, b + 0.2, 0.3)); if (t > a - 0.3 && t < b + 0.2) s = 2 * Math.PI * q01(t, a, b); }
+          if (t < 0.4) { k = 0.6 * (1 - win(t, 0.1, 0.4)); s = 2 * Math.PI; }
+          const hp = heartPt(s); reachTo(st, Math.max(k, 0.25), k > 0.05 ? [hp[0] + 60, hp[1] + 30] : [x - 60, CY + 120]); st.torso += 8 * k;
+          for (const [a, b] of ROLL) st.head = lerp(st.head, 24, hold(t, a + 0.4, b + 0.2, 0.3));
+          const sad = win(t, T_SAD, T_SAD + 0.8); st.head = lerp(st.head, 32, sad); st.torso += 8 * sad;
+          return st;
+        }
+        const mkFig = (P2, white, kind) => makeFig(P2.figs, white ? "#ffffff" : kind === "her" ? "#8e8e8e" : "#9a9a9a", white ? "#e0e0e0" : "#767676", white, kind + (white ? "T" : "B"));
+        const TF = { bun: svgEl("circle", { r: 15, fill: "#fff", stroke: "#000", "stroke-width": 6 }, top.figs), her: mkFig(top, true, "her"), him: mkFig(top, true, "him") };
+        const BF = { bun: svgEl("circle", { r: 15, fill: "#8e8e8e", stroke: "#000", "stroke-width": 6 }, bot.figs), her: mkFig(bot, false, "her"), him: mkFig(bot, false, "him") };
+        const redSpot = svgEl("polygon", { fill: "url(#redBeam)", filter: "url(#soft)", opacity: 0 }, top.beams);
+        const bigHeart = svgEl("path", { d: "M0 12 C-26 -4 -19 -26 0 -14 C19 -26 26 -4 0 12 Z", fill: "#ff3b30", stroke: "#000", "stroke-width": 3, opacity: 0 }, top.fx);
+        const minis = Array.from({ length: 10 }, () => svgEl("path", { d: "M0 6 C-13 -2 -9 -13 0 -7 C9 -13 13 -2 0 6 Z", fill: "#ff3b30", stroke: "#000", "stroke-width": 2, opacity: 0 }, top.fx));
+        const tag = svgEl("g", { opacity: 0 }, top.fx);
+        const tR = svgEl("rect", { x: -60, y: -18, width: 120, height: 36, rx: 6, fill: "#fff", stroke: "#ff3b30", "stroke-width": 4 }, tag);
+        const tT = svgEl("text", { x: 0, y: 6, "font-family": "HFMono, monospace", "font-weight": 700, "font-size": 17, fill: "#ff3b30", "text-anchor": "middle" }, tag);
+        tT.textContent = "+ FOLLOW";
+
+        // ---------- labels ----------
+        const label = (x, y, size, col) => { const d = document.createElement("div"); d.className = "mono"; d.style.cssText = `left:${x}px;top:${y}px;font-size:${size}px;letter-spacing:0.16em;color:${col}`; E("stage").appendChild(d); return d; };
+        const topL = label(PX + 44, 412 + 26, 30, "#ffffff"), topS = label(PX + 44, 412 + 66, 19, "#c8c8c8");
+        const botL = label(PX + 44, 1010 + 26, 30, "#a8a8a8"), botS = label(PX + 44, 1010 + 66, 19, "#a8a8a8");
+        topL.textContent = "BOTH PAINT IT"; botL.textContent = "ONE PAINTS OVER IT";
+        topL.style.textShadow = "0 0 12px rgba(255,255,255,0.35)";
+        const typed = (seq, t, cps = 18) => { let cur = null; for (const s of seq) if (t >= s[0]) cur = s; if (!cur) return ["", null]; const n = Math.floor((t - cur[0]) * cps) + 1; return [cur[1].slice(0, n), cur[2] || null]; };
+        const TOPSEQ = [[0, "HALF EACH"], [T_GLOW, "ONE HEART", "#ff6a60"]];
+        const BOTSEQ = [[0, "HE PAINTS IT GRAY", "#ff3b30"], [1.2, "SHE PAINTS AGAIN"], [2.4, "HE PAINTS IT GRAY", "#ff3b30"], [3.5, "SHE PAINTS AGAIN"], [4.7, "AND AGAIN", "#ff3b30"], [5.8, "ALL GRAY", "#ff3b30"]];
+        E("head").style.top = "236px";
+        E("head").style.fontSize = "30px";
+        E("head").style.letterSpacing = "0.16em";
+        E("head").style.lineHeight = "1.6";
+        const tom = label(0, 590, 26, "#ffcf7a"); tom.style.width = "1080px"; tom.style.textAlign = "center";
+        const fade = document.createElement("div");
+        fade.style.cssText = "position:absolute;inset:0;background:#000;opacity:0";
+        E("stage").appendChild(fade);
+        const brushDraw = (line, tip, hand, p, on) => { line.setAttribute("d", `M${r1(hand[0])} ${r1(hand[1])} L${r1(p[0])} ${r1(p[1])}`); line.setAttribute("opacity", on ? 1 : 0); tip.setAttribute("cx", r1(p[0])); tip.setAttribute("cy", r1(p[1])); tip.setAttribute("opacity", on ? 1 : 0); };
+
+        function render(t) {
+          const hh = drawFig(TF.him, livePose((tt) => topFig(tt, "him"), t, 1.3), 1);
+          const hp = drawFig(TF.her, livePose((tt) => topFig(tt, "her"), t, 0.4), -1);
+          TF.bun.setAttribute("cx", r1(hp.head[0] + 25)); TF.bun.setAttribute("cy", r1(hp.head[1] - 16));
+          const qh = q01(t, TH[0], TH[1]), qs = q01(t, TS[0], TS[1]);
+          THL.st.setAttribute("stroke-dashoffset", (1 - qh).toFixed(3)); THR.st.setAttribute("stroke-dashoffset", (1 - qs).toFixed(3));
+          const fq = sm(t, T_GLOW - 0.1, T_GLOW + 0.4); THL.fill.setAttribute("opacity", fq.toFixed(3));
+          const ph = heartPt(2 * Math.PI - Math.PI * qh), ps = heartPt(Math.PI * qs);
+          brushDraw(brushT, tipT, hh.hands[0], ph, t > TH[0] - 0.2 && t < TH[1] + 0.1);
+          brushDraw(brushS, tipS, hp.hands[0], ps, t > TS[0] - 0.2 && t < TS[1] + 0.1);
+          top.fglow.setAttribute("cx", CX); top.fglow.setAttribute("cy", CY);
+          top.fglow.setAttribute("opacity", (0.9 * sm(t, T_GLOW, T_GLOW + 0.6)).toFixed(3));
+          redSpot.setAttribute("points", `${JX - 60},${PY0} ${JX + 60},${PY0} ${JX + 300},${G} ${JX - 300},${G}`);
+          redSpot.setAttribute("opacity", (0.35 * win(t, T_HEART, T_HEART + 0.5)).toFixed(3));
+          const hq = sm(t, T_HEART, T_HEART + 0.6);
+          bigHeart.setAttribute("opacity", hq.toFixed(3));
+          bigHeart.setAttribute("transform", `translate(${JX} ${r1(CY - CH / 2 - 70 - 6 * Math.sin(t * 3))}) scale(${(backOut(hq) * 1.5).toFixed(3)})`);
+          const tapped = t > T_TAP, dq = sm(t, T_TAG, T_TAG + 0.4);
+          tag.setAttribute("opacity", t > T_TAG ? 1 : 0);
+          const pb = tapped ? 1 + 0.14 * Math.sin(Math.PI * clamp((t - T_TAP) / 0.25, 0, 1)) : 1;
+          tag.setAttribute("transform", `translate(${r1(lerp(TAGP[0] + 200, TAGP[0], dq))} ${TAGP[1]}) scale(${(1.15 * pb).toFixed(3)})`);
+          tT.textContent = tapped ? "FOLLOWING ✓" : "+ FOLLOW"; tT.setAttribute("font-size", tapped ? 14 : 17);
+          tR.setAttribute("fill", tapped ? "#ff3b30" : "#fff"); tT.setAttribute("fill", tapped ? "#fff" : "#ff3b30");
+          minis.forEach((h, i) => { const q = clamp((t - T_TAP) / 1.2, 0, 1), a = (i / 10) * Math.PI * 2; h.setAttribute("opacity", tapped && q < 1 ? (1 - q).toFixed(3) : 0); h.setAttribute("transform", `translate(${r1(TAGP[0] + Math.cos(a) * (90 + 80 * Math.sqrt(q)))} ${r1(TAGP[1] + Math.sin(a) * (40 + 50 * Math.sqrt(q)) - 30 * q)}) scale(${(1.1 - 0.4 * q).toFixed(3)})`); });
+
+          // ---- bottom
+          const bh = drawFig(BF.him, livePose(botHim, t, 2.0), 1);
+          const sp = drawFig(BF.her, livePose(botHer, t, 0.9), -1);
+          BF.bun.setAttribute("cx", r1(sp.head[0] + 25)); BF.bun.setAttribute("cy", r1(sp.head[1] - 16));
+          const r = rollerHead(t);
+          layers.forEach((L, i) => {
+            const [pa, pb2] = PAINT[i], [ra, rb] = ROLL[i];
+            const pq = i === 0 ? 1 : q01(t, pa, pb2);
+            L.h.st.setAttribute("stroke-dashoffset", (1 - pq).toFixed(3)); L.h.st.setAttribute("opacity", i === 0 || t > pa ? 1 : 0);
+            L.h.fill.setAttribute("opacity", (i === 0 ? 1 : sm(t, pb2 - 0.2, pb2 + 0.1)).toFixed(3));
+            const rq = q01(t, ra, rb);
+            L.gray.setAttribute("width", r1((CW) * rq + (rq > 0 ? 8 : 0)));
+          });
+          const painting = PAINT.slice(1).find(([a, b]) => t > a - 0.2 && t < b + 0.1);
+          let s = 0; if (painting) s = 2 * Math.PI * q01(t, painting[0], painting[1]);
+          brushDraw(brushB, tipB, sp.hands[0], heartPt(s), !!painting);
+          tipB.setAttribute("fill", painting ? BCOL[PAINT.indexOf(painting)] : "#9a4a44");
+          const hand = bh.hands[0];
+          pole.setAttribute("d", `M${r1(hand[0])} ${r1(hand[1])} L${r1(r.p[0] - 14)} ${r1(r.p[1])}`);
+          roller.setAttribute("transform", `translate(${r1(r.p[0])} ${r1(r.p[1])})`);
+          bot.dark.setAttribute("opacity", (0.35 * win(t, T_SAD, T_SAD + 1.5)).toFixed(3));
+
+          const [ts, tc] = typed(TOPSEQ, t); topS.textContent = ts; topS.style.color = tc || "#c8c8c8";
+          const [bs, bc] = typed(BOTSEQ, t); botS.textContent = bs; botS.style.color = bc || "#a8a8a8";
+          const L2 = "SHE KEPT PAINTING.", L3 = "HE KEPT PAINTING OVER IT.";
+          E("head").innerHTML = `<div>LOVE IS A PAINTING. #51</div><div>${L2.slice(0, Math.max(0, Math.floor((t - T_H2) * 30)))}&nbsp;</div><div style="color:#ff6a60">${L3.slice(0, Math.max(0, Math.floor((t - T_H3) * 30)))}&nbsp;</div>`;
+          const TT = "#52 TOMORROW";
+          tom.textContent = TT.slice(0, Math.max(0, Math.floor((t - T_TAP - 0.4) * 28)));
+          fade.style.opacity = win(t, DUR - 0.3, DUR - 0.02).toFixed(3);
+        }
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        const clock = { t: 0 };
+        tl.to(clock, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+        window.__timelines["main"] = tl;
+        render(0);
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

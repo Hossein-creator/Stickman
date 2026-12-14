@@ -214,3 +214,9 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Research: YouTube keyword search is full of music videos/trailers now; the channel popular lists (Nightfall Drama `/channel/UCLWaAExPB3GJRgJNW6FdMRw/videos`, Ngozi Drama, Point Of Heart) gave the million-view couple stories. Backups in viral/2026-12-13-check.md.
 - Build notes: 161 = 157 panel without the table (chairs closer, XH/XS ±225); 162 book = flat front-facing pages with scaleX flips; 163 = single big panel (PK 0.85), 3 figures, bottom caption line tracks the beat (DECLINED / PAID / TIP).
 - Next run: sequel = Hammock Part 2; LOVE IS A #51 + #52; remake from the backups (Millionaire party stranger 8.8M, College sweetheart homeless 5.3M, Froze my card 2.1M).
+
+## 2026-12-14 run 31 ("generieren", NEW RULES 2026-12-10)
+- Mix: sequel 164 Hammock Part 2 + new 165 Painting #51 + 166 Battery #52 (phone villain, only this one) + remake 167 Who Paid For The Wedding (Nightfall Drama 3.5M, backup from viral/2026-12-13-check.md, so no new search this run).
+- All 13.0 s, conflict in frame 1, CTA ≤1.5 s, new CTA object each (fireflies, easel label, power button, RSVP card).
+- Fixes during build: 164 sfx name clash `R` → `RT`, moon moved away from the heart; 165 he stood still at CX-300 (walked into the easel); 166 empty-battery blink + bigger pill; 167 bill moved higher so the hand doesn't cover "PAID IN FULL".
+- Next: sequel = Couch Part 2, next new = #53. Remaining remake backups: GJK-iy4jPVA (8.8M), xhqE43r-faA (5.3M), Cn_J_SHyEnI (2.1M), 7XThC1NSUzM (1.9M).
