@@ -220,3 +220,6 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - All 13.0 s, conflict in frame 1, CTA ≤1.5 s, new CTA object each (fireflies, easel label, power button, RSVP card).
 - Fixes during build: 164 sfx name clash `R` → `RT`, moon moved away from the heart; 165 he stood still at CX-300 (walked into the easel); 166 empty-battery blink + bigger pill; 167 bill moved higher so the hand doesn't cover "PAID IN FULL".
 - Next: sequel = Couch Part 2, next new = #53. Remaining remake backups: GJK-iy4jPVA (8.8M), xhqE43r-faA (5.3M), Cn_J_SHyEnI (2.1M), 7XThC1NSUzM (1.9M).
+
+## 2026-12-14: old series fully removed
+- User: "lösche sie ich habe ein neues update für dich und ich will was viel besseres probieren". The Yellow Umbrella series (73-76) was already gone from the repo since 2026-11-13; now its last 4 log lines in DAILY-JOB.md are removed too. Waiting for the user's new update (something much better).
