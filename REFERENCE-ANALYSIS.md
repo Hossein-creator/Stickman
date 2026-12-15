@@ -1,5 +1,19 @@
 # New Instagram account — reference style (10 example reels)
 
+## 🚨 NEW RULES 2026-12-15b (user: "ja übernehmen", after the Dec 1-15 analysis). OVERRIDE everything below where they conflict.
+1. **Mix per run = 5 reels:** 1 sequel of a winner (Puzzle "last piece" first, then building your house / savings jar "putting in or taking out" / hammock) + 1 new LOVE IS A imbalance + 1 viral remake (≥1M, imbalance shape) + 1 STORY 20-30 s (DAY 1 → DAY 365, "goodnight" style; alternate with SPOTLIGHT SPLIT every other run) + 1 **EGO / MINDSET** reel (new format, see below). **LANES is paused** (278 TT views).
+2. **Every reel needs a TWIST / payoff:** the giver finally breaks, stops, leaves, or a surprise reveal flips it. Surprise is what gets shared; shares = reach. Plan the twist first, then the setup.
+3. **Length:** LOVE IS A / sequel / remake / mindset 16-18 s (room for the twist; not 12-14 s any more). STORY 20-30 s, never 80 s. Conflict still in frame 1, calm motion speed.
+4. **Caption question:** natural either-or sentence ("Are you the one holding on or the one letting go?"), no bare "1 or 2?" and no "Which couple are you? 1-4". Keep INSTAGRAM / TIKTOK (no @handle) / YOUTUBE SHORT TITLE blocks; the YouTube title tells the story ("She kept charging it. He kept draining it.").
+5. **Posting:** 1 video per day at 10:00 Berlin, no gaps, never 2 a day, the SAME video on TikTok, Instagram and YouTube.
+6. 60 fps + `//#include rig3` stay. Follow moment ≤ 1.5 s, new CTA object each reel. Phone as villain at most 1 reel per run.
+
+## 🧠 FORMAT EGO / MINDSET (user 2026-12-15: "ego, mindset und motivation auch reinmischen aber in unsere bisherigen einstellungen")
+- 1 per run. Same look as our reels (black stage, split or single scene, rig3, Inter Black headline, 16-18 s, twist, CTA ≤ 1.5 s).
+- **Keep it tied to relationships/people** so the algorithm keeps showing us to the same audience: ego vs love, pride vs sorry, ego vs growth after a breakup, "the version of you she needed".
+- Headline shape: "EGO IS A ___." (wall, mirror, crown, scale...) or "EGO SAYS ___. GROWTH SAYS ___." One object carries the message like in LOVE IS A.
+- Caveat from 2026-11-10 stats: pure motivation clips had median 2.2k and 0 hits, so never generic quotes over footage; always a mini story with a twist.
+
 ## 🚨 NEW RULES 2026-12-10 (user: "ja mach das", after the analysis of 1.-10.12.). These OVERRIDE everything below where they conflict.
 Why: views -84 % (TT) / -93 % (IG). The hits were imbalance stories with an ACTIVE taker (124 Savings Jar "putting in or taking out" 337k IG, 119 Hammock "holding your end" 101k, 123 Couch 42k, 127 Sandcastle wave, 144 Puzzle "last piece" 33.5k TT). December was soft "together" stories, always the same passive villain (on the phone), same 18 s template, conflict only at ~4-5 s, follow zoom = last 30 % of the video, question "Who … for you?" got 0-7 comments.
 1. **Mix per run (4 reels, all relationship):** 1 **sequel of a hit** (order: Puzzle Part 2 → Savings Jar Part 2 → Hammock Part 2 → Couch Part 2 → Sandcastle Part 2, then start over with new angles) + 2 **new LOVE IS A imbalance** reels + 1 **viral remake** (≥1M views) told in the same imbalance shape. ONE-SIDED LOVE (29 s DAY 1…365) is **on hold** until its numbers are in (153 Goodnight: 193 TT views after a few hours).
@@ -11,7 +25,7 @@ Why: views -84 % (TT) / -93 % (IG). The hits were imbalance stories with an ACTI
 7. **Two captions per reel** in the caption file: `INSTAGRAM:` block (with "Follow @silent.stickman …") and `TIKTOK:` block (no @handle; "Follow for part 2" / "Follow for #N+1"), plus a `YOUTUBE SHORT TITLE:` line ("Love is a … #N #love #relationship").
 8. **Posting:** 1 reel per day at **10:00 (Berlin)**, no gaps, never 2 a day. Every reel also goes up as a YouTube Short.
 
-## 📊 STATS 2026-12-15 (user PDF "Analyse 15 Tage Dez", 1.-15.12. vs 16.-30.11.) + research. PROPOSAL, waits for user OK
+## 📊 STATS 2026-12-15 (user PDF "Analyse 15 Tage Dez", 1.-15.12. vs 16.-30.11.) + research. ADOPTED by user 2026-12-15 ("ja übernehmen") → see NEW RULES 2026-12-15b at the top
 - Median/video: TT 5,362 → 1,483 (-72 %), IG 4,808 → 2,670 (-44 %). Since 13.12. no TT video >1k. 2 posts/day since 13.12.
 - "1 or 2?" 13 s reels: TT median 472 (18 s classic: 2,118), shares 0-0.6 %, 0-1 comments. LANES "Which couple are you? 1-4": 278 TT.
 - Winners: Puzzle "last piece" 36.2k TT / 1.3 % shares; Story "goodnight" 29 s 16.7k IG (best IG of Dec). 82 s story too long (550).
