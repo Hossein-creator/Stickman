@@ -31,7 +31,9 @@ if (fs.existsSync(body)) {
     .replace("<!--CTR-->", rd(path.join(dir, "tools", "ctr.html")).trim())
     .replace(/data-duration="14"/g, `data-duration="${dur}"`)
     .replace("const DUR = 14;", `const DUR = ${dur};`);
-  fs.writeFileSync(path.join(dir, "index.html"), head + rd(body));
+  const bodyTxt = rd(body).replace(/^[ \t]*\/\/#include (\w+)[ \t]*$/gm, (m, n) => rd(path.join(kit, n + ".js")));
+  if (bodyTxt.includes('"InterX"') || bodyTxt.includes("rig3 (")) fs.copyFileSync(path.join(kit, "Inter-Black.otf"), path.join(dir, "assets", "fonts", "Inter-Black.otf"));
+  fs.writeFileSync(path.join(dir, "index.html"), head + bodyTxt);
   console.log("wrote index.html");
 }
 const sfx = path.join(dir, "tools", "sfx.mjs");

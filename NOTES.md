@@ -223,3 +223,9 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 
 ## 2026-12-14: old series fully removed
 - User: "lösche sie ich habe ein neues update für dich und ich will was viel besseres probieren". The Yellow Umbrella series (73-76) was already gone from the repo since 2026-11-13; now its last 4 log lines in DAILY-JOB.md are removed too. Waiting for the user's new update (something much better).
+
+## 2026-12-15: new formats + smoother stickmen (user sent 3 YouTube shorts)
+- References: Mostly Animated "Who Escapes the Grave? Motivation vs Ego vs Obsession vs Discipline" (XvbceS2TMWs) and "Who Survives the Zombies?" (-NkXFWgarH8): 4 stacked lanes, one colored stickman per trait, live stat bar (AIR %, meters), winner lane gets a gold frame + "1ST", losers go gray; bold sans title, keyword in color. MindBuilt "Same Life. Two Endings." (17r9a4RtBaM): top "EACH ALONE" cold blue spotlight vs bottom "TOGETHER" warm orange spotlight, labeled symbolic objects, sloped ground.
+- The videos could not be downloaded (YouTube bot check, bypass not allowed here); analysis is from the public thumbnails. Better: user uploads the files.
+- Planned test formats (relationship niche): "WHO SURVIVES THE STORM?" (4 couples: PHONE / PROUD / JEALOUS / EFFORT, one umbrella each, LOVE % bar, EFFORT wins 1ST) and "SAME FIGHT. TWO ENDINGS." (PRIDE cold spotlight vs TALK warm spotlight, a crack in the floor between them).
+- Smoother rig: tools/kit/rig3.js (colored figures with a soft dark outline, planted-feet walk cycle walk3/walkD, quintic easing sm3/hold3, Inter Black titles via //#include rig3 in body.js); render tests at 60 fps.
