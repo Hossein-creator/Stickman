@@ -15,7 +15,7 @@ Why: views -84 % (TT) / -93 % (IG). The hits were imbalance stories with an ACTI
 Both test formats are now part of the rotation. Build them with `//#include rig3` (colored smoother figures, planted-feet walk, Inter Black titles) and render at **60 fps** (`rr.sh ... render out.mp4 60`).
 - **LANES "WHO SURVIVES ___?"** (template: `videos/168-who-survives-the-storm`): 4 stacked lanes, one couple type per lane in its own color (e.g. PHONE / PROUD / JEALOUS / EFFORT), same challenge for all, live LOVE % bar per lane, losers turn gray, the winner lane gets a gold frame + "1ST", end line + "WHICH COUPLE ARE YOU? 1, 2, 3 OR 4?", CTA pill next to 1ST.
 - **SPOTLIGHT SPLIT "SAME ___. TWO ENDINGS."** (template: `videos/169-same-fight-two-endings`): the same start in both panels, top = the bad choice (cold blue spotlight, e.g. PRIDE), bottom = the good choice (warm orange spotlight, e.g. TALK), end line + either-or question, CTA from the warm lamp.
-- The user will say how the mix per "generieren" run should look (message was cut off; waiting for it).
+- **Mix per run (user 2026-12-15): one reel of EVERY active format = 5 reels** (sequel, new LOVE IS A, viral remake, LANES, SPOTLIGHT SPLIT), **all at 60 fps**, old formats too. See GENERATE.md → NEWEST MIX.
 
 ## 📊 STATS 2026-11-10 (user's analysis: 47 TikToks + 46 IG reels, https://claude.ai/artifact/MxJf1BA9dey8ZwQGfvZJW2)
 - Totals: TikTok 5.54M views → 7,804 followers (1.4 per 1k views); Instagram 11.69M views → 3,931 followers (0.34 per 1k).

@@ -45,7 +45,7 @@ When the user writes **"generiere"**, follow `GENERATE.md` instead (viral remake
    - All text stays inside x 120–960 and y 220–1500.
    - Fix anything wrong before you render.
 5. **Render:**
-   - Run `npx -y hyperframes@0.8.181 render -o renders/NN-slug.mp4 -q looks -f 30`.
+   - Run `npx -y hyperframes@0.8.181 render -o renders/NN-slug.mp4 -q looks -f 60` (user 2026-12-15: ALL formats render at 60 fps).
    - Copy the MP4 to `ready/NN-slug.mp4`.
    - Write the caption to `caption.txt` and `ready/NN-slug-caption.txt`.
      - Caption shape: 2–3 story lines, one plain truth line, one ask (comment / send this), 3 hashtags.
