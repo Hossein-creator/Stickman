@@ -241,5 +241,5 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 
 ## 2026-12-15 Dec analysis + new rules 2026-12-15b + tests
 - User sent "Silent Stickman Analyse 15 Tage Dez" (TT median -72 %, IG -44 %; "1 or 2?" 13 s reels TT median 472; puzzle + 29 s story were the winners). Research + proposal → user "ja übernehmen": NEW RULES 2026-12-15b in REFERENCE-ANALYSIS.md (twist in every reel, 16-18 s, story 20-30 s back, LANES paused, natural question, 1 post/day) + new format EGO / MINDSET.
-- Tests built and sent to Telegram for review: 175 Love Is A Puzzle Part 3 (msg 194), 176 Ego Is A Wall. Both single scene, 16 s, 60 fps, rig3. Not scheduled yet; suggested slots Do 11.02. / Fr 12.02.2027 10:00 if the user likes them.
+- Tests built and sent to Telegram for review: 175 Love Is A Puzzle Part 3 (msg 194), 176 Ego Is A Wall (msg 195). Both single scene, 16 s, 60 fps, rig3. Not scheduled yet; suggested slots Do 11.02. / Fr 12.02.2027 10:00 if the user likes them.
 - Reels 170-174 (old 13 s rules, no twist) are still queued for 06.-10.02.2027; asked the user whether to rebuild them.
