@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "HFMono";
+        src: url("assets/fonts/consolab.ttf") format("truetype");
+        font-weight: 700;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      #stage svg {
+        position: absolute;
+        inset: 0;
+      }
+      .mono {
+        position: absolute;
+        font-family: "HFMono", monospace;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      /* everything readable stays inside the Instagram safe area: x 120-960, y 220-1500 */
+      #head {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 222px;
+        text-align: center;
+        font-family: "HFMono", monospace;
+        font-weight: 700;
+        font-size: 38px;
+        letter-spacing: 0.12em;
+        line-height: 1.45;
+        color: #fff;
+        text-shadow: 0 0 16px rgba(255, 255, 255, 0.3);
+      }
+      #head .ghost {
+        visibility: hidden;
+      }
+      #ctr {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 430px;
+        text-align: center;
+        font-family: "HFMono", monospace;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      #ctr .lbl {
+        font-size: 26px;
+        letter-spacing: 0.24em;
+        color: #9a9a9a;
+        vertical-align: middle;
+      }
+      #num {
+        display: inline-block;
+        min-width: 2.4ch;
+        font-size: 58px;
+        letter-spacing: 0.08em;
+        color: #fff;
+        vertical-align: middle;
+        text-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+      }
+      #tag {
+        display: inline-block;
+        min-width: 5.2ch;
+        padding: 6px 12px 4px;
+        font-size: 26px;
+        letter-spacing: 0.18em;
+        vertical-align: middle;
+        visibility: hidden;
+      }
+      #tag.fail {
+        visibility: visible;
+        background: #d62a2a;
+        color: #fff;
+      }
+      #tag.pass {
+        visibility: visible;
+        background: #fff;
+        color: #000;
+        box-shadow: 0 0 22px rgba(255, 255, 255, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="16" data-track-index="0">
+        <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.12" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0.04" />
+            </linearGradient>
+            <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.32" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="dustG" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#b5b5b5" stop-opacity="0.8" />
+              <stop offset="1" stop-color="#b5b5b5" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="ply" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9c29b" />
+              <stop offset="1" stop-color="#8f7858" />
+            </linearGradient>
+            <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#000" stop-opacity="0.45" />
+              <stop offset="1" stop-color="#000" stop-opacity="1" />
+            </linearGradient>
+            <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="12" />
+            </filter>
+            <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+          
+          </defs>
+          <!-- world: floor at world y 600 -> screen y 1400, world x 400 -> screen x 540 -->
+          <g transform="translate(540 1400) scale(1.45) translate(-400 -600)">
+            <g id="beams"></g>
+            <g id="back"></g>
+            
+            <use href="#world" transform="translate(0 1200) scale(1 -1)" opacity="0.16" />
+            <rect x="-200" y="600" width="1200" height="260" fill="url(#floorFade)" />
+            <rect x="-600" y="858" width="2000" height="1400" fill="#000" />
+            <rect x="-200" y="599" width="1200" height="2" fill="#2a2a2a" />
+            <g id="world"></g>
+          </g>
+        </svg>
+        
+        <div id="head">
+          <div id="h1"></div>
+          <div id="h2"></div>
+        </div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="16" data-track-index="1"></audio>
+    </div>
+
+    <script>
+      (function () {
+        const DUR = 16;
+        const FL = 600, BX0 = 380, BX1 = 520, BTOP = 410, TOPF = 404, SX = 250;
+        const THIGH = 80, SHIN = 78, LEG = 154;
+        const UARM = 64, FARM = 60, TORSO = 116, NECK = 12, HEADR = 31;
+        const NS = "http://www.w3.org/2000/svg";
+        const svgEl = (tag, attrs, parent) => {
+          const e = document.createElementNS(NS, tag);
+          for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+          if (parent) parent.appendChild(e);
+          return e;
+        };
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const lerp = (a, b, p) => a + (b - a) * p;
+        const ease = (p) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(p, 0, 1));
+        const backOut = (p) => { p = clamp(p, 0, 1); const s = 2.2; return 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2); };
+        const win = (t, a, b) => ease((t - a) / (b - a));
+        const rad = (x) => (x * Math.PI) / 180;
+        const down = (a, f) => [Math.sin(rad(a)) * f, Math.cos(rad(a))];
+        const up = (a, f) => [Math.sin(rad(a)) * f, -Math.cos(rad(a))];
+        const r1 = (v) => Math.round(v * 10) / 10;
+        const E = (id) => document.getElementById(id);
+        let seed = 31;
+        const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+        // ---------- rig v2 (from reel 05): blended poses, head/arm follow-through, breathing ----------
+        function makeFig(parent, front, back, glow, id) {
+          const g = svgEl("g", { id }, parent);
+          if (glow) parent.insertBefore(svgEl("use", { href: "#" + id, filter: "url(#blur)", opacity: 0.45 }), g);
+          const parts = { g };
+          for (const [n, col] of [["armB", back], ["legB", back], ["torso", front], ["legF", front], ["armF", front]]) {
+            const o = svgEl("path", { fill: "none", stroke: "#000", "stroke-width": 34, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+            const w = svgEl("path", { fill: "none", stroke: col, "stroke-width": 22, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+            parts[n] = [o, w];
+          }
+          parts.head = svgEl("circle", { r: HEADR, fill: front, stroke: "#000", "stroke-width": 6 }, g);
+          return parts;
+        }
+        function ik(a, b, l1, l2, pick) {
+          let dx = b[0] - a[0], dy = b[1] - a[1];
+          let d = Math.hypot(dx, dy);
+          const maxd = l1 + l2 - 0.5;
+          if (d > maxd) {
+            b = [a[0] + (dx / d) * maxd, a[1] + (dy / d) * maxd];
+            dx = b[0] - a[0];
+            dy = b[1] - a[1];
+            d = maxd;
+          }
+          d = Math.max(d, Math.abs(l1 - l2) + 1);
+          const al = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+          const base = Math.atan2(dy, dx);
+          const c1 = [a[0] + Math.cos(base + al) * l1, a[1] + Math.sin(base + al) * l1];
+          const c2 = [a[0] + Math.cos(base - al) * l1, a[1] + Math.sin(base - al) * l1];
+          return [pick(c1, c2), b];
+        }
+        const P = (pts) => "M" + pts.map((p) => r1(p[0]) + " " + r1(p[1])).join("L");
+        const setD = (pair, d) => {
+          pair[0].setAttribute("d", d);
+          pair[1].setAttribute("d", d);
+        };
+        // flat pose: hx hy torso head ax ay bx by | per arm a*/b*: sh el w tx ty
+        function drawFig(parts, s, f) {
+          const hip = [s.hx, s.hy];
+          const tu = up(s.torso, f);
+          const sh = [hip[0] + tu[0] * TORSO, hip[1] + tu[1] * TORSO];
+          const nk = [hip[0] + tu[0] * (TORSO + NECK), hip[1] + tu[1] * (TORSO + NECK)];
+          const hu = up(s.torso + s.head, f);
+          const hc = [nk[0] + hu[0] * HEADR, nk[1] + hu[1] * HEADR];
+          setD(parts.torso, P([hip, sh, nk]));
+          parts.head.setAttribute("cx", r1(hc[0]));
+          parts.head.setAttribute("cy", r1(hc[1]));
+          const knee = (c1, c2) => (c1[0] * f > c2[0] * f ? c1 : c2);
+          const elbow = (c1, c2) => (c1[1] - 0.5 * f * c1[0] > c2[1] - 0.5 * f * c2[0] ? c1 : c2);
+          [["legF", [s.ax, s.ay]], ["legB", [s.bx, s.by]]].forEach(([n, ft]) => {
+            const [kn, fo] = ik(hip, ft, THIGH, SHIN, knee);
+            setD(parts[n], P([hip, kn, fo]));
+          });
+          const hands = [];
+          [["armF", "a"], ["armB", "b"]].forEach(([n, k]) => {
+            const u = down(s[k + "sh"], f);
+            const el = [sh[0] + u[0] * UARM, sh[1] + u[1] * UARM];
+            const v = down(s[k + "sh"] + s[k + "el"], f);
+            const fk = [el[0] + v[0] * FARM, el[1] + v[1] * FARM];
+            const w = clamp(s[k + "w"], 0, 1);
+            const hand = [lerp(fk[0], s[k + "tx"], w), lerp(fk[1], s[k + "ty"], w)];
+            const [e2, h2] = ik(sh, hand, UARM, FARM, elbow);
+            setD(parts[n], P([sh, e2, h2]));
+            hands.push(h2);
+          });
+          return { head: hc, hands, hip };
+        }
+        const KER = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((k) => [k * 0.03, Math.exp(-((k / 2.3) ** 2))]);
+        function blend(raw, t) {
+          const out = {};
+          let ws = 0;
+          for (const [dt, w] of KER) {
+            const p = raw(clamp(t + dt, 0, DUR));
+            for (const k in p) out[k] = (out[k] || 0) + p[k] * w;
+            ws += w;
+          }
+          for (const k in out) out[k] /= ws;
+          return out;
+        }
+        const LAGGED = ["head", "ash", "ael", "aw", "atx", "aty", "bsh", "bel", "bw", "btx", "bty"];
+        function livePose(raw, t, phase) {
+          const s = blend(raw, t);
+          const lag = blend(raw, t - 0.05);
+          for (const k of LAGGED) s[k] = lag[k];
+          const br = Math.sin(t * 1.9 + phase);
+          s.hy += br * 1.3;
+          s.torso += br * 0.8;
+          s.head += Math.sin(t * 1.2 + phase * 2) * 1.6;
+          return s;
+        }
+        const ARMS = { ash: 8, ael: 12, aw: 0, atx: 0, aty: 0, bsh: -4, bel: 10, bw: 0, btx: 0, bty: 0 };
+        const base = (o) => ({ hx: 0, hy: 0, torso: 3, head: 0, ax: 0, ay: FL, bx: 0, by: FL, ...ARMS, ...o });
+        function standOn(x, f, fy) {
+          return base({ hx: x, hy: fy - Math.sqrt(LEG * LEG - 15 * 15), ax: x + f * 15, ay: fy, bx: x - f * 15, by: fy });
+        }
+        const mixPose = (a, b, p) => {
+          const o = {};
+          for (const k in a) o[k] = lerp(a[k], b[k], p);
+          return o;
+        };
+
+        // ---------- rig3 (2026-12-15, "smoother" update after the user's 3 reference shorts) ----------
+        // colored figures with a soft darker outline instead of black, planted-feet walk cycle, bold Inter titles.
+        // use: put the line //#include rig3 at the top of tools/body.js; render at 60 fps.
+        (function () {
+          const st = document.createElement("style");
+          st.textContent = '@font-face{font-family:"InterX";src:url("assets/fonts/Inter-Black.otf") format("opentype");font-weight:900}.bold{position:absolute;font-family:"InterX",sans-serif;font-weight:900;white-space:nowrap}';
+          document.head.appendChild(st);
+        })();
+        const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+        const shade = (h, k) => "#" + hexRgb(h).map((v) => Math.round(clamp(v * k, 0, 255)).toString(16).padStart(2, "0")).join("");
+        const sm3 = (t, a, b) => { const p = clamp((t - a) / (b - a), 0, 1); return p * p * p * (p * (6 * p - 15) + 10); };
+        const hold3 = (t, a, b, r = 0.25) => sm3(t, a, a + r) * (1 - sm3(t, b - r, b));
+        // colored stickman: same parts as the kit rig, so drawFig/livePose work unchanged
+        function makeFig3(parent, col, id, glow = true) {
+          const p = makeFig(parent, col, shade(col, 0.68), glow, id);
+          for (const n of ["armB", "legB", "torso", "legF", "armF"]) { p[n][0].setAttribute("stroke", shade(col, 0.35)); p[n][0].setAttribute("stroke-width", 30); }
+          p.head.setAttribute("stroke", shade(col, 0.35)); p.head.setAttribute("stroke-width", 5);
+          return p;
+        }
+        // walk with planted feet: d = distance walked (px, >=0), dir = +1 right / -1 left, stride S
+        function walk3(x0, dir, d, fy, S = 62) {
+          const x = x0 + dir * d;
+          const foot = (dd) => {
+            const c = ((dd % (2 * S)) + 2 * S) % (2 * S), d0 = dd - c;
+            if (c < S) return [x0 + dir * (d0 + S / 2), 0];
+            const q = (c - S) / S, e = q * q * (3 - 2 * q);
+            return [x0 + dir * (d0 + S / 2 + 2 * S * e), Math.sin(Math.PI * q) * 22];
+          };
+          const [ax, al] = foot(d), [bx, bl] = foot(d + S);
+          const s = standOn(x, dir, fy);
+          s.ax = ax; s.ay = fy - al; s.bx = bx; s.by = fy - bl;
+          const ph = (d / S) * Math.PI;
+          s.hy += -6 * Math.abs(Math.sin(ph)) + 3;
+          s.torso += 5;
+          s.ash = 8 + 26 * Math.sin(ph); s.bsh = -4 - 26 * Math.sin(ph);
+          return s;
+        }
+        // distance walked between t0 and t1 at speed v (px/s), eased start and stop
+        const walkD = (t, t0, t1, v) => { const T = t1 - t0, a = 0.3; if (t <= t0) return 0; const tt = Math.min(t, t1) - t0; const acc = (x) => (x < a ? (x * x) / (2 * a) : x - a / 2); const full = acc(T / 2) * 2; return v * (tt < T / 2 ? acc(tt) : full - acc(T - tt)); };
+
+        // ---------- "love is a puzzle. part 3" (winner sequel of 144/155, NEW RULES 2026-12-15b: 16 s, conflict in frame 1, TWIST, 60 fps): kitchen at night, the heart puzzle on the table has only HER piece left. Frame 1: he walks back in with the three pieces he took ("HE CAME BACK WITH HIS PIECES."). "I BROUGHT THEM BACK." He puts two in; she slowly looks up. TWIST: as he reaches with the last one, she pulls HER piece out, "I'M DONE PUTTING IT BACK.", stands up and walks out with it. He is left with a heart that can never close ("SHE TOOK HERS."). FOLLOW (≤1.5 s): the empty slot outline becomes a "+ FOLLOW" pill on the table, he taps it. ----------
+        E("svg").children[1].style.display = "none";
+        const SVG = E("svg");
+        const defs = SVG.querySelector("defs");
+        const K = 0.85, PXs = 16, PYs = 640, LW = 1233, LH = 717, FY = 600;
+        const HIM = "#5aa9ff", HER = "#ff7eb6", RED = "#ff3b30";
+        const JX = 616, TBY = FY - 150, SEAT = FY - 126, XH = JX - 200, XS = JX + 200, XST = 446;
+        const BS = 1.5, BC = [JX, TBY - 126];
+        const HEART = "M0 30 C-66 -14 -50 -66 0 -36 C50 -66 66 -14 0 30 Z";
+        const QR = [[-70, -70, 70, 56], [0, -70, 70, 56], [-70, -14, 70, 60], [0, -14, 70, 60]];
+        const QC = [[-24, -40], [24, -40], [-18, 4], [18, 4]];
+        const slotW = (i) => [BC[0] + QC[i][0] * BS, BC[1] + QC[i][1] * BS];
+        const lampG = svgEl("radialGradient", { id: "lampG3", cx: 0.5, cy: 0.5, r: 0.5 }, defs);
+        svgEl("stop", { offset: 0, "stop-color": "#ffd9a0", "stop-opacity": 0.5 }, lampG); svgEl("stop", { offset: 1, "stop-color": "#ffd9a0", "stop-opacity": 0 }, lampG);
+        const pcGlow = svgEl("radialGradient", { id: "pcGlow3", cx: 0.5, cy: 0.5, r: 0.5 }, defs);
+        svgEl("stop", { offset: 0, "stop-color": "#ff7eb6", "stop-opacity": 0.8 }, pcGlow); svgEl("stop", { offset: 1, "stop-color": "#ff7eb6", "stop-opacity": 0 }, pcGlow);
+        const cp = svgEl("clipPath", { id: "pcP3" }, defs);
+        svgEl("rect", { x: 0, y: 0, width: LW, height: LH, rx: 26 }, cp);
+        for (let i = 0; i < 4; i++) { const c = svgEl("clipPath", { id: `qP3${i}` }, defs); svgEl("rect", { x: QR[i][0], y: QR[i][1], width: QR[i][2], height: QR[i][3] }, c); }
+        const outer = svgEl("g", { transform: `translate(${PXs} ${PYs}) scale(${K})` }, SVG);
+        const g = svgEl("g", { "clip-path": "url(#pcP3)" }, outer);
+        svgEl("rect", { x: 0, y: 0, width: LW, height: LH, fill: "#141220" }, g);
+        // window, door on the right, pendant lamp
+        svgEl("rect", { x: 80, y: 110, width: 230, height: 200, fill: "#0b1020", stroke: "#000", "stroke-width": 6 }, g);
+        svgEl("path", { d: "M195 110 L195 310 M80 210 L310 210", stroke: "#000", "stroke-width": 5 }, g);
+        svgEl("rect", { x: 1040, y: 250, width: 150, height: FY - 250, fill: "#221c18", stroke: "#000", "stroke-width": 6 }, g);
+        svgEl("circle", { cx: 1062, cy: 440, r: 8, fill: "#c9a96a", stroke: "#000", "stroke-width": 3 }, g);
+        svgEl("path", { d: `M${JX} 0 L${JX} 90`, stroke: "#000", "stroke-width": 5 }, g);
+        svgEl("path", { d: `M${JX - 46} 130 L${JX + 46} 130 L${JX + 24} 90 L${JX - 24} 90 Z`, fill: "#f6dca0", stroke: "#000", "stroke-width": 6 }, g);
+        const glow = svgEl("circle", { cx: JX, cy: 300, r: 420, fill: "url(#lampG3)", opacity: 0.55 }, g);
+        svgEl("rect", { x: 0, y: FY, width: LW, height: LH - FY, fill: "#1b1a22" }, g);
+        svgEl("path", { d: `M0 ${FY} L${LW} ${FY}`, stroke: "#000", "stroke-width": 6 }, g);
+        // chairs (back away from the table)
+        for (const [x, f] of [[XH, 1], [XS, -1]]) {
+          svgEl("path", { d: `M${x - 44 * f} ${SEAT - 150} L${x - 44 * f} ${FY}`, stroke: "#3a2a1e", "stroke-width": 12, "stroke-linecap": "round" }, g);
+          svgEl("rect", { x: x - 50, y: SEAT + 6, width: 100, height: 14, rx: 4, fill: "#5a3e28", stroke: "#000", "stroke-width": 5 }, g);
+          svgEl("path", { d: `M${x + 40 * f} ${SEAT + 20} L${x + 40 * f} ${FY}`, stroke: "#3a2a1e", "stroke-width": 9 }, g);
+        }
+        const figs = svgEl("g", {}, g);
+        // table + board in front of the figures
+        svgEl("rect", { x: JX - 150, y: TBY, width: 300, height: 18, rx: 4, fill: "#6a4a30", stroke: "#000", "stroke-width": 6 }, g);
+        for (const lx of [JX - 125, JX + 125]) svgEl("rect", { x: lx - 8, y: TBY + 18, width: 16, height: FY - TBY - 18, fill: "#3a2a1e", stroke: "#000", "stroke-width": 4 }, g);
+        const board = svgEl("g", { transform: `translate(${BC[0]} ${BC[1]}) scale(${BS})` }, g);
+        svgEl("path", { d: `M-20 84 L0 64 L20 84`, fill: "none", stroke: "#3a2a1e", "stroke-width": 5 }, board);
+        svgEl("rect", { x: -84, y: -76, width: 168, height: 140, rx: 6, fill: "#2a2a30", stroke: "#000", "stroke-width": 5 }, board);
+        svgEl("path", { d: HEART, fill: "#1a1a1e", stroke: "#666", "stroke-width": 2.5, "stroke-dasharray": "6 5" }, board);
+        const slotHi = svgEl("rect", { x: QR[3][0], y: QR[3][1], width: QR[3][2], height: QR[3][3], fill: "none", stroke: "#ff7eb6", "stroke-width": 3, opacity: 0 }, board);
+        const pcs = svgEl("g", {}, g);
+        const dark = svgEl("rect", { x: 0, y: 0, width: LW, height: LH, fill: "#000", opacity: 0 }, g);
+        const fx = svgEl("g", {}, g);
+        svgEl("rect", { x: 3, y: 3, width: LW - 6, height: LH - 6, rx: 24, fill: "none", stroke: "#22263a", "stroke-width": 6 }, outer);
+        const pieces = [0, 1, 2, 3].map((i) => {
+          const pg = svgEl("g", {}, pcs);
+          if (i === 3) svgEl("circle", { r: 70, fill: "url(#pcGlow3)", cx: QC[3][0], cy: QC[3][1], class: "pglow", opacity: 0 }, pg);
+          const c = svgEl("g", { "clip-path": `url(#qP3${i})` }, pg);
+          svgEl("path", { d: HEART, fill: i === 3 ? "#ff5a8a" : RED, stroke: "#000", "stroke-width": 4 }, c);
+          svgEl("rect", { x: QR[i][0], y: QR[i][1], width: QR[i][2], height: QR[i][3], fill: "none", stroke: "#000", "stroke-width": 2.5 }, c);
+          return pg;
+        });
+        const herGlow = pieces[3].querySelector(".pglow");
+        function setPiece(i, p, sc, rot = 0) {
+          // p = world position of the piece's own centre (QC), sc = scale
+          const s = sc * BS;
+          pieces[i].setAttribute("transform", `translate(${r1(p[0] - QC[i][0] * s)} ${r1(p[1] - QC[i][1] * s)}) rotate(${r1(rot)} ${r1(QC[i][0] * s)} ${r1(QC[i][1] * s)}) scale(${s.toFixed(3)})`);
+        }
+
+        function mkBub(parent) {
+          const g2 = svgEl("g", { opacity: 0 }, parent);
+          const rc = svgEl("rect", { y: -42, height: 64, rx: 20, fill: "#fff", stroke: "#0b0f1a", "stroke-width": 5 }, g2);
+          const tx = svgEl("text", { x: 0, y: 4, "font-family": "InterX, sans-serif", "font-weight": 900, "font-size": 38, fill: "#0b0f1a", "text-anchor": "middle" }, g2);
+          return { g: g2, rc, tx };
+        }
+        function bub(b, txt, x, y, t, t0, d) {
+          const on = t >= t0 && t < t0 + d;
+          const a = on ? sm3(t, t0, t0 + 0.15) * (1 - sm3(t, t0 + d - 0.15, t0 + d)) : 0;
+          b.g.setAttribute("opacity", a.toFixed(3));
+          if (!on) return;
+          const w = txt.length * 24 + 48;
+          x = clamp(x, w / 2 + 20, LW - w / 2 - 20);
+          b.rc.setAttribute("x", r1(-w / 2)); b.rc.setAttribute("width", r1(w)); b.tx.textContent = txt;
+          b.g.setAttribute("transform", `translate(${r1(x)} ${r1(y - 10 * (1 - sm3(t, t0, t0 + 0.2)))}) scale(${(0.85 + 0.15 * backOut((t - t0) / 0.25)).toFixed(3)})`);
+        }
+        const reach = (s, k, p, h = "a") => { s[h + "w"] = k; s[h + "tx"] = p[0]; s[h + "ty"] = p[1]; return s; };
+        const pH = makeFig3(figs, HIM, "him"), pS = makeFig3(figs, HER, "her");
+        const bun = svgEl("circle", { r: 15, fill: HER, stroke: shade(HER, 0.35), "stroke-width": 5 }, pS.g);
+
+        // ---------- beats ----------
+        const T_IN = 1.6, T_SAY = 1.7, T_P0 = 3.3, T_P2 = 4.6, T_REACH = 5.7, T_TAKE = 6.3, T_WAIT = 6.6, T_UP = 7.3, T_SAY2 = 7.5, T_WALK = 8.9, T_GONE = 11.0, T_L3 = 9.6, T_SIT = 10.6, T_CTA = 12.2, T_TAP = 13.0, T_ASK = 13.6;
+        const CTAP = [JX - 20, TBY + 80];
+        const sitPose = (x, f) => base({ hx: x, hy: SEAT, torso: 6, head: 4, ax: x + 74 * f, ay: FY, bx: x + 56 * f, by: FY });
+        function him(t) {
+          let s;
+          if (t < T_IN) s = walk3(-140, 1, walkD(t, 0, T_IN, 450), FY);
+          else s = standOn(XST, 1, FY);
+          if (t > T_IN - 0.3 && t < T_IN + 0.3) s = mixPose(walk3(-140, 1, walkD(t, 0, T_IN, 450), FY), standOn(XST, 1, FY), sm3(t, T_IN - 0.3, T_IN + 0.3));
+          if (t > T_SIT - 0.2) s = mixPose(standOn(XST, 1, FY), sitPose(XH, 1), sm3(t, T_SIT, T_SIT + 0.8));
+          // holds the pieces at his chest
+          const hc = t < T_SIT ? 1 : 1 - sm3(t, T_SIT, T_SIT + 0.6);
+          reach(s, hc, [s.hx + 70, s.hy - 120]);
+          // places piece 0 and 2
+          for (const [tp, i] of [[T_P0, 0], [T_P2, 2]]) { const k = hold3(t, tp - 0.6, tp + 0.25, 0.3); if (k > 0) { reach(s, k, slotW(i)); s.torso += 16 * k; } }
+          // reaches with the last one, stops
+          const r = hold3(t, T_REACH, T_WAIT + 0.9, 0.35); if (r > 0) { reach(s, r, [lerp(s.hx + 70, slotW(1)[0] - 40, 1), slotW(1)[1] + 10]); s.torso += 14 * r; }
+          s.head = lerp(s.head, 12, hold3(t, T_P0 - 0.6, T_WAIT, 0.3));
+          s.head = lerp(s.head, -6, hold3(t, T_WAIT, T_WALK + 0.8, 0.3));
+          const sk = sm3(t, T_SIT + 0.4, T_SIT + 1.4); s.head = lerp(s.head, 34, sk); s.torso += 14 * sk;
+          // CTA tap
+          const tp = hold3(t, T_TAP - 0.35, T_TAP + 0.45, 0.25); if (tp > 0) { reach(s, tp, [CTAP[0] - 30, CTAP[1] + 6], "b"); s.head = lerp(s.head, 10, tp); }
+          return s;
+        }
+        function her(t) {
+          let s = sitPose(XS, -1);
+          s.head = lerp(32, 4, sm3(t, T_SAY, T_P2));
+          s.torso += 10 * (1 - sm3(t, T_SAY, T_P2));
+          // takes her piece out
+          const tk = hold3(t, T_REACH, T_TAKE + 0.35, 0.3);
+          if (tk > 0) { reach(s, tk, t < T_TAKE ? slotW(3) : [lerp(slotW(3)[0], XS - 40, sm3(t, T_TAKE, T_TAKE + 0.35)), lerp(slotW(3)[1], SEAT - 120, sm3(t, T_TAKE, T_TAKE + 0.35))]); s.torso += 16 * tk; }
+          // stands up, walks out with it
+          if (t > T_UP) { const st = t < T_WALK ? standOn(XS, 1, FY) : walk3(XS, 1, walkD(t, T_WALK, T_GONE + 1, 330), FY); s = mixPose(s, st, sm3(t, T_UP, T_UP + 0.6)); }
+          const hold = t > T_TAKE + 0.2 ? 1 : 0;
+          if (hold) reach(s, 1, [s.hx + (t > T_UP + 0.3 ? 40 : -40), s.hy - 150]);
+          s.head = lerp(s.head, -6, hold3(t, T_SAY2, T_WALK, 0.3));
+          return s;
+        }
+
+        // ---------- texts ----------
+        const div = (css, cls = "bold") => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; E("stage").appendChild(d); return d; };
+        const T1 = div("left:0;width:1080px;top:270px;text-align:center;font-size:66px;color:#fff;letter-spacing:-0.01em"); T1.textContent = "LOVE IS A PUZZLE. PART 3";
+        const T2 = div("left:0;width:1080px;top:360px;text-align:center;font-size:50px;color:#d8e6ff;letter-spacing:-0.01em");
+        const T3 = div("left:0;width:1080px;top:432px;text-align:center;font-size:84px;color:#ff7eb6;letter-spacing:-0.01em;text-shadow:0 0 26px rgba(255,126,182,0.5);opacity:0"); T3.textContent = "SHE TOOK HERS.";
+        const ASK = div("left:0;width:1080px;top:1300px;text-align:center;font-size:38px;color:#9fd8ff;opacity:0"); ASK.textContent = "TAKE HIM BACK OR KEEP YOUR PIECE?";
+        const fade = div("left:0;top:0;width:1080px;height:1920px;background:#000;opacity:0", ""); fade.style.position = "absolute";
+        const bubs = Array.from({ length: 3 }, () => mkBub(fx));
+        const cta = svgEl("g", { opacity: 0 }, fx);
+        const cR = svgEl("rect", { x: -100, y: -30, width: 200, height: 60, rx: 30, fill: "#fff", stroke: RED, "stroke-width": 5 }, cta);
+        const cT = svgEl("text", { x: 0, y: 11, "font-family": "InterX, sans-serif", "font-weight": 900, "font-size": 30, fill: RED, "text-anchor": "middle" }, cta);
+        const minis = Array.from({ length: 10 }, () => svgEl("path", { d: "M0 6 C-13 -2 -9 -13 0 -7 C9 -13 13 -2 0 6 Z", fill: RED, stroke: "#000", "stroke-width": 2, opacity: 0 }, fx));
+        const clicks = Array.from({ length: 6 }, (_, i) => svgEl("path", { d: `M${r1(10 * Math.cos(i * 1.05))} ${r1(10 * Math.sin(i * 1.05))} L${r1(20 * Math.cos(i * 1.05))} ${r1(20 * Math.sin(i * 1.05))}`, stroke: "#fff3b0", "stroke-width": 3, "stroke-linecap": "round", opacity: 0 }, fx));
+
+        function render(t) {
+          const qh = drawFig(pH, livePose(him, t, 0.4), 1);
+          const hf = t > T_UP + 0.3 ? 1 : -1;
+          const qs = drawFig(pS, livePose(her, t, 1.4), hf);
+          bun.setAttribute("cx", r1(qs.head[0] - 24 * hf)); bun.setAttribute("cy", r1(qs.head[1] - 18));
+          const hh = qh.hands[0], sh = qs.hands[0];
+          // his pieces: in his hand until placed
+          [[0, T_P0, 0], [2, T_P2, 1], [1, 99, 2]].forEach(([i, tp, j]) => {
+            const inHand = [hh[0] + 8 * j - 8, hh[1] - 6 * j];
+            const q = sm3(t, tp - 0.25, tp);
+            const p = [lerp(inHand[0], slotW(i)[0], q), lerp(inHand[1], slotW(i)[1], q)];
+            setPiece(i, p, lerp(0.75, 1, q), (1 - q) * (j * 12 - 10));
+          });
+          // her piece: in the board until she takes it
+          const tq = sm3(t, T_TAKE - 0.15, T_TAKE + 0.05);
+          setPiece(3, [lerp(slotW(3)[0], sh[0] - 6, tq), lerp(slotW(3)[1], sh[1] - 8, tq)], lerp(1, 0.8, tq), 0);
+          herGlow.setAttribute("opacity", (0.9 * hold3(t, T_TAKE, T_GONE, 0.4)).toFixed(3));
+          slotHi.setAttribute("opacity", (0.9 * hold3(t, T_TAKE + 0.1, T_CTA, 0.3) * (0.6 + 0.4 * Math.sin(t * 6))).toFixed(3));
+          clicks.forEach((e) => { let o = 0; for (const tp of [T_P0, T_P2, T_TAKE]) o = Math.max(o, sm3(t, tp - 0.02, tp) * (1 - sm3(t, tp + 0.05, tp + 0.3))); e.setAttribute("opacity", o.toFixed(3)); const c = t < T_P2 - 0.3 ? slotW(0) : t < T_TAKE - 0.3 ? slotW(2) : slotW(3); e.setAttribute("transform", `translate(${r1(c[0])} ${r1(c[1])}) scale(2.6)`); });
+          bub(bubs[0], "I BROUGHT THEM BACK.", qh.head[0] + 100, qh.head[1] - 90, t, T_SAY, 1.4);
+          bub(bubs[1], "WAIT...", qh.head[0] + 40, qh.head[1] - 90, t, T_WAIT, 0.9);
+          bub(bubs[2], "I'M DONE PUTTING IT BACK.", qs.head[0] - 120, qs.head[1] - 95, t, T_SAY2, 1.4);
+          dark.setAttribute("opacity", (0.32 * sm3(t, T_WALK, T_GONE)).toFixed(3));
+          glow.setAttribute("opacity", (0.55 - 0.3 * sm3(t, T_WALK, T_GONE)).toFixed(3));
+          // CTA pill on the table
+          const on = t > T_CTA, tapped = t > T_TAP;
+          const cq = sm3(t, T_CTA, T_CTA + 0.35);
+          cta.setAttribute("opacity", on ? 1 : 0);
+          const pb = tapped ? 1 + 0.14 * Math.sin(Math.PI * clamp((t - T_TAP) / 0.25, 0, 1)) : 1;
+          cta.setAttribute("transform", `translate(${CTAP[0]} ${r1(lerp(CTAP[1] - 60, CTAP[1], cq))}) scale(${((0.5 + 0.5 * backOut(cq)) * pb).toFixed(3)})`);
+          cT.textContent = tapped ? "FOLLOWING ✓" : "+ FOLLOW"; cT.setAttribute("font-size", tapped ? 24 : 30);
+          cR.setAttribute("fill", tapped ? RED : "#fff"); cT.setAttribute("fill", tapped ? "#fff" : RED);
+          minis.forEach((h, i) => { const q = clamp((t - T_TAP) / 1.2, 0, 1), a = (i / 10) * Math.PI * 2; h.setAttribute("opacity", tapped && q < 1 ? (1 - q).toFixed(3) : 0); h.setAttribute("transform", `translate(${r1(CTAP[0] + Math.cos(a) * 150 * Math.sqrt(q))} ${r1(CTAP[1] - 20 + Math.sin(a) * 90 * Math.sqrt(q) - 40 * q)}) scale(${(1.3 - 0.4 * q).toFixed(3)})`); });
+          const L2 = "HE CAME BACK WITH HIS PIECES.";
+          T2.textContent = L2.slice(0, Math.max(0, Math.floor((t - 0.15) * 34)));
+          T3.style.opacity = sm3(t, T_L3, T_L3 + 0.3).toFixed(3);
+          T3.style.transform = `scale(${(0.9 + 0.1 * backOut((t - T_L3) / 0.3)).toFixed(3)})`;
+          ASK.style.opacity = sm3(t, T_ASK, T_ASK + 0.4).toFixed(3);
+          fade.style.opacity = sm3(t, DUR - 0.35, DUR - 0.02).toFixed(3);
+        }
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        const clock = { t: 0 };
+        tl.to(clock, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+        window.__timelines["main"] = tl;
+        render(0);
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
