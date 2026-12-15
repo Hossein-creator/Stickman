@@ -11,6 +11,12 @@ Why: views -84 % (TT) / -93 % (IG). The hits were imbalance stories with an ACTI
 7. **Two captions per reel** in the caption file: `INSTAGRAM:` block (with "Follow @silent.stickman …") and `TIKTOK:` block (no @handle; "Follow for part 2" / "Follow for #N+1"), plus a `YOUTUBE SHORT TITLE:` line ("Love is a … #N #love #relationship").
 8. **Posting:** 1 reel per day at **10:00 (Berlin)**, no gaps, never 2 a day. Every reel also goes up as a YouTube Short.
 
+## 🆕 NEW FORMATS 2026-12-15 (user: "beide formate dazu nehmen")
+Both test formats are now part of the rotation. Build them with `//#include rig3` (colored smoother figures, planted-feet walk, Inter Black titles) and render at **60 fps** (`rr.sh ... render out.mp4 60`).
+- **LANES "WHO SURVIVES ___?"** (template: `videos/168-who-survives-the-storm`): 4 stacked lanes, one couple type per lane in its own color (e.g. PHONE / PROUD / JEALOUS / EFFORT), same challenge for all, live LOVE % bar per lane, losers turn gray, the winner lane gets a gold frame + "1ST", end line + "WHICH COUPLE ARE YOU? 1, 2, 3 OR 4?", CTA pill next to 1ST.
+- **SPOTLIGHT SPLIT "SAME ___. TWO ENDINGS."** (template: `videos/169-same-fight-two-endings`): the same start in both panels, top = the bad choice (cold blue spotlight, e.g. PRIDE), bottom = the good choice (warm orange spotlight, e.g. TALK), end line + either-or question, CTA from the warm lamp.
+- The user will say how the mix per "generieren" run should look (message was cut off; waiting for it).
+
 ## 📊 STATS 2026-11-10 (user's analysis: 47 TikToks + 46 IG reels, https://claude.ai/artifact/MxJf1BA9dey8ZwQGfvZJW2)
 - Totals: TikTok 5.54M views → 7,804 followers (1.4 per 1k views); Instagram 11.69M views → 3,931 followers (0.34 per 1k).
 - **LOVE IS A ___ is the engine:** TT median 333k (6/9 hits ≥40k), IG median 259k, shared by 1.4 % of viewers. Emotional scenes median ~5-10k, tag memes 1.7k (0 hits on TT), motivation 2.2k (0 hits).
