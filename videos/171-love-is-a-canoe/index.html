@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "HFMono";
+        src: url("assets/fonts/consolab.ttf") format("truetype");
+        font-weight: 700;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      #stage svg {
+        position: absolute;
+        inset: 0;
+      }
+      .mono {
+        position: absolute;
+        font-family: "HFMono", monospace;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      /* everything readable stays inside the Instagram safe area: x 120-960, y 220-1500 */
+      #head {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 222px;
+        text-align: center;
+        font-family: "HFMono", monospace;
+        font-weight: 700;
+        font-size: 38px;
+        letter-spacing: 0.12em;
+        line-height: 1.45;
+        color: #fff;
+        text-shadow: 0 0 16px rgba(255, 255, 255, 0.3);
+      }
+      #head .ghost {
+        visibility: hidden;
+      }
+      #ctr {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 430px;
+        text-align: center;
+        font-family: "HFMono", monospace;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      #ctr .lbl {
+        font-size: 26px;
+        letter-spacing: 0.24em;
+        color: #9a9a9a;
+        vertical-align: middle;
+      }
+      #num {
+        display: inline-block;
+        min-width: 2.4ch;
+        font-size: 58px;
+        letter-spacing: 0.08em;
+        color: #fff;
+        vertical-align: middle;
+        text-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+      }
+      #tag {
+        display: inline-block;
+        min-width: 5.2ch;
+        padding: 6px 12px 4px;
+        font-size: 26px;
+        letter-spacing: 0.18em;
+        vertical-align: middle;
+        visibility: hidden;
+      }
+      #tag.fail {
+        visibility: visible;
+        background: #d62a2a;
+        color: #fff;
+      }
+      #tag.pass {
+        visibility: visible;
+        background: #fff;
+        color: #000;
+        box-shadow: 0 0 22px rgba(255, 255, 255, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="13" data-track-index="0">
+        <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.12" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0.04" />
+            </linearGradient>
+            <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.32" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="dustG" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#b5b5b5" stop-opacity="0.8" />
+              <stop offset="1" stop-color="#b5b5b5" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="ply" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9c29b" />
+              <stop offset="1" stop-color="#8f7858" />
+            </linearGradient>
+            <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#000" stop-opacity="0.45" />
+              <stop offset="1" stop-color="#000" stop-opacity="1" />
+            </linearGradient>
+            <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="12" />
+            </filter>
+            <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+                      <linearGradient id="panelBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0c0c0e" />
+              <stop offset="1" stop-color="#111318" />
+            </linearGradient>
+            <linearGradient id="abyss" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#05070a" />
+              <stop offset="1" stop-color="#1c2433" />
+            </linearGradient>
+            <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ddd6c6" />
+              <stop offset="1" stop-color="#a39a88" />
+            </linearGradient>
+            <linearGradient id="redBeam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff4a4a" stop-opacity="0.75" />
+              <stop offset="0.7" stop-color="#ff6a6a" stop-opacity="0.2" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0.08" />
+            </linearGradient>
+            <radialGradient id="redGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ff3b30" stop-opacity="0.7" />
+              <stop offset="1" stop-color="#ff3b30" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="phoneGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#6aa8ff" stop-opacity="0.75" />
+              <stop offset="0.5" stop-color="#4f8cff" stop-opacity="0.28" />
+              <stop offset="1" stop-color="#4f8cff" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6e665a" />
+              <stop offset="0.25" stop-color="#3a352f" />
+              <stop offset="1" stop-color="#0c0b0a" />
+            </linearGradient>
+            <radialGradient id="fireGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffb347" stop-opacity="0.75" />
+              <stop offset="0.4" stop-color="#ff7a1a" stop-opacity="0.28" />
+              <stop offset="1" stop-color="#ff5a00" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="brickT" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d0704a" />
+              <stop offset="1" stop-color="#9a4a2e" />
+            </linearGradient>
+            <linearGradient id="brickB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8a7a72" />
+              <stop offset="1" stop-color="#5a504a" />
+            </linearGradient>
+            <linearGradient id="roofT" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5a5f72" />
+              <stop offset="1" stop-color="#2e3240" />
+            </linearGradient>
+            <radialGradient id="winGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffd27a" stop-opacity="0.8" />
+              <stop offset="0.5" stop-color="#ffb347" stop-opacity="0.25" />
+              <stop offset="1" stop-color="#ff9a30" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="fabT" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f2ead8" />
+              <stop offset="1" stop-color="#cfc4ac" />
+            </linearGradient>
+            <linearGradient id="fabB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9a958a" />
+              <stop offset="1" stop-color="#77736a" />
+            </linearGradient>
+          </defs>
+          <!-- world: floor at world y 600 -> screen y 1400, world x 400 -> screen x 540 -->
+          <g transform="translate(540 1400) scale(1.45) translate(-400 -600)">
+            <g id="beams"></g>
+            <g id="back"></g>
+            
+            <use href="#world" transform="translate(0 1200) scale(1 -1)" opacity="0.16" />
+            <rect x="-200" y="600" width="1200" height="260" fill="url(#floorFade)" />
+            <rect x="-600" y="858" width="2000" height="1400" fill="#000" />
+            <rect x="-200" y="599" width="1200" height="2" fill="#2a2a2a" />
+            <g id="world"></g>
+          </g>
+        </svg>
+        <style>
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+</style>
+        <div id="head">
+          <div id="h1"></div>
+          <div id="h2"></div>
+        </div>
+      </div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="13" data-track-index="1"></audio>
+    </div>
+
+    <script>
+      (function () {
+        const DUR = 13;
+        const FL = 600, BX0 = 380, BX1 = 520, BTOP = 410, TOPF = 404, SX = 250;
+        const THIGH = 80, SHIN = 78, LEG = 154;
+        const UARM = 64, FARM = 60, TORSO = 116, NECK = 12, HEADR = 31;
+        const NS = "http://www.w3.org/2000/svg";
+        const svgEl = (tag, attrs, parent) => {
+          const e = document.createElementNS(NS, tag);
+          for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+          if (parent) parent.appendChild(e);
+          return e;
+        };
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const lerp = (a, b, p) => a + (b - a) * p;
+        const ease = (p) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(p, 0, 1));
+        const backOut = (p) => { p = clamp(p, 0, 1); const s = 2.2; return 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2); };
+        const win = (t, a, b) => ease((t - a) / (b - a));
+        const rad = (x) => (x * Math.PI) / 180;
+        const down = (a, f) => [Math.sin(rad(a)) * f, Math.cos(rad(a))];
+        const up = (a, f) => [Math.sin(rad(a)) * f, -Math.cos(rad(a))];
+        const r1 = (v) => Math.round(v * 10) / 10;
+        const E = (id) => document.getElementById(id);
+        let seed = 31;
+        const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+        // ---------- rig v2 (from reel 05): blended poses, head/arm follow-through, breathing ----------
+        function makeFig(parent, front, back, glow, id) {
+          const g = svgEl("g", { id }, parent);
+          if (glow) parent.insertBefore(svgEl("use", { href: "#" + id, filter: "url(#blur)", opacity: 0.45 }), g);
+          const parts = { g };
+          for (const [n, col] of [["armB", back], ["legB", back], ["torso", front], ["legF", front], ["armF", front]]) {
+            const o = svgEl("path", { fill: "none", stroke: "#000", "stroke-width": 34, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+            const w = svgEl("path", { fill: "none", stroke: col, "stroke-width": 22, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+            parts[n] = [o, w];
+          }
+          parts.head = svgEl("circle", { r: HEADR, fill: front, stroke: "#000", "stroke-width": 6 }, g);
+          return parts;
+        }
+        function ik(a, b, l1, l2, pick) {
+          let dx = b[0] - a[0], dy = b[1] - a[1];
+          let d = Math.hypot(dx, dy);
+          const maxd = l1 + l2 - 0.5;
+          if (d > maxd) {
+            b = [a[0] + (dx / d) * maxd, a[1] + (dy / d) * maxd];
+            dx = b[0] - a[0];
+            dy = b[1] - a[1];
+            d = maxd;
+          }
+          d = Math.max(d, Math.abs(l1 - l2) + 1);
+          const al = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+          const base = Math.atan2(dy, dx);
+          const c1 = [a[0] + Math.cos(base + al) * l1, a[1] + Math.sin(base + al) * l1];
+          const c2 = [a[0] + Math.cos(base - al) * l1, a[1] + Math.sin(base - al) * l1];
+          return [pick(c1, c2), b];
+        }
+        const P = (pts) => "M" + pts.map((p) => r1(p[0]) + " " + r1(p[1])).join("L");
+        const setD = (pair, d) => {
+          pair[0].setAttribute("d", d);
+          pair[1].setAttribute("d", d);
+        };
+        // flat pose: hx hy torso head ax ay bx by | per arm a*/b*: sh el w tx ty
+        function drawFig(parts, s, f) {
+          const hip = [s.hx, s.hy];
+          const tu = up(s.torso, f);
+          const sh = [hip[0] + tu[0] * TORSO, hip[1] + tu[1] * TORSO];
+          const nk = [hip[0] + tu[0] * (TORSO + NECK), hip[1] + tu[1] * (TORSO + NECK)];
+          const hu = up(s.torso + s.head, f);
+          const hc = [nk[0] + hu[0] * HEADR, nk[1] + hu[1] * HEADR];
+          setD(parts.torso, P([hip, sh, nk]));
+          parts.head.setAttribute("cx", r1(hc[0]));
+          parts.head.setAttribute("cy", r1(hc[1]));
+          const knee = (c1, c2) => (c1[0] * f > c2[0] * f ? c1 : c2);
+          const elbow = (c1, c2) => (c1[1] - 0.5 * f * c1[0] > c2[1] - 0.5 * f * c2[0] ? c1 : c2);
+          [["legF", [s.ax, s.ay]], ["legB", [s.bx, s.by]]].forEach(([n, ft]) => {
+            const [kn, fo] = ik(hip, ft, THIGH, SHIN, knee);
+            setD(parts[n], P([hip, kn, fo]));
+          });
+          const hands = [];
+          [["armF", "a"], ["armB", "b"]].forEach(([n, k]) => {
+            const u = down(s[k + "sh"], f);
+            const el = [sh[0] + u[0] * UARM, sh[1] + u[1] * UARM];
+            const v = down(s[k + "sh"] + s[k + "el"], f);
+            const fk = [el[0] + v[0] * FARM, el[1] + v[1] * FARM];
+            const w = clamp(s[k + "w"], 0, 1);
+            const hand = [lerp(fk[0], s[k + "tx"], w), lerp(fk[1], s[k + "ty"], w)];
+            const [e2, h2] = ik(sh, hand, UARM, FARM, elbow);
+            setD(parts[n], P([sh, e2, h2]));
+            hands.push(h2);
+          });
+          return { head: hc, hands, hip };
+        }
+        const KER = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((k) => [k * 0.03, Math.exp(-((k / 2.3) ** 2))]);
+        function blend(raw, t) {
+          const out = {};
+          let ws = 0;
+          for (const [dt, w] of KER) {
+            const p = raw(clamp(t + dt, 0, DUR));
+            for (const k in p) out[k] = (out[k] || 0) + p[k] * w;
+            ws += w;
+          }
+          for (const k in out) out[k] /= ws;
+          return out;
+        }
+        const LAGGED = ["head", "ash", "ael", "aw", "atx", "aty", "bsh", "bel", "bw", "btx", "bty"];
+        function livePose(raw, t, phase) {
+          const s = blend(raw, t);
+          const lag = blend(raw, t - 0.05);
+          for (const k of LAGGED) s[k] = lag[k];
+          const br = Math.sin(t * 1.9 + phase);
+          s.hy += br * 1.3;
+          s.torso += br * 0.8;
+          s.head += Math.sin(t * 1.2 + phase * 2) * 1.6;
+          return s;
+        }
+        const ARMS = { ash: 8, ael: 12, aw: 0, atx: 0, aty: 0, bsh: -4, bel: 10, bw: 0, btx: 0, bty: 0 };
+        const base = (o) => ({ hx: 0, hy: 0, torso: 3, head: 0, ax: 0, ay: FL, bx: 0, by: FL, ...ARMS, ...o });
+        function standOn(x, f, fy) {
+          return base({ hx: x, hy: fy - Math.sqrt(LEG * LEG - 15 * 15), ax: x + f * 15, ay: fy, bx: x - f * 15, by: fy });
+        }
+        const mixPose = (a, b, p) => {
+          const o = {};
+          for (const k in a) o[k] = lerp(a[k], b[k], p);
+          return o;
+        };
+
+        // ---------- rig3 (2026-12-15, "smoother" update after the user's 3 reference shorts) ----------
+        // colored figures with a soft darker outline instead of black, planted-feet walk cycle, bold Inter titles.
+        // use: put the line //#include rig3 at the top of tools/body.js; render at 60 fps.
+        (function () {
+          const st = document.createElement("style");
+          st.textContent = '@font-face{font-family:"InterX";src:url("assets/fonts/Inter-Black.otf") format("opentype");font-weight:900}.bold{position:absolute;font-family:"InterX",sans-serif;font-weight:900;white-space:nowrap}';
+          document.head.appendChild(st);
+        })();
+        const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+        const shade = (h, k) => "#" + hexRgb(h).map((v) => Math.round(clamp(v * k, 0, 255)).toString(16).padStart(2, "0")).join("");
+        const sm3 = (t, a, b) => { const p = clamp((t - a) / (b - a), 0, 1); return p * p * p * (p * (6 * p - 15) + 10); };
+        const hold3 = (t, a, b, r = 0.25) => sm3(t, a, a + r) * (1 - sm3(t, b - r, b));
+        // colored stickman: same parts as the kit rig, so drawFig/livePose work unchanged
+        function makeFig3(parent, col, id, glow = true) {
+          const p = makeFig(parent, col, shade(col, 0.68), glow, id);
+          for (const n of ["armB", "legB", "torso", "legF", "armF"]) { p[n][0].setAttribute("stroke", shade(col, 0.35)); p[n][0].setAttribute("stroke-width", 30); }
+          p.head.setAttribute("stroke", shade(col, 0.35)); p.head.setAttribute("stroke-width", 5);
+          return p;
+        }
+        // walk with planted feet: d = distance walked (px, >=0), dir = +1 right / -1 left, stride S
+        function walk3(x0, dir, d, fy, S = 62) {
+          const x = x0 + dir * d;
+          const foot = (dd) => {
+            const c = ((dd % (2 * S)) + 2 * S) % (2 * S), d0 = dd - c;
+            if (c < S) return [x0 + dir * (d0 + S / 2), 0];
+            const q = (c - S) / S, e = q * q * (3 - 2 * q);
+            return [x0 + dir * (d0 + S / 2 + 2 * S * e), Math.sin(Math.PI * q) * 22];
+          };
+          const [ax, al] = foot(d), [bx, bl] = foot(d + S);
+          const s = standOn(x, dir, fy);
+          s.ax = ax; s.ay = fy - al; s.bx = bx; s.by = fy - bl;
+          const ph = (d / S) * Math.PI;
+          s.hy += -6 * Math.abs(Math.sin(ph)) + 3;
+          s.torso += 5;
+          s.ash = 8 + 26 * Math.sin(ph); s.bsh = -4 - 26 * Math.sin(ph);
+          return s;
+        }
+        // distance walked between t0 and t1 at speed v (px/s), eased start and stop
+        const walkD = (t, t0, t1, v) => { const T = t1 - t0, a = 0.3; if (t <= t0) return 0; const tt = Math.min(t, t1) - t0; const acc = (x) => (x < a ? (x * x) / (2 * a) : x - a / 2); const full = acc(T / 2) * 2; return v * (tt < T / 2 ? acc(tt) : full - acc(T - tt)); };
+
+        // ---------- "love is a canoe. #53" (LOVE IS A imbalance, run 32, 13 s, 60 fps): a lake at night, one canoe. BOTH PADDLE: they paddle in sync, the shore slides past, they reach the lantern dock, she leans back on him, heart. ONE PADDLES BACK: from second 0 she paddles backwards while he paddles forward, he paddles harder, she pulls them back to the old dock, drops her paddle, steps out and walks away; he sits alone in the canoe. FOLLOW (≤1.5 s): a paper boat "+ FOLLOW" drifts up to the top canoe, she taps it. ----------
+        E("svg").children[1].style.display = "none";
+        const SVG = E("svg");
+        const PW = 1233, PY0 = 98, PY1 = 815, PK = 535 / 717, PX = 81;
+        const WY = 600, C0 = 360, C1 = 900, XR = 500, XF = 740;
+        const hold = (s, a, b, r = 0.2) => sm3(s, a, a + r) * (1 - sm3(s, b - r, b));
+        const reach = (s, k, p, h = "a") => { s[h + "w"] = k; s[h + "tx"] = p[0]; s[h + "ty"] = p[1]; return s; };
+
+        function makePanel(y0, id, hullCol) {
+          const clip = svgEl("clipPath", { id: "clip" + id }, SVG.querySelector("defs"));
+          svgEl("rect", { x: 0, y: PY0, width: PW, height: PY1 - PY0 }, clip);
+          const g = svgEl("g", { transform: `translate(${PX} ${y0}) scale(${PK}) translate(0 ${-PY0})` }, SVG);
+          const inner = svgEl("g", { "clip-path": `url(#clip${id})` }, g);
+          svgEl("rect", { x: 0, y: PY0, width: PW, height: PY1 - PY0, fill: "url(#panelBg)" }, inner);
+          svgEl("circle", { cx: 980, cy: 200, r: 40, fill: "#e8e4d8", stroke: "#000", "stroke-width": 4, opacity: 0.8 }, inner);
+          const far = svgEl("g", {}, inner);
+          for (let i = 0; i < 40; i++) { const x = i * 70 - 200, h = 50 + ((i * 37) % 60); svgEl("path", { d: `M${x} ${WY - 40} L${x + 35} ${WY - 40 - h} L${x + 70} ${WY - 40} Z`, fill: "#12161c" }, far); }
+          svgEl("rect", { x: -400, y: WY - 44, width: 3400, height: 46, fill: "#12161c" }, far);
+          const glow = svgEl("circle", { r: 300, fill: "url(#redGlow)", opacity: 0 }, inner);
+          svgEl("rect", { x: 0, y: WY, width: PW, height: PY1 - WY, fill: "#0d1826" }, inner);
+          const refl = svgEl("g", {}, inner);
+          for (let j = 0; j < 6; j++) svgEl("rect", { x: 950 - j * 6, y: WY + 20 + j * 26, width: 60 + j * 12, height: 5, rx: 3, fill: "#e8e4d8", opacity: 0.25 - j * 0.03 }, refl);
+          const near = svgEl("g", {}, inner);
+          const boat = svgEl("g", {}, inner);
+          const figs = svgEl("g", {}, boat);
+          const hull = svgEl("g", {}, boat);
+          svgEl("path", { d: `M${C0 - 40} ${WY - 44} Q${(C0 + C1) / 2} ${WY - 20} ${C1 + 40} ${WY - 44} Q${C1 + 10} ${WY + 34} ${(C0 + C1) / 2} ${WY + 36} Q${C0 - 10} ${WY + 34} ${C0 - 40} ${WY - 44} Z`, fill: hullCol, stroke: "#000", "stroke-width": 6, "stroke-linejoin": "round" }, hull);
+          svgEl("path", { d: `M${C0 - 20} ${WY - 30} Q${(C0 + C1) / 2} ${WY - 8} ${C1 + 20} ${WY - 30}`, fill: "none", stroke: shade(hullCol, 1.3), "stroke-width": 6 }, hull);
+          const pad = svgEl("g", {}, boat);
+          svgEl("rect", { x: 0, y: WY + 14, width: PW, height: PY1 - WY, fill: "#0d1826", opacity: 0.55 }, inner);
+          const wake = svgEl("g", {}, inner);
+          const fx = svgEl("g", {}, inner);
+          const dark = svgEl("rect", { x: 0, y: PY0, width: PW, height: PY1 - PY0, fill: "#05070c", opacity: 0 }, inner);
+          svgEl("rect", { x: 0, y: PY0, width: PW, height: PY1 - PY0, fill: "none", stroke: "#2c2c30", "stroke-width": 5 }, g);
+          return { g, glow, far, near, boat, figs, pad, wake, fx, dark };
+        }
+        const top = makePanel(412, "T", "#b8433a");
+        const bot = makePanel(1010, "B", "#6a5c5c");
+        // lantern dock that slides into view on top
+        const dockT = svgEl("g", {}, top.near);
+        svgEl("rect", { x: 0, y: WY - 30, width: 300, height: 24, fill: "#4a3a2c", stroke: "#000", "stroke-width": 5 }, dockT);
+        for (const x of [20, 150, 280]) svgEl("rect", { x, y: WY - 10, width: 16, height: 60, fill: "#2e241b" }, dockT);
+        svgEl("path", { d: `M200 ${WY - 30} L200 ${WY - 180}`, stroke: "#000", "stroke-width": 8 }, dockT);
+        svgEl("rect", { x: 186, y: WY - 214, width: 28, height: 36, rx: 6, fill: "#ffcf6a", stroke: "#000", "stroke-width": 5 }, dockT);
+        const lampG = svgEl("circle", { cx: 200, cy: WY - 196, r: 90, fill: "url(#redGlow)", opacity: 0.6 }, dockT);
+        // old dock on the bottom (left)
+        const dockB = svgEl("g", {}, bot.near);
+        svgEl("rect", { x: -20, y: WY - 30, width: 270, height: 24, fill: "#3a3430", stroke: "#000", "stroke-width": 5 }, dockB);
+        for (const x of [30, 200]) svgEl("rect", { x, y: WY - 10, width: 16, height: 60, fill: "#2a2420" }, dockB);
+
+        // ---------- paddling ----------
+        // stroke phase q (0..1): 0-0.5 blade in the water pulling back (forward paddler), 0.5-1 back through the air
+        function paddleGeo(x, q, dir) {
+          if (dir < 0) q = 1 - q;
+          let bx, by;
+          if (q < 0.5) { const p = q * 2; bx = lerp(x + 120, x - 30, p); by = WY + 28; }
+          else { const p = (q - 0.5) * 2; bx = lerp(x - 30, x + 120, p); by = WY + 10 - 40 * Math.sin(Math.PI * p); }
+          const grip = [bx + 40, by - 230];
+          const low = [lerp(bx, grip[0], 0.45), lerp(by, grip[1], 0.45)];
+          return { blade: [bx, by], grip, low, lean: 10 * Math.cos(q * 2 * Math.PI) };
+        }
+        function mkPaddle(P2) {
+          const g = svgEl("g", {}, P2.pad);
+          const sh = svgEl("path", { stroke: "#000", "stroke-width": 14, "stroke-linecap": "round" }, g);
+          const sh2 = svgEl("path", { stroke: "#c8a26a", "stroke-width": 7, "stroke-linecap": "round" }, g);
+          const bl = svgEl("ellipse", { rx: 14, ry: 34, fill: "#c8a26a", stroke: "#000", "stroke-width": 5 }, g);
+          return { g, sh, sh2, bl };
+        }
+        function drawPaddle(p, geo) {
+          const d = `M${r1(geo.grip[0])} ${r1(geo.grip[1])} L${r1(geo.blade[0])} ${r1(geo.blade[1])}`;
+          p.sh.setAttribute("d", d); p.sh2.setAttribute("d", d);
+          const a = (Math.atan2(geo.blade[0] - geo.grip[0], geo.grip[1] - geo.blade[1]) * 180) / Math.PI;
+          p.bl.setAttribute("transform", `translate(${r1(geo.blade[0])} ${r1(geo.blade[1])}) rotate(${r1(-a)})`);
+        }
+        const sitP = (x) => base({ hx: x, hy: WY - 58, torso: 4, head: 0, ax: x + 96, ay: WY - 10, bx: x + 76, by: WY - 4 });
+        const rest = (x) => ({ blade: [x + 200, WY - 70], grip: [x - 60, WY - 110], low: [x + 40, WY - 96], lean: 0 });
+        // top: both paddle in sync until 2.3
+        const T_STOP = 2.3, T_GLOW = 2.4, T_HEART = 2.8, T_H2 = 0.05, T_H3 = 0.8, T_TAG = 9.0, T_TAP = 10.0;
+        const qTop = (t) => (t * 0.95) % 1;
+        const topGeo = (t, x) => { const k = sm3(t, T_STOP, T_STOP + 0.4); const g1 = paddleGeo(x, qTop(Math.min(t, T_STOP + 0.4)), 1), g2 = rest(x); return { blade: [lerp(g1.blade[0], g2.blade[0], k), lerp(g1.blade[1], g2.blade[1], k)], grip: [lerp(g1.grip[0], g2.grip[0], k), lerp(g1.grip[1], g2.grip[1], k)], low: [lerp(g1.low[0], g2.low[0], k), lerp(g1.low[1], g2.low[1], k)], lean: g1.lean * (1 - k) }; };
+        function topFig(t, who) {
+          const x = who === "her" ? XR : XF;
+          const s = sitP(x), g = topGeo(t, x);
+          s.torso += g.lean;
+          reach(s, 1, g.low); reach(s, 1, g.grip, "b");
+          if (who === "her") {
+            const ln = sm3(t, T_HEART - 0.5, T_HEART + 0.2); s.torso = lerp(s.torso, -4, ln); s.head = lerp(s.head, -14, ln);
+            const tp = hold(t, T_TAP - 0.45, T_TAP + 0.35, 0.25); if (tp > 0) reach(s, tp, [BOAT_P[0] + 10, BOAT_P[1] - 20]);
+          } else s.head = lerp(s.head, 14, sm3(t, T_HEART - 0.4, T_HEART + 0.2));
+          return s;
+        }
+        const scrollT = (t) => 520 * sm3(t, 0, T_STOP + 0.5);
+        // bottom
+        const T_HARD = 1.2, T_DROP = 5.4, T_STAND = 5.7, T_STEP = 6.1, T_WALK = 6.5;
+        const driftB = (t) => -190 * sm3(t, 0.2, 5.5) + 50 * sm3(t, 6.4, 10);
+        const qHim = (t) => { const a = Math.min(t, T_HARD) * 0.9 + Math.max(0, t - T_HARD) * 1.5; return a % 1; };
+        const himGeo = (t) => { const k = sm3(t, 6.6, 7.2); const g1 = paddleGeo(XF, qHim(Math.min(t, 7.2)), 1), g2 = rest(XF); return { blade: [lerp(g1.blade[0], g2.blade[0], k), lerp(g1.blade[1], g2.blade[1], k)], grip: [lerp(g1.grip[0], g2.grip[0], k), lerp(g1.grip[1], g2.grip[1], k)], low: [lerp(g1.low[0], g2.low[0], k), lerp(g1.low[1], g2.low[1], k)], lean: g1.lean * (1 - k) }; };
+        const herGeo = (t) => paddleGeo(XR, ((t * (t > 3.0 ? 1.15 : 0.9)) + 0.3) % 1, -1);
+        function botHim(t) {
+          const s = sitP(XF), g = himGeo(t);
+          s.torso += g.lean * (t > T_HARD ? 1.5 : 1);
+          reach(s, 1, g.low); reach(s, 1, g.grip, "b");
+          s.head = lerp(s.head, -14, hold(t, 3.2, 4.4, 0.3));
+          s.head = lerp(s.head, 36, sm3(t, 7.0, 8.0)); s.torso += 14 * sm3(t, 7.0, 8.0);
+          return s;
+        }
+        const DOCKY = WY - 30;
+        function botHer(t) {
+          let s = sitP(XR);
+          if (t < T_DROP) { const g = herGeo(t); s.torso -= g.lean; reach(s, 1, g.low); reach(s, 1, g.grip, "b"); }
+          const st = sm3(t, T_STAND, T_STEP);
+          if (st > 0) { const ss = standOn(XR, -1, WY - 20); s = mixPose(s, ss, st); }
+          if (t > T_STEP) {
+            const bxw = XR + driftB(t);
+            const k = sm3(t, T_STEP, T_WALK);
+            const onDock = walk3(XR - 40 * k, -1, walkD(t, T_WALK, 13, 170), DOCKY);
+            onDock.hy -= 0; s = mixPose(s, onDock, k);
+            s.__abs = bxw;
+          }
+          return s;
+        }
+        const mkFig = (P2, col, id) => makeFig3(P2.figs, col, id);
+        const TF = { her: mkFig(top, "#ffffff", "herT"), him: mkFig(top, "#ffffff", "himT") };
+        const BF = { her: mkFig(bot, "#9a9a9a", "herB"), him: mkFig(bot, "#a4a4a4", "himB") };
+        TF.bun = svgEl("circle", { r: 15, fill: "#fff", stroke: shade("#ffffff", 0.35), "stroke-width": 5 }, TF.her.g);
+        BF.bun = svgEl("circle", { r: 15, fill: "#9a9a9a", stroke: shade("#9a9a9a", 0.35), "stroke-width": 5 }, BF.her.g);
+        const PT = [mkPaddle(top), mkPaddle(top)], PB = [mkPaddle(bot), mkPaddle(bot)];
+        // her walking figure must leave the boat: draw it outside the boat group after she steps out
+        const herWalk = makeFig3(bot.fx, "#9a9a9a", "herBW");
+        const herWalkBun = svgEl("circle", { r: 15, fill: "#9a9a9a", stroke: shade("#9a9a9a", 0.35), "stroke-width": 5 }, herWalk.g);
+        // wake ripples
+        const ripT = Array.from({ length: 6 }, () => svgEl("path", { fill: "none", stroke: "#8fb4d8", "stroke-width": 4, "stroke-linecap": "round", opacity: 0 }, top.wake));
+        const ripB = Array.from({ length: 6 }, () => svgEl("path", { fill: "none", stroke: "#8fb4d8", "stroke-width": 4, "stroke-linecap": "round", opacity: 0 }, bot.wake));
+        // paper boat CTA
+        const BOAT_P = [330, WY + 6];
+        const pb = svgEl("g", { opacity: 0 }, top.fx);
+        svgEl("path", { d: "M-80 -10 L80 -10 L56 22 L-56 22 Z", fill: "#f4f1e8", stroke: "#000", "stroke-width": 4 }, pb);
+        svgEl("path", { d: "M-40 -10 L0 -70 L40 -10 Z", fill: "#e6e1d2", stroke: "#000", "stroke-width": 4 }, pb);
+        const tag = svgEl("g", {}, pb);
+        const tR = svgEl("rect", { x: -78, y: -124, width: 156, height: 48, rx: 24, fill: "#fff", stroke: "#ff3b30", "stroke-width": 4 }, tag);
+        const tT = svgEl("text", { x: 0, y: -92, "font-family": "InterX, sans-serif", "font-weight": 900, "font-size": 22, fill: "#ff3b30", "text-anchor": "middle" }, tag);
+        const minis = Array.from({ length: 10 }, () => svgEl("path", { d: "M0 6 C-13 -2 -9 -13 0 -7 C9 -13 13 -2 0 6 Z", fill: "#ff3b30", stroke: "#000", "stroke-width": 2, opacity: 0 }, top.fx));
+        const bigHeart = svgEl("path", { d: "M0 12 C-26 -4 -19 -26 0 -14 C19 -26 26 -4 0 12 Z", fill: "#ff3b30", stroke: "#000", "stroke-width": 3, opacity: 0 }, top.fx);
+
+        // ---------- labels ----------
+        const label = (x, y, size, col) => { const d = document.createElement("div"); d.className = "mono"; d.style.cssText = `left:${x}px;top:${y}px;font-size:${size}px;letter-spacing:0.16em;color:${col}`; E("stage").appendChild(d); return d; };
+        const topL = label(PX + 44, 412 + 26, 30, "#ffffff"), topS = label(PX + 44, 412 + 66, 19, "#c8c8c8");
+        const botL = label(PX + 44, 1010 + 26, 30, "#a8a8a8"), botS = label(PX + 44, 1010 + 66, 19, "#a8a8a8");
+        topL.textContent = "BOTH PADDLE"; botL.textContent = "ONE PADDLES BACK";
+        topL.style.textShadow = "0 0 12px rgba(255,255,255,0.35)";
+        const typed = (seq, t, cps = 18) => { let cur = null; for (const s of seq) if (t >= s[0]) cur = s; if (!cur) return ["", null]; const n = Math.floor((t - cur[0]) * cps) + 1; return [cur[1].slice(0, n), cur[2] || null]; };
+        const TOPSEQ = [[0, "SAME BOAT. SAME WAY."], [T_GLOW, "THEY GET THERE", "#ff6a60"]];
+        const BOTSEQ = [[0, "SHE PADDLES BACKWARDS", "#ff3b30"], [T_HARD, "HE PADDLES HARDER"], [3.0, "SHE PULLS THEM BACK", "#ff3b30"], [4.3, "HE NEVER STOPS"], [T_STAND, "SHE GETS OUT", "#ff3b30"], [7.2, "HE'S STILL IN THE BOAT"]];
+        E("head").style.top = "236px";
+        E("head").style.fontSize = "30px";
+        E("head").style.letterSpacing = "0.16em";
+        E("head").style.lineHeight = "1.6";
+        const fade = document.createElement("div");
+        fade.style.cssText = "position:absolute;inset:0;background:#000;opacity:0";
+        E("stage").appendChild(fade);
+
+        function ripples(arr, t, x0, speed, on) { arr.forEach((r, j) => { const q = ((t * 0.8 + j / arr.length) % 1); const x = x0 - q * speed, w = 40 + 60 * q; r.setAttribute("d", `M${r1(x - w)} ${r1(WY + 8 + 14 * q)} L${r1(x + w)} ${r1(WY + 8 + 14 * q)}`); r.setAttribute("opacity", (on * 0.5 * (1 - q)).toFixed(3)); }); }
+
+        function render(t) {
+          // ---- top
+          const sc = scrollT(t);
+          top.far.setAttribute("transform", `translate(${r1(-sc * 0.35)} 0)`);
+          dockT.setAttribute("transform", `translate(${r1(1480 - sc)} 0)`);
+          top.boat.setAttribute("transform", `translate(0 ${r1(4 * Math.sin(t * 2.2))}) rotate(${r1(0.8 * Math.sin(t * 1.7))} 630 ${WY})`);
+          drawFig(TF.him, livePose((tt) => topFig(tt, "him"), t, 1.3), 1);
+          const hp = drawFig(TF.her, livePose((tt) => topFig(tt, "her"), t, 0.4), 1);
+          TF.bun.setAttribute("cx", r1(hp.head[0] - 25)); TF.bun.setAttribute("cy", r1(hp.head[1] - 16));
+          drawPaddle(PT[0], topGeo(t, XR)); drawPaddle(PT[1], topGeo(t, XF));
+          ripples(ripT, t, C0, 300, 1 - sm3(t, T_STOP, T_STOP + 1));
+          top.glow.setAttribute("cx", 640); top.glow.setAttribute("cy", WY - 160);
+          top.glow.setAttribute("opacity", (0.7 * sm3(t, T_GLOW, T_GLOW + 0.6)).toFixed(3));
+          const hq = sm3(t, T_HEART, T_HEART + 0.6);
+          bigHeart.setAttribute("opacity", (hq * (1 - sm3(t, T_TAG - 0.3, T_TAG))).toFixed(3));
+          bigHeart.setAttribute("transform", `translate(620 ${r1(WY - 360 - 6 * Math.sin(t * 3))}) scale(${(backOut(hq) * 1.6).toFixed(3)})`);
+          // paper boat
+          const bq = sm3(t, T_TAG, T_TAG + 0.8), tapped = t > T_TAP;
+          pb.setAttribute("opacity", t > T_TAG ? 1 : 0);
+          pb.setAttribute("transform", `translate(${r1(lerp(-120, BOAT_P[0], bq))} ${r1(BOAT_P[1] + 4 * Math.sin(t * 3))}) rotate(${r1(3 * Math.sin(t * 2.4))})`);
+          const pbb = tapped ? 1 + 0.14 * Math.sin(Math.PI * clamp((t - T_TAP) / 0.25, 0, 1)) : 1;
+          tag.setAttribute("transform", `translate(0 -100) scale(${pbb.toFixed(3)}) translate(0 100)`);
+          tT.textContent = tapped ? "FOLLOWING ✓" : "+ FOLLOW"; tT.setAttribute("font-size", tapped ? 18 : 22);
+          tR.setAttribute("fill", tapped ? "#ff3b30" : "#fff"); tT.setAttribute("fill", tapped ? "#fff" : "#ff3b30");
+          minis.forEach((h, i) => { const q = clamp((t - T_TAP) / 1.2, 0, 1), a = (i / 10) * Math.PI * 2; h.setAttribute("opacity", tapped && q < 1 ? (1 - q).toFixed(3) : 0); h.setAttribute("transform", `translate(${r1(BOAT_P[0] + Math.cos(a) * (100 + 80 * Math.sqrt(q)))} ${r1(BOAT_P[1] - 100 + Math.sin(a) * (50 + 50 * Math.sqrt(q)) - 30 * q)}) scale(${(1.2 - 0.4 * q).toFixed(3)})`); });
+
+          // ---- bottom
+          const dx = driftB(t), rock = 2.5 * Math.sin(t * 2.0) + 4 * Math.sin((t - T_STEP) * 9) * hold(t, T_STEP, T_STEP + 1.2, 0.2);
+          bot.boat.setAttribute("transform", `translate(${r1(dx)} ${r1(4 * Math.sin(t * 2.2))}) rotate(${r1(rock)} 630 ${WY})`);
+          drawFig(BF.him, livePose(botHim, t, 2.0), 1);
+          drawPaddle(PB[1], himGeo(t));
+          // her paddle: in her hands, then dropped into the water, floats off
+          if (t < T_DROP) drawPaddle(PB[0], herGeo(t));
+          else { const q = sm3(t, T_DROP, T_DROP + 0.5); const g0 = herGeo(T_DROP); const fl = [XR - 60 - 30 * (t - T_DROP), WY + 6]; drawPaddle(PB[0], { blade: [lerp(g0.blade[0], fl[0] - 110, q), lerp(g0.blade[1], fl[1], q)], grip: [lerp(g0.grip[0], fl[0] + 110, q), lerp(g0.grip[1], fl[1], q)] }); }
+          const inBoat = t < T_STEP + 0.2;
+          BF.her.g.setAttribute("opacity", inBoat ? 1 : 0); BF.bun.setAttribute("opacity", inBoat ? 1 : 0);
+          herWalk.g.setAttribute("opacity", inBoat ? 0 : 1); herWalkBun.setAttribute("opacity", inBoat ? 0 : 1);
+          const pose = livePose(botHer, t, 0.9);
+          if (inBoat) { const sp = drawFig(BF.her, pose, t > T_STAND + 0.1 ? -1 : 1); const f = t > T_STAND + 0.1 ? -1 : 1; BF.bun.setAttribute("cx", r1(sp.head[0] - 25 * f)); BF.bun.setAttribute("cy", r1(sp.head[1] - 16)); }
+          else { const p2 = { ...pose }; const off = dx * (1 - sm3(t, T_STEP, T_WALK)) + driftB(T_STEP) * sm3(t, T_STEP, T_WALK); for (const k of ["hx", "ax", "bx", "atx", "btx"]) p2[k] += off; const sp = drawFig(herWalk, p2, -1); herWalkBun.setAttribute("cx", r1(sp.head[0] + 25)); herWalkBun.setAttribute("cy", r1(sp.head[1] - 16)); }
+          ripples(ripB, t, C1 + dx + 60, -200, 1 - sm3(t, 5.4, 6.2));
+          bot.dark.setAttribute("opacity", (0.35 * sm3(t, T_WALK, T_WALK + 2)).toFixed(3));
+
+          const [ts, tc] = typed(TOPSEQ, t); topS.textContent = ts; topS.style.color = tc || "#c8c8c8";
+          const [bs, bc] = typed(BOTSEQ, t); botS.textContent = bs; botS.style.color = bc || "#a8a8a8";
+          const L2 = "HE PADDLED FORWARD.", L3 = "SHE PADDLED BACK.";
+          E("head").innerHTML = `<div>LOVE IS A CANOE. #53</div><div>${L2.slice(0, Math.max(0, Math.floor((t - T_H2) * 30)))}&nbsp;</div><div style="color:#ff6a60">${L3.slice(0, Math.max(0, Math.floor((t - T_H3) * 30)))}&nbsp;</div>`;
+          fade.style.opacity = win(t, DUR - 0.3, DUR - 0.02).toFixed(3);
+        }
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        const clock = { t: 0 };
+        tl.to(clock, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(clock.t) }, 0);
+        window.__timelines["main"] = tl;
+        render(0);
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
