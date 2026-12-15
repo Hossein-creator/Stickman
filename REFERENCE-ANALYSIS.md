@@ -11,6 +11,14 @@ Why: views -84 % (TT) / -93 % (IG). The hits were imbalance stories with an ACTI
 7. **Two captions per reel** in the caption file: `INSTAGRAM:` block (with "Follow @silent.stickman …") and `TIKTOK:` block (no @handle; "Follow for part 2" / "Follow for #N+1"), plus a `YOUTUBE SHORT TITLE:` line ("Love is a … #N #love #relationship").
 8. **Posting:** 1 reel per day at **10:00 (Berlin)**, no gaps, never 2 a day. Every reel also goes up as a YouTube Short.
 
+## 📊 STATS 2026-12-15 (user PDF "Analyse 15 Tage Dez", 1.-15.12. vs 16.-30.11.) + research. PROPOSAL, waits for user OK
+- Median/video: TT 5,362 → 1,483 (-72 %), IG 4,808 → 2,670 (-44 %). Since 13.12. no TT video >1k. 2 posts/day since 13.12.
+- "1 or 2?" 13 s reels: TT median 472 (18 s classic: 2,118), shares 0-0.6 %, 0-1 comments. LANES "Which couple are you? 1-4": 278 TT.
+- Winners: Puzzle "last piece" 36.2k TT / 1.3 % shares; Story "goodnight" 29 s 16.7k IG (best IG of Dec). 82 s story too long (550).
+- YouTube Shorts with narrative titles ("She kept charging it. He kept draining it.") 1.3-1.7k each = 1.6-4.8x TikTok.
+- Research: post-viral dip is normal (viral hit brought non-niche viewers); surprise drives shares (UChicago thesis, 5,645 TikToks); shares/sends = reach signal (Mosseri); series bring returning viewers; no study shows 2 posts/day beats 1.
+- Proposed changes: twist/payoff back in every reel (giver breaks or surprise reveal), LOVE IS A back to ~16-18 s, 1 story 20-30 s per run (ONE-SIDED LOVE off hold), LANES paused, SPLIT max 1 of 3, 1 post/day 10:00 same video everywhere, caption question natural (no bare "1 or 2?"), more Puzzle/winner sequels, narrative YouTube titles. Need from user: TikTok Studio retention graphs.
+
 ## 🆕 NEW FORMATS 2026-12-15 (user: "beide formate dazu nehmen")
 Both test formats are now part of the rotation. Build them with `//#include rig3` (colored smoother figures, planted-feet walk, Inter Black titles) and render at **60 fps** (`rr.sh ... render out.mp4 60`).
 - **LANES "WHO SURVIVES ___?"** (template: `videos/168-who-survives-the-storm`): 4 stacked lanes, one couple type per lane in its own color (e.g. PHONE / PROUD / JEALOUS / EFFORT), same challenge for all, live LOVE % bar per lane, losers turn gray, the winner lane gets a gold frame + "1ST", end line + "WHICH COUPLE ARE YOU? 1, 2, 3 OR 4?", CTA pill next to 1ST.
