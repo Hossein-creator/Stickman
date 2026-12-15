@@ -20,3 +20,7 @@ User asked: which digital products sell well in our niche (relationship, silent 
 6. Later: custom stickman couple portrait/animation (higher ticket, Etsy).
 
 Status: research only, nothing built yet.
+
+## Status 2026-12-15 (afternoon)
+- Test deck built: products/who-loves-more/ (50 cards, phone PDF 51 pages + print PDF A4 8 pages). Pushed.
+- User: "das machen abend weiter" -> continue tonight. Open: user feedback on design, then shop setup (Stan Store or Gumroad), comment-to-DM keyword "LOVE", reel CTA every 3rd reel, Etsy later.
