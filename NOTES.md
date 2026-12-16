@@ -251,3 +251,4 @@ Claude's running notes. Newest on top. Everything Claude wants to remember goes 
 - Proposal (alt → neu, full table in profile-kit/PROFILE-UPDATE-2026-12.md) approved by the user ("Ja, eintragen"). IG score 53 → ~84.
 - Built 6 new highlight covers (START HERE, LOVE IS A, PART 2s, STORIES, EGO, SHOP) + 3 new START HERE stories + 5 intro stories in profile-kit/final/highlights/.
 - Entering on the platforms is pending: Claude in Chrome was not connected; TikTok refused connections from this machine on 2026-12-16.
+- 2026-12-16 YouTube live: new channel description (public about page checked), playlist "Overthinking & Discipline" → private. Channel trailer impossible (Studio shows no trailer section without long videos). New format playlists get created with their first Short. IG + TT still pending (Chrome extension not connected).

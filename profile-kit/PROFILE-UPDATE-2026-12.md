@@ -31,9 +31,9 @@ IG score (ig-profile, own 12-point rubric because rubric.json is missing in the 
 | Pinned | IG | hoodie, Boat, Bridge | Building your house (Dfy_zFAIhBX, 9.4M), Bridge (De_fPgOuMTS), Goodnight story (DgxybK6oKt1, 16.7K) | PLANNED |
 | Pinned | TikTok | hoodie, Boat, Bridge | Bridge (7701270735205059872, 3.4M), Building your house (7708693589110377760, 1.5M), Savings Jar (7713516842953805089, 241K) | PLANNED |
 | Highlights | IG | Couple looks, Gifts, Start here | START HERE (new stories), LOVE IS A, PART 2s, STORIES, EGO, SHOP (Couple looks + Gifts merged) | APP |
-| Description | YouTube | see above | text below | PLANNED |
-| Playlists | YouTube | Overthinking & Discipline, Love in small moments, Love is a... | hide "Overthinking & Discipline"; keep "Love is a... (the series)"; new "Part 2s", "Stories: Day 1 → Day 365", "Same Fight. Two Endings.", "Ego vs Love" | PLANNED |
-| Trailer | YouTube | none | Boat (fSiaLmsWmko, 7,458 views, best Short) | PLANNED |
+| Description | YouTube | see above | text below | LIVE 2026-12-16 |
+| Playlists | YouTube | Overthinking & Discipline, Love in small moments, Love is a... | "Overthinking & Discipline" set to PRIVATE (LIVE 2026-12-16, 7 videos kept); "Love is a... (the series)" + "Love in small moments" stay; new "Part 2s", "Stories: Day 1 → Day 365", "Same Fight. Two Endings.", "Ego vs Love" are created together with their first Short (no matching Short is on YouTube yet, empty public playlists look bad) | PARTLY |
+| Trailer | YouTube | none | Boat (fSiaLmsWmko) | NOT POSSIBLE: Studio offers no trailer section, the channel has 0 long videos (only Shorts) |
 | Playlists | TikTok | ? | Love Is A, Part 2s, Stories | PLANNED |
 
 ### YouTube description (new)
@@ -64,4 +64,5 @@ Source `profile-kit/highlights/index.html`, files in `profile-kit/final/highligh
 - Reel covers with ≤ 4 words for a readable grid.
 
 ## Change log
-- 2026-12-16: proposal approved, covers + stories built. Entering on the platforms waits for Claude in Chrome (not connected).
+- 2026-12-16: proposal approved, covers + stories built.
+- 2026-12-16: YouTube done in the app browser (user: "YouTube im App-Browser"): description live (checked on the public about page), playlist "Overthinking & Discipline" private, trailer not possible. Instagram + TikTok wait for Claude in Chrome (not connected).
