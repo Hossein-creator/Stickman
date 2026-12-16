@@ -23,12 +23,12 @@ IG score (ig-profile, own 12-point rubric because rubric.json is missing in the 
 | Field | Channel | Old | New | Status |
 |---|---|---|---|---|
 | Name | all 3 | Silent Stickman \| Love Stories | unchanged (30 chars, search term "love stories") | – |
-| Bio | IG (141/150) | see above | Silent love stories: one gives, one takes. Then the twist.<br>New story daily at 10:00 CET. Follow for every Part 2.<br>Couple hoodies ↓ | PLANNED |
+| Bio | IG (141/150) | see above | Silent love stories: one gives, one takes. Then the twist.<br>New story daily at 10:00 CET. Follow for every Part 2.<br>Couple hoodies ↓ | LIVE 2026-12-16 (130/150, checked on the profile) |
 | Bio line 3 at product launch | IG | – | WHO LOVES MORE? card game ↓ | later |
 | Bio | TikTok (72/80) | ? | Silent love stories with a twist. New one daily 10:00 CET. Part 2s here. | PLANNED |
 | Link | IG | Shopify | Shopify now; at launch Gumroad "WHO LOVES MORE?" becomes link 1, shop link 2 | PLANNED |
 | Link | TikTok | ? | same as IG | PLANNED |
-| Pinned | IG | hoodie, Boat, Bridge | Building your house (Dfy_zFAIhBX, 9.4M), Bridge (De_fPgOuMTS), Goodnight story (DgxybK6oKt1, 16.7K) | PLANNED |
+| Pinned | IG | hoodie, Boat, Bridge | Building your house (Dfy_zFAIhBX, 9.4M), Bridge (De_fPgOuMTS), Goodnight story (DgxybK6oKt1, 16.7K) | APP: Instagram web has no pin/unpin option, do it in the app (unpin hoodie + Boat, pin House + Goodnight) |
 | Pinned | TikTok | hoodie, Boat, Bridge | Bridge (7701270735205059872, 3.4M), Building your house (7708693589110377760, 1.5M), Savings Jar (7713516842953805089, 241K) | PLANNED |
 | Highlights | IG | Couple looks, Gifts, Start here | START HERE (new stories), LOVE IS A, PART 2s, STORIES, EGO, SHOP (Couple looks + Gifts merged) | APP |
 | Description | YouTube | see above | text below | LIVE 2026-12-16 |
@@ -66,3 +66,4 @@ Source `profile-kit/highlights/index.html`, files in `profile-kit/final/highligh
 ## Change log
 - 2026-12-16: proposal approved, covers + stories built.
 - 2026-12-16: YouTube done in the app browser (user: "YouTube im App-Browser"): description live (checked on the public about page), playlist "Overthinking & Discipline" private, trailer not possible. Instagram + TikTok wait for Claude in Chrome (not connected).
+- 2026-12-16: Instagram in the app browser via account switcher (no password): bio live. Pinning not offered on web → app. TikTok still refuses connections from this PC → TikTok bio/link/pins/playlists open.
