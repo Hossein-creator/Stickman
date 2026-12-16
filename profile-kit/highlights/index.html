@@ -138,7 +138,84 @@
             le: [472, 880], lh: [452, 970], re: [632, 760], rh: [660, 660],
           }, 30);
         },
+        // ---- 2026-12 highlight set: START HERE, LOVE IS A, PART 2s, STORIES, EGO, SHOP ----
+        // START HERE: waving stickman under a spotlight cone, red arrow pointing down at him
+        start(g) {
+          el("polygon", { points: "470,560 610,560 760,1240 320,1240", fill: "url(#spot)" }, g);
+          fig(g, {
+            head: [540, 800], r: 46, neck: [540, 862], hip: [540, 1010], sh: [540, 880],
+            lk: [512, 1095], lf: [490, 1180], rk: [568, 1095], rf: [590, 1180],
+            le: [486, 945], lh: [470, 1015], re: [610, 840], rh: [636, 762],
+          }, 24);
+          heart(g, 540, 640, 0.42);
+        },
+        // LOVE IS A: two stickmen hold a red heart up between them
+        loveisa(g) {
+          heart(g, 540, 860, 0.55);
+          fig(g, {
+            head: [380, 900], r: 40, neck: [380, 955], hip: [380, 1090], sh: [380, 970],
+            lk: [355, 1160], lf: [340, 1230], rk: [405, 1160], rf: [420, 1230],
+            le: [430, 930], lh: [468, 880], re: [345, 1030], rh: [335, 1085],
+          }, 22);
+          fig(g, {
+            head: [700, 900], r: 40, neck: [700, 955], hip: [700, 1090], sh: [700, 970],
+            lk: [675, 1160], lf: [660, 1230], rk: [725, 1160], rf: [740, 1230],
+            le: [650, 930], lh: [612, 880], re: [735, 1030], rh: [745, 1085],
+          }, 22, "#8a8a8a", false);
+        },
+        // PART 2s: stickman next to a big glowing red "2"
+        part2(g) {
+          fig(g, {
+            head: [410, 820], r: 44, neck: [410, 880], hip: [410, 1030], sh: [410, 898],
+            lk: [385, 1115], lf: [368, 1195], rk: [435, 1115], rf: [452, 1195],
+            le: [360, 960], lh: [350, 1030], re: [480, 880], rh: [545, 850],
+          }, 24);
+          bigGlyph(g, 680, 1150, "2", 420);
+        },
+        // STORIES: one stickman waiting under a crescent moon, "DAY 365" counter
+        stories(g) {
+          el("path", { d: "M690 640 a 95 95 0 1 0 60 165 a 75 75 0 1 1 -60 -165 Z", fill: "#fff", filter: "url(#glow)", opacity: 0.6 }, g);
+          el("path", { d: "M690 640 a 95 95 0 1 0 60 165 a 75 75 0 1 1 -60 -165 Z", fill: "#f2ede4", stroke: "#000", "stroke-width": 8 }, g);
+          fig(g, {
+            head: [460, 860], r: 44, neck: [460, 920], hip: [460, 1070], sh: [460, 938],
+            lk: [435, 1150], lf: [418, 1230], rk: [485, 1150], rf: [502, 1230],
+            le: [420, 1000], lh: [440, 1060], re: [500, 1000], rh: [480, 1060],
+          }, 24);
+          const t = el("text", { x: 540, y: 1330, fill: "#ff3b30", "font-family": "HFMono, monospace", "font-weight": 700, "font-size": 78, "text-anchor": "middle", "letter-spacing": 6 }, g);
+          t.textContent = "DAY 365";
+        },
+        // EGO: stickman with arms crossed wearing a red crown
+        ego(g) {
+          fig(g, {
+            head: [540, 820], r: 50, neck: [540, 888], hip: [540, 1060], sh: [540, 908],
+            lk: [510, 1150], lf: [488, 1240], rk: [570, 1150], rf: [592, 1240],
+            le: [470, 980], lh: [580, 960], re: [610, 980], rh: [500, 960],
+          }, 26);
+          const crown = "M470 760 L470 690 L505 725 L540 670 L575 725 L610 690 L610 760 Z";
+          el("path", { d: crown, fill: "#d62a2a", filter: "url(#glow)", opacity: 0.85 }, g);
+          el("path", { d: crown, fill: "#d62a2a", stroke: "#000", "stroke-width": 10, "stroke-linejoin": "round" }, g);
+        },
+        // SHOP: white shopping bag with a red heart on it
+        shop(g) {
+          const bag = "M400 830 L680 830 L710 1200 L370 1200 Z";
+          el("path", { d: "M470 830 C 470 720 610 720 610 830", stroke: "#fff", "stroke-width": 26, ...round, filter: "url(#glow)", opacity: 0.7 }, g);
+          el("path", { d: "M470 830 C 470 720 610 720 610 830", stroke: "#000", "stroke-width": 36, ...round }, g);
+          el("path", { d: "M470 830 C 470 720 610 720 610 830", stroke: "#fff", "stroke-width": 22, ...round }, g);
+          el("path", { d: bag, fill: "#fff", filter: "url(#glow)", opacity: 0.55 }, g);
+          el("path", { d: bag, fill: "#f2ede4", stroke: "#000", "stroke-width": 12, "stroke-linejoin": "round" }, g);
+          heart(g, 540, 1020, 0.42);
+        },
       };
+      // Red heart centred at (x,y); s = scale of the 400 px wide LOVE heart
+      function heart(g, x, y, s) {
+        const h = el("g", { transform: `translate(${x} ${y}) scale(${s}) translate(-540 -950)` }, g);
+        ICON.love(h);
+      }
+      function bigGlyph(g, x, y, ch, size) {
+        const a = { x, y, "font-family": "HFMono, monospace", "font-weight": 700, "font-size": size, "text-anchor": "middle" };
+        el("text", { ...a, fill: "#d62a2a", filter: "url(#glow)", opacity: 0.9 }, g).textContent = ch;
+        el("text", { ...a, fill: "#d62a2a", stroke: "#000", "stroke-width": 12, "paint-order": "stroke" }, g).textContent = ch;
+      }
       function coverBg(g) {
         el("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: "#000" }, g);
         el("circle", { cx: 540, cy: 960, r: 540, fill: "url(#hb)" }, g);
@@ -181,6 +258,13 @@
       const SCENES = {
         // ---- cover (round crop around 540,960) ----
         "cover-breakdowns"() { const s = stage(); coverBg(s); ICON.breakdowns(s); },
+        // 2026-12 set
+        "cover-start-here"() { const s = stage(); coverBg(s); ICON.start(s); },
+        "cover-love-is-a"() { const s = stage(); coverBg(s); ICON.loveisa(s); },
+        "cover-part-2s"() { const s = stage(); coverBg(s); ICON.part2(s); },
+        "cover-stories"() { const s = stage(); coverBg(s); ICON.stories(s); },
+        "cover-ego"() { const s = stage(); coverBg(s); ICON.ego(s); },
+        "cover-shop"() { const s = stage(); coverBg(s); ICON.shop(s); },
 
         // ---- START HERE: 3 stories ----
         "start-1"() {
@@ -190,15 +274,16 @@
           ICON.wave(g);
           text("kick", 260, "HI. YOU FOUND US.");
           text("big", 360, "SILENT<br />STICKMAN");
-          text("mid", 1380, "12-SECOND STORIES.<br /><b>NO TALKING.</b>");
+          text("mid", 1380, "SILENT LOVE STORIES.<br /><b>EVERY ONE HAS A TWIST.</b>");
         },
         "start-2"() {
           text("kick", 260, "WHAT YOU'LL SEE");
-          text("mid", 330, "3 THINGS.<br />EVERY DAY.");
-          row(620, "love", "LOVE", "HOW IT GROWS.<br />HOW IT SLOWLY DIES.");
-          row(880, "discipline", "DISCIPLINE", "NO MOTIVATION.<br />JUST THE NEXT STEP.");
-          row(1140, "overthink", "OVERTHINKING", "THE NOISE<br />IN YOUR HEAD.");
-          text("sm", 1460, "TAP THE HIGHLIGHTS ↑");
+          text("mid", 330, "ONE NEW STORY.<br />EVERY DAY 10:00.");
+          row(560, "loveisa", "LOVE IS A", "ONE GIVES.<br />ONE TAKES.");
+          row(790, "part2", "PART 2s", "WHAT HAPPENED<br />NEXT.");
+          row(1020, "stories", "STORIES", "DAY 1 TO<br />DAY 365.");
+          row(1250, "ego", "EGO", "PRIDE VS<br />SAYING SORRY.");
+          text("sm", 1520, "TAP THE HIGHLIGHTS ↑");
         },
         "start-3"() {
           const s = stage();
@@ -214,9 +299,9 @@
             le: [740, 1060], lh: [720, 1110], re: [810, 1060], rh: [830, 1110],
           }, 26, "#8a8a8a", false);
           text("kick", 260, "THE FORMAT");
-          text("mid", 330, "SAME MOMENT.<br />TWO CHOICES.");
-          text("mid", 1310, "WHICH ONE<br /><b>ARE YOU?</b>");
-          text("sm", 1540, "FOLLOW. NEW STORY EVERY DAY.");
+          text("mid", 330, "ONE GIVES.<br />ONE TAKES.");
+          text("mid", 1310, "THEN THE<br /><b>TWIST.</b>");
+          text("sm", 1540, "FOLLOW FOR EVERY PART 2.");
         },
 
         // ---- BREAKDOWNS: 3 stories ----
@@ -248,6 +333,36 @@
           text("big", 1150, "DISCIPLINE");
           text("sm", 1290, "NO MOTIVATION.<br />JUST THE NEXT STEP.");
           text("mid", 1480, "WATCH ONE.<br /><b>THEN GO.</b>");
+        },
+        "intro-loveisa"() {
+          iconAt("loveisa", 540, 760, 0.62);
+          text("big", 1150, "LOVE IS A");
+          text("sm", 1290, "ONE GIVES EVERYTHING.<br />ONE TAKES. WHO ARE YOU?");
+          text("mid", 1480, "<b>SEND ONE</b> TO YOUR<br />PERSON.");
+        },
+        "intro-part2"() {
+          iconAt("part2", 540, 760, 0.62);
+          text("big", 1150, "PART 2s");
+          text("sm", 1290, "YOU ASKED WHAT HAPPENED NEXT.<br />HERE IT IS.");
+          text("mid", 1480, "FOLLOW FOR<br /><b>PART 3.</b>");
+        },
+        "intro-stories"() {
+          iconAt("stories", 540, 760, 0.62);
+          text("big", 1150, "STORIES");
+          text("sm", 1290, "DAY 1. DAY 30. DAY 90.<br />DAY 365.");
+          text("mid", 1480, "WATCH TILL<br /><b>THE LAST DAY.</b>");
+        },
+        "intro-ego"() {
+          iconAt("ego", 540, 760, 0.62);
+          text("big", 1150, "EGO");
+          text("sm", 1290, "PRIDE KEEPS YOU RIGHT.<br />SORRY KEEPS YOU TOGETHER.");
+          text("mid", 1480, "WHO TURNS<br /><b>AROUND FIRST?</b>");
+        },
+        "intro-shop"() {
+          iconAt("shop", 540, 760, 0.62);
+          text("big", 1150, "SHOP");
+          text("sm", 1290, "COUPLE HOODIES.<br />SOON: A CARD GAME FOR TWO.");
+          text("mid", 1480, "<b>LINK</b> IN BIO.");
         },
         "intro-overthink"() {
           iconAt("overthink", 540, 760, 0.62);
