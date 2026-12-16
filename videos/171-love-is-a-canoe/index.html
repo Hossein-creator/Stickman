@@ -111,8 +111,8 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="13" data-width="1080" data-height="1920">
-      <div id="stage" class="clip" data-start="0" data-duration="13" data-track-index="0">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="16" data-track-index="0">
         <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
@@ -224,12 +224,12 @@
           <div id="h2"></div>
         </div>
       </div>
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="13" data-track-index="1"></audio>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="16" data-track-index="1"></audio>
     </div>
 
     <script>
       (function () {
-        const DUR = 13;
+        const DUR = 16;
         const FL = 600, BX0 = 380, BX1 = 520, BTOP = 410, TOPF = 404, SX = 250;
         const THIGH = 80, SHIN = 78, LEG = 154;
         const UARM = 64, FARM = 60, TORSO = 116, NECK = 12, HEADR = 31;
@@ -393,7 +393,7 @@
         // distance walked between t0 and t1 at speed v (px/s), eased start and stop
         const walkD = (t, t0, t1, v) => { const T = t1 - t0, a = 0.3; if (t <= t0) return 0; const tt = Math.min(t, t1) - t0; const acc = (x) => (x < a ? (x * x) / (2 * a) : x - a / 2); const full = acc(T / 2) * 2; return v * (tt < T / 2 ? acc(tt) : full - acc(T - tt)); };
 
-        // ---------- "love is a canoe. #53" (LOVE IS A imbalance, run 32, 13 s, 60 fps): a lake at night, one canoe. BOTH PADDLE: they paddle in sync, the shore slides past, they reach the lantern dock, she leans back on him, heart. ONE PADDLES BACK: from second 0 she paddles backwards while he paddles forward, he paddles harder, she pulls them back to the old dock, drops her paddle, steps out and walks away; he sits alone in the canoe. FOLLOW (≤1.5 s): a paper boat "+ FOLLOW" drifts up to the top canoe, she taps it. ----------
+        // ---------- "love is a canoe. #53" (LOVE IS A imbalance, run 32, rebuilt 16 s with twist, 60 fps): a lake at night, one canoe. BOTH PADDLE: they paddle in sync, the shore slides past, they reach the lantern dock, she leans back on him, heart. ONE PADDLES BACK: from second 0 she paddles backwards while he paddles forward, he paddles harder, she pulls them back to the old dock, drops her paddle, steps out and walks away; he sits alone in the canoe. FOLLOW (≤1.5 s): a paper boat "+ FOLLOW" drifts up to the top canoe, she taps it. ----------
         E("svg").children[1].style.display = "none";
         const SVG = E("svg");
         const PW = 1233, PY0 = 98, PY1 = 815, PK = 535 / 717, PX = 81;
@@ -438,10 +438,19 @@
         svgEl("path", { d: `M200 ${WY - 30} L200 ${WY - 180}`, stroke: "#000", "stroke-width": 8 }, dockT);
         svgEl("rect", { x: 186, y: WY - 214, width: 28, height: 36, rx: 6, fill: "#ffcf6a", stroke: "#000", "stroke-width": 5 }, dockT);
         const lampG = svgEl("circle", { cx: 200, cy: WY - 196, r: 90, fill: "url(#redGlow)", opacity: 0.6 }, dockT);
+        // TWIST (rules 2026-12-15b): he paddles on alone and reaches the same lantern dock on the bottom
+        const T_UP = 8.6, T_GO2 = 9.0, T_ARR = 11.7, T_H4 = 11.9;
+        const scB = (t) => 700 * sm3(t, T_GO2, T_ARR);
         // old dock on the bottom (left)
         const dockB = svgEl("g", {}, bot.near);
         svgEl("rect", { x: -20, y: WY - 30, width: 270, height: 24, fill: "#3a3430", stroke: "#000", "stroke-width": 5 }, dockB);
         for (const x of [30, 200]) svgEl("rect", { x, y: WY - 10, width: 16, height: 60, fill: "#2a2420" }, dockB);
+        const dockB2 = svgEl("g", { transform: "translate(1660 0)" }, bot.near);
+        svgEl("rect", { x: 0, y: WY - 30, width: 300, height: 24, fill: "#4a3a2c", stroke: "#000", "stroke-width": 5 }, dockB2);
+        for (const x of [20, 150, 280]) svgEl("rect", { x, y: WY - 10, width: 16, height: 60, fill: "#2e241b" }, dockB2);
+        svgEl("path", { d: `M200 ${WY - 30} L200 ${WY - 180}`, stroke: "#000", "stroke-width": 8 }, dockB2);
+        svgEl("rect", { x: 186, y: WY - 214, width: 28, height: 36, rx: 6, fill: "#ffcf6a", stroke: "#000", "stroke-width": 5 }, dockB2);
+        const lampB = svgEl("circle", { cx: 200, cy: WY - 196, r: 90, fill: "url(#redGlow)", opacity: 0 }, dockB2);
 
         // ---------- paddling ----------
         // stroke phase q (0..1): 0-0.5 blade in the water pulling back (forward paddler), 0.5-1 back through the air
@@ -470,7 +479,7 @@
         const sitP = (x) => base({ hx: x, hy: WY - 58, torso: 4, head: 0, ax: x + 96, ay: WY - 10, bx: x + 76, by: WY - 4 });
         const rest = (x) => ({ blade: [x + 200, WY - 70], grip: [x - 60, WY - 110], low: [x + 40, WY - 96], lean: 0 });
         // top: both paddle in sync until 2.3
-        const T_STOP = 2.3, T_GLOW = 2.4, T_HEART = 2.8, T_H2 = 0.05, T_H3 = 0.8, T_TAG = 9.0, T_TAP = 10.0;
+        const T_STOP = 2.3, T_GLOW = 2.4, T_HEART = 2.8, T_H2 = 0.05, T_H3 = 0.8, T_TAG = 12.4, T_TAP = 13.2;
         const qTop = (t) => (t * 0.95) % 1;
         const topGeo = (t, x) => { const k = sm3(t, T_STOP, T_STOP + 0.4); const g1 = paddleGeo(x, qTop(Math.min(t, T_STOP + 0.4)), 1), g2 = rest(x); return { blade: [lerp(g1.blade[0], g2.blade[0], k), lerp(g1.blade[1], g2.blade[1], k)], grip: [lerp(g1.grip[0], g2.grip[0], k), lerp(g1.grip[1], g2.grip[1], k)], low: [lerp(g1.low[0], g2.low[0], k), lerp(g1.low[1], g2.low[1], k)], lean: g1.lean * (1 - k) }; };
         function topFig(t, who) {
@@ -487,16 +496,18 @@
         const scrollT = (t) => 520 * sm3(t, 0, T_STOP + 0.5);
         // bottom
         const T_HARD = 1.2, T_DROP = 5.4, T_STAND = 5.7, T_STEP = 6.1, T_WALK = 6.5;
-        const driftB = (t) => -190 * sm3(t, 0.2, 5.5) + 50 * sm3(t, 6.4, 10);
+        const driftB = (t) => -190 * sm3(t, 0.2, 5.5) + 50 * sm3(t, 6.4, 8.8) + 140 * sm3(t, T_GO2, T_ARR + 0.3);
         const qHim = (t) => { const a = Math.min(t, T_HARD) * 0.9 + Math.max(0, t - T_HARD) * 1.5; return a % 1; };
-        const himGeo = (t) => { const k = sm3(t, 6.6, 7.2); const g1 = paddleGeo(XF, qHim(Math.min(t, 7.2)), 1), g2 = rest(XF); return { blade: [lerp(g1.blade[0], g2.blade[0], k), lerp(g1.blade[1], g2.blade[1], k)], grip: [lerp(g1.grip[0], g2.grip[0], k), lerp(g1.grip[1], g2.grip[1], k)], low: [lerp(g1.low[0], g2.low[0], k), lerp(g1.low[1], g2.low[1], k)], lean: g1.lean * (1 - k) }; };
+        const himGeo = (t) => { const k = sm3(t, 6.6, 7.2) * (1 - sm3(t, T_UP + 0.2, T_GO2 + 0.3)) + sm3(t, T_ARR - 0.1, T_ARR + 0.4); const g1 = paddleGeo(XF, qHim(t), 1), g2 = rest(XF); return { blade: [lerp(g1.blade[0], g2.blade[0], k), lerp(g1.blade[1], g2.blade[1], k)], grip: [lerp(g1.grip[0], g2.grip[0], k), lerp(g1.grip[1], g2.grip[1], k)], low: [lerp(g1.low[0], g2.low[0], k), lerp(g1.low[1], g2.low[1], k)], lean: g1.lean * (1 - k) }; };
         const herGeo = (t) => paddleGeo(XR, ((t * (t > 3.0 ? 1.15 : 0.9)) + 0.3) % 1, -1);
         function botHim(t) {
           const s = sitP(XF), g = himGeo(t);
           s.torso += g.lean * (t > T_HARD ? 1.5 : 1);
           reach(s, 1, g.low); reach(s, 1, g.grip, "b");
           s.head = lerp(s.head, -14, hold(t, 3.2, 4.4, 0.3));
-          s.head = lerp(s.head, 36, sm3(t, 7.0, 8.0)); s.torso += 14 * sm3(t, 7.0, 8.0);
+          const sl = sm3(t, 7.0, 8.0) * (1 - sm3(t, T_UP, T_UP + 0.5));
+          s.head = lerp(s.head, 36, sl); s.torso += 14 * sl;
+          s.head = lerp(s.head, -16, sm3(t, T_ARR, T_ARR + 0.6));
           return s;
         }
         const DOCKY = WY - 30;
@@ -545,8 +556,8 @@
         topL.style.textShadow = "0 0 12px rgba(255,255,255,0.35)";
         const typed = (seq, t, cps = 18) => { let cur = null; for (const s of seq) if (t >= s[0]) cur = s; if (!cur) return ["", null]; const n = Math.floor((t - cur[0]) * cps) + 1; return [cur[1].slice(0, n), cur[2] || null]; };
         const TOPSEQ = [[0, "SAME BOAT. SAME WAY."], [T_GLOW, "THEY GET THERE", "#ff6a60"]];
-        const BOTSEQ = [[0, "SHE PADDLES BACKWARDS", "#ff3b30"], [T_HARD, "HE PADDLES HARDER"], [3.0, "SHE PULLS THEM BACK", "#ff3b30"], [4.3, "HE NEVER STOPS"], [T_STAND, "SHE GETS OUT", "#ff3b30"], [7.2, "HE'S STILL IN THE BOAT"]];
-        E("head").style.top = "236px";
+        const BOTSEQ = [[0, "SHE PADDLES BACKWARDS", "#ff3b30"], [T_HARD, "HE PADDLES HARDER"], [3.0, "SHE PULLS THEM BACK", "#ff3b30"], [4.3, "HE NEVER STOPS"], [T_STAND, "SHE GETS OUT", "#ff3b30"], [7.2, "HE'S STILL IN THE BOAT"], [T_UP + 0.2, "HE PICKS UP THE PADDLE"], [10.2, "AND KEEPS GOING"], [T_ARR, "HE GETS THERE ALONE", "#ff6a60"]];
+        E("head").style.top = "200px";
         E("head").style.fontSize = "30px";
         E("head").style.letterSpacing = "0.16em";
         E("head").style.lineHeight = "1.6";
@@ -583,6 +594,7 @@
           minis.forEach((h, i) => { const q = clamp((t - T_TAP) / 1.2, 0, 1), a = (i / 10) * Math.PI * 2; h.setAttribute("opacity", tapped && q < 1 ? (1 - q).toFixed(3) : 0); h.setAttribute("transform", `translate(${r1(BOAT_P[0] + Math.cos(a) * (100 + 80 * Math.sqrt(q)))} ${r1(BOAT_P[1] - 100 + Math.sin(a) * (50 + 50 * Math.sqrt(q)) - 30 * q)}) scale(${(1.2 - 0.4 * q).toFixed(3)})`); });
 
           // ---- bottom
+          const sb = scB(t);
           const dx = driftB(t), rock = 2.5 * Math.sin(t * 2.0) + 4 * Math.sin((t - T_STEP) * 9) * hold(t, T_STEP, T_STEP + 1.2, 0.2);
           bot.boat.setAttribute("transform", `translate(${r1(dx)} ${r1(4 * Math.sin(t * 2.2))}) rotate(${r1(rock)} 630 ${WY})`);
           drawFig(BF.him, livePose(botHim, t, 2.0), 1);
@@ -595,14 +607,20 @@
           herWalk.g.setAttribute("opacity", inBoat ? 0 : 1); herWalkBun.setAttribute("opacity", inBoat ? 0 : 1);
           const pose = livePose(botHer, t, 0.9);
           if (inBoat) { const sp = drawFig(BF.her, pose, t > T_STAND + 0.1 ? -1 : 1); const f = t > T_STAND + 0.1 ? -1 : 1; BF.bun.setAttribute("cx", r1(sp.head[0] - 25 * f)); BF.bun.setAttribute("cy", r1(sp.head[1] - 16)); }
-          else { const p2 = { ...pose }; const off = dx * (1 - sm3(t, T_STEP, T_WALK)) + driftB(T_STEP) * sm3(t, T_STEP, T_WALK); for (const k of ["hx", "ax", "bx", "atx", "btx"]) p2[k] += off; const sp = drawFig(herWalk, p2, -1); herWalkBun.setAttribute("cx", r1(sp.head[0] + 25)); herWalkBun.setAttribute("cy", r1(sp.head[1] - 16)); }
-          ripples(ripB, t, C1 + dx + 60, -200, 1 - sm3(t, 5.4, 6.2));
-          bot.dark.setAttribute("opacity", (0.35 * sm3(t, T_WALK, T_WALK + 2)).toFixed(3));
+          else { const p2 = { ...pose }; const off = dx * (1 - sm3(t, T_STEP, T_WALK)) + driftB(T_STEP) * sm3(t, T_STEP, T_WALK); for (const k of ["hx", "ax", "bx", "atx", "btx"]) p2[k] += off - sb; const sp = drawFig(herWalk, p2, -1); herWalkBun.setAttribute("cx", r1(sp.head[0] + 25)); herWalkBun.setAttribute("cy", r1(sp.head[1] - 16)); }
+          bot.near.setAttribute("transform", `translate(${r1(-sb)} 0)`);
+          bot.far.setAttribute("transform", `translate(${r1(-sb * 0.35)} 0)`);
+          if (t < T_UP) ripples(ripB, t, C1 + dx + 60, -200, 1 - sm3(t, 5.4, 6.2));
+          else ripples(ripB, t, C0 + dx, 300, hold(t, T_GO2, T_ARR + 0.4, 0.3));
+          bot.dark.setAttribute("opacity", (0.35 * sm3(t, T_WALK, T_WALK + 2) * (1 - sm3(t, T_GO2, T_ARR))).toFixed(3));
+          const lq = sm3(t, T_ARR, T_ARR + 0.6);
+          lampB.setAttribute("opacity", (0.6 * lq).toFixed(3));
+          bot.glow.setAttribute("cx", 640); bot.glow.setAttribute("cy", WY - 160); bot.glow.setAttribute("opacity", (0.55 * lq).toFixed(3));
 
           const [ts, tc] = typed(TOPSEQ, t); topS.textContent = ts; topS.style.color = tc || "#c8c8c8";
           const [bs, bc] = typed(BOTSEQ, t); botS.textContent = bs; botS.style.color = bc || "#a8a8a8";
-          const L2 = "HE PADDLED FORWARD.", L3 = "SHE PADDLED BACK.";
-          E("head").innerHTML = `<div>LOVE IS A CANOE. #53</div><div>${L2.slice(0, Math.max(0, Math.floor((t - T_H2) * 30)))}&nbsp;</div><div style="color:#ff6a60">${L3.slice(0, Math.max(0, Math.floor((t - T_H3) * 30)))}&nbsp;</div>`;
+          const L2 = "HE PADDLED FORWARD.", L3 = "SHE PADDLED BACK.", L4 = "HE GOT THERE ANYWAY.";
+          E("head").innerHTML = `<div>LOVE IS A CANOE. #53</div><div>${L2.slice(0, Math.max(0, Math.floor((t - T_H2) * 30)))}&nbsp;</div><div style="color:#ff6a60">${L3.slice(0, Math.max(0, Math.floor((t - T_H3) * 30)))}&nbsp;</div><div style="color:#ffd23f">${L4.slice(0, Math.max(0, Math.floor((t - T_H4) * 30)))}&nbsp;</div>`;
           fade.style.opacity = win(t, DUR - 0.3, DUR - 0.02).toFixed(3);
         }
         window.__timelines = window.__timelines || {};
