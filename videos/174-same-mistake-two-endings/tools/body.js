@@ -1,5 +1,5 @@
         //#include rig3
-        // ---------- "same mistake. two endings." (SPOTLIGHT SPLIT, run 32, 13 s, 60 fps): frame 1 her favorite red mug is already falling out of his hand, it shatters on the floor in both panels, "MY FAVORITE MUG!" / "IT SLIPPED!". TOP "EXCUSES" (cold spotlight): he shrugs "IT'S JUST A MUG.", she turns away, a crack opens between them, the light splits and dies, she walks out, he sits next to the shards. BOTTOM "OWN IT" (warm spotlight): "I'M SORRY.", he kneels, gathers every shard, glues them with gold (kintsugi), stands and gives it back, "YOU FIXED IT.", hug, heart. FOLLOW: the gold glue tube on the floor pops its cap, a "+ FOLLOW" pill rises out, she taps it. ----------
+        // ---------- "same mistake. two endings." (SPOTLIGHT SPLIT, run 32, rebuilt 2026-12-15b: 16 s + TWIST: in EXCUSES he picks up a shard after she left, its back says "OUR FIRST DATE ♥", 60 fps): frame 1 her favorite red mug is already falling out of his hand, it shatters on the floor in both panels, "MY FAVORITE MUG!" / "IT SLIPPED!". TOP "EXCUSES" (cold spotlight): he shrugs "IT'S JUST A MUG.", she turns away, a crack opens between them, the light splits and dies, she walks out, he sits next to the shards. BOTTOM "OWN IT" (warm spotlight): "I'M SORRY.", he kneels, gathers every shard, glues them with gold (kintsugi), stands and gives it back, "YOU FIXED IT.", hug, heart. FOLLOW: the gold glue tube on the floor pops its cap, a "+ FOLLOW" pill rises out, she taps it. ----------
         E("svg").children[1].style.display = "none";
         const SVG = E("svg");
         const defs = SVG.querySelector("defs");
@@ -134,7 +134,7 @@
         }
 
         // ---------- TOP: EXCUSES ----------
-        const T_SHRUG = 2.95, T_TURN_S = 4.3, T_WALK = 7.6, T_SIT = 8.1;
+        const T_SHRUG = 2.95, T_TURN_S = 4.3, T_WALK = 7.6, T_SIT = 8.1, T_LIFT = 8.9, T_READ = 9.6;
         const topW = (t) => 420 * sm3(t, 4.4, 7.6);
         const tH = mkFig(TOP, HIM, false, "tH"), tS = mkFig(TOP, HER, true, "tS");
         function topHim(t) {
@@ -147,6 +147,8 @@
           s.head = lerp(s.head, 14, sm3(t, 5.5, 6.5));
           const k = sm3(t, T_SIT, T_SIT + 0.7);
           if (k > 0) { const fs = base({ hx: x - 20, hy: FY - 44, torso: 30, head: 34, ax: x + 70, ay: FY, bx: x + 56, by: FY - 4 }); reach(fs, 1, [x + 64, FY - 70]); reach(fs, 1, [x + 50, FY - 64], "b"); s = mixPose(s, fs, k); }
+          // TWIST: picks up a shard and reads its back
+          const lf = sm3(t, T_LIFT, T_LIFT + 0.6); if (lf > 0) { reach(s, lf, [lerp(floorPos(2)[0], x + 110, lf), lerp(floorPos(2)[1] - 6, FY - 190, lf)]); s.head = lerp(s.head, 8, lf); s.torso -= 14 * lf; }
           return s;
         }
         function topHer(t) {
@@ -209,8 +211,12 @@
           if (tp > 0) reach(s, tp, [TUBE[0] + 40, PILLY + 26], "b");
           return s;
         }
-        const T_CTA = 9.6, T_TAP = 10.5, TUBE = [CX + 330, FY - 14], PILLY = FY - 300;
+        const T_CTA = 12.6, T_TAP = 13.4, TUBE = [CX + 330, FY - 14], PILLY = FY - 300;
         const bubs = Array.from({ length: 9 }, (_, i) => mkBub(i < 3 ? TOP.fx : BOT.fx));
+        const backLbl = svgEl("g", { opacity: 0 }, TOP.g);
+        svgEl("rect", { x: -150, y: -30, width: 300, height: 60, rx: 14, fill: "#fff4f6", stroke: "#ff3b5c", "stroke-width": 4 }, backLbl);
+        const blT = svgEl("text", { x: 0, y: 11, "font-family": "InterX, sans-serif", "font-weight": 900, "font-size": 30, fill: "#ff3b5c", "text-anchor": "middle" }, backLbl); blT.textContent = "OUR FIRST DATE ♥";
+        svgEl("path", { d: "M0 30 L0 58", stroke: "#ff3b5c", "stroke-width": 3, "stroke-dasharray": "4 4" }, backLbl);
         const heart = svgEl("path", { d: "M0 22 C-40 -6 -28 -40 0 -22 C28 -40 40 -6 0 22 Z", fill: "#ff3b5c", stroke: "#0b0f1a", "stroke-width": 5, opacity: 0 }, BOT.fx);
         const sparks = Array.from({ length: 14 }, () => svgEl("circle", { r: 5, fill: GOLD, opacity: 0 }, BOT.fx));
         const tube = svgEl("g", {}, BOT.fx);
@@ -229,7 +235,7 @@
         const LB1 = div(`left:${PXs + 34}px;top:${PY[0] + 24}px;font-size:24px;letter-spacing:0.3em;color:#8fb4ff`); LB1.textContent = "EXCUSES";
         const LB2 = div(`left:${PXs + 34}px;top:${PY[1] + 24}px;font-size:24px;letter-spacing:0.3em;color:#ffa54a`); LB2.textContent = "OWN IT";
         const MSG = div("left:0;width:1080px;top:1400px;text-align:center;font-size:40px;color:#fff;opacity:0"); MSG.textContent = "IT WAS NEVER ABOUT THE MUG.";
-        const ASK = div("left:0;width:1080px;top:1458px;text-align:center;font-size:30px;color:#ffa54a;opacity:0"); ASK.textContent = "EXCUSES OR SORRY? WHAT DO YOU GET?";
+        const ASK = div("left:0;width:1080px;top:1458px;text-align:center;font-size:30px;color:#ffa54a;opacity:0"); ASK.textContent = "DO YOU GET EXCUSES OR A SORRY?";
         const fade = div("left:0;top:0;width:1080px;height:1920px;background:#000;opacity:0", ""); fade.style.position = "absolute";
 
         function chipFx(list, t) { list.forEach((c, j) => { const q = clamp((t - T_BRK) / 0.6, 0, 1), a = -Math.PI * (0.1 + 0.8 * j / 9); c.setAttribute("opacity", q > 0 && q < 1 ? (1 - q).toFixed(3) : 0); c.setAttribute("cx", r1(IMP[0] + Math.cos(a) * 120 * q)); c.setAttribute("cy", r1(IMP[1] + 20 + Math.sin(a) * 110 * q + 160 * q * q)); }); }
@@ -246,6 +252,10 @@
           const ts = show(tS, livePose(topHer, t, 1.4), t > T_TURN_S + 0.16 ? 1 : -1, turnS(t, T_TURN_S));
           mugBreak(mT, t); chipFx(chips[0], t);
           if (t > T_BRK + 0.4) for (let i = 0; i < 5; i++) { const fp = floorPos(i); placeShard(mT, i, [fp[0] - topW(t) / 2 * (fp[0] < CX ? 1 : -1) * 0, fp[1]], FLOORP[i][2]); }
+          if (t > T_LIFT) { const h = th.hands[0], q = sm3(t, T_LIFT, T_LIFT + 0.6), fp = floorPos(2); placeShard(mT, 2, [lerp(fp[0], h[0] + 6, q), lerp(fp[1], h[1] - 14, q)], lerp(FLOORP[2][2], 0, q)); }
+          const rq = sm3(t, T_READ, T_READ + 0.35);
+          backLbl.setAttribute("opacity", rq.toFixed(3));
+          backLbl.setAttribute("transform", `translate(${r1(th.hands[0][0] + 20)} ${r1(th.hands[0][1] - 96)}) scale(${(0.6 + 0.4 * backOut(rq)).toFixed(3)})`);
           bub(bubs[0], "MY FAVORITE MUG!", ts.head[0] - 40, ts.head[1] - 86, t, T_A, 1.0);
           bub(bubs[1], "IT SLIPPED!", th.head[0] + 40, th.head[1] - 86, t, T_B, 1.0);
           bub(bubs[2], "IT'S JUST A MUG.", th.head[0] + 60, th.head[1] - 86, t, T_SHRUG + 0.05, 1.5);
@@ -289,8 +299,8 @@
           pill.setAttribute("opacity", dq.toFixed(3));
           pill.setAttribute("transform", `translate(${TUBE[0] + 40} ${r1(py + 4 * Math.sin(t * 3))}) scale(${((0.3 + 0.7 * dq) * (tapped ? 1 + 0.14 * Math.sin(Math.PI * clamp((t - T_TAP) / 0.3, 0, 1)) : 1)).toFixed(3)})`);
           pT.textContent = tapped ? "FOLLOWING ✓" : "+ FOLLOW"; pR.setAttribute("fill", tapped ? "#ff3b30" : "#fff"); pT.setAttribute("fill", tapped ? "#fff" : "#ff3b30");
-          MSG.style.opacity = sm3(t, 8.6, 9.0).toFixed(3); MSG.style.transform = `translateY(${r1(14 * (1 - sm3(t, 8.6, 9.0)))}px)`;
-          ASK.style.opacity = sm3(t, 11.2, 11.6).toFixed(3);
+          MSG.style.opacity = sm3(t, 10.4, 10.8).toFixed(3); MSG.style.transform = `translateY(${r1(14 * (1 - sm3(t, 10.4, 10.8)))}px)`;
+          ASK.style.opacity = sm3(t, 14.0, 14.4).toFixed(3);
           fade.style.opacity = sm3(t, DUR - 0.35, DUR - 0.02).toFixed(3);
         }
         window.__timelines = window.__timelines || {};

@@ -1,5 +1,5 @@
         //#include rig3
-        // ---------- "love is a couch. part 2" (sequel of hit 123, run 32, 13 s, 60 fps): same living room, one couch. BOTH MAKE ROOM: they sit close, he puts his arm around her, she leans in, heart. ONE TAKES IT ALL: from second 0 she drops her bag on his cushion, he moves over; she puts her feet up, he moves to the edge; she stretches out and pushes him off, he ends up on the floor. FOLLOW (≤1.5 s): a TV remote drops onto the top couch arm with a "+ FOLLOW" button, she taps it. ----------
+        // ---------- "love is a couch. part 2" (sequel of hit 123, run 32, rebuilt 2026-12-15b: 16 s + TWIST: he gets up off the floor and walks out, "UNTIL HE STOPPED.", she sits alone on the whole couch, 60 fps): same living room, one couch. BOTH MAKE ROOM: they sit close, he puts his arm around her, she leans in, heart. ONE TAKES IT ALL: from second 0 she drops her bag on his cushion, he moves over; she puts her feet up, he moves to the edge; she stretches out and pushes him off, he ends up on the floor. FOLLOW (≤1.5 s): a TV remote drops onto the top couch arm with a "+ FOLLOW" button, she taps it. ----------
         E("svg").children[1].style.display = "none";
         const SVG = E("svg");
         const PW = 1233, PY0 = 98, PY1 = 815, PK = 535 / 717, PX = 81;
@@ -43,7 +43,7 @@
         const bot = makePanel(1010, "B", "#6a5c5c");
 
         // ---------- beats ----------
-        const T_GLOW = 2.4, T_HEART = 2.8, T_H2 = 0.05, T_H3 = 0.8, T_TAG = 9.0, T_TAP = 10.0;
+        const T_GLOW = 2.4, T_HEART = 2.8, T_H2 = 0.05, T_H3 = 0.8, T_TAG = 12.4, T_TAP = 13.2, T_GETUP = 6.6, T_GO = 7.4, T_OUT = 9.6, T_STOP = 7.0, T_ALONE = 9.8;
         const M1 = [0.35, 1.0], M2 = [2.6, 3.3], FEET = [1.9, 2.5], PUSH = [4.6, 5.3], FALL = [5.3, 5.8], T_BAG = 0.0;
         const sitP = (x, f) => base({ hx: x, hy: SEAT - 8, torso: -4, head: 2, ax: x + 74 * f, ay: G, bx: x + 56 * f, by: G });
         // top
@@ -75,7 +75,9 @@
           const edge = sm3(t, M2[0], M2[1]); s.torso += 8 * edge;
           const fk = sm3(t, FALL[0], FALL[1]);
           if (fk > 0) { const fs = base({ hx: 960, hy: G - 44, torso: -26, head: 30, ax: 820, ay: G, bx: 840, by: G - 6 }); reach(fs, 1, [1010, G - 6]); reach(fs, 1, [930, G - 6], "b"); s = mixPose(s, fs, fk); }
-          s.head = lerp(s.head, 34, sm3(t, 6.4, 7.4));
+          s.head = lerp(s.head, 34, sm3(t, 6.0, 6.5) * (1 - sm3(t, T_GETUP, T_GETUP + 0.5)));
+          // TWIST: he gets up and walks out
+          if (t > T_GETUP) { const st = t < T_GO ? standOn(980, 1, G) : walk3(980, 1, walkD(t, T_GO, T_OUT, 300), G); st.head = 14; s = mixPose(s, st, sm3(t, T_GETUP, T_GETUP + 0.6)); }
           return s;
         }
         function botHer(t) {
@@ -87,8 +89,11 @@
             const ext = 120 * sm3(t, M2[0] - 0.4, M2[0]) + 130 * sm3(t, PUSH[0], PUSH[1]);
             const lp = base({ hx: 460, hy: SEAT - 14, torso: -62, head: 40, ax: 640 + ext, ay: SEAT - 20, bx: 620 + ext, by: SEAT - 6 });
             reach(lp, 1, [400, SEAT - 150]); reach(lp, 1, [430, SEAT - 160], "b");
-            s = mixPose(s, lp, lie);
+            s = mixPose(s, lp, lie * (1 - sm3(t, T_ALONE - 0.6, T_ALONE)));
           }
+          // alone: sits up, looks at the empty spot
+          const al = sm3(t, T_ALONE - 0.6, T_ALONE); if (al > 0) { s.head = lerp(s.head, -14, al); reach(s, al, [700, SEAT - 10], "b"); }
+          s.head = lerp(s.head, 22, sm3(t, T_ALONE + 1.0, T_ALONE + 1.8));
           return s;
         }
         const mkFig = (P2, col, id) => makeFig3(P2.figs, col, id);
@@ -120,8 +125,8 @@
         topL.style.textShadow = "0 0 12px rgba(255,255,255,0.35)";
         const typed = (seq, t, cps = 18) => { let cur = null; for (const s of seq) if (t >= s[0]) cur = s; if (!cur) return ["", null]; const n = Math.floor((t - cur[0]) * cps) + 1; return [cur[1].slice(0, n), cur[2] || null]; };
         const TOPSEQ = [[0, "ONE COUCH. TWO SPOTS."], [T_GLOW, "THEY SHARE IT", "#ff6a60"]];
-        const BOTSEQ = [[0, "SHE PUTS HER BAG ON HIS SPOT", "#ff3b30"], [0.6, "HE MOVES OVER"], [FEET[0], "SHE PUTS HER FEET UP", "#ff3b30"], [M2[0], "HE MOVES OVER AGAIN"], [PUSH[0], "SHE STRETCHES OUT", "#ff3b30"], [6.2, "NO ROOM LEFT FOR HIM", "#ff3b30"]];
-        E("head").style.top = "236px";
+        const BOTSEQ = [[0, "SHE PUTS HER BAG ON HIS SPOT", "#ff3b30"], [0.6, "HE MOVES OVER"], [FEET[0], "SHE PUTS HER FEET UP", "#ff3b30"], [M2[0], "HE MOVES OVER AGAIN"], [PUSH[0], "SHE STRETCHES OUT", "#ff3b30"], [6.2, "NO ROOM LEFT FOR HIM", "#ff3b30"], [T_STOP, "HE GETS UP"], [T_GO + 0.4, "AND LEAVES"], [T_ALONE, "SHE HAS THE WHOLE COUCH NOW", "#ff3b30"], [T_ALONE + 1.8, "AND NOBODY TO SHARE IT", "#ff3b30"]];
+        E("head").style.top = "200px";
         E("head").style.fontSize = "30px";
         E("head").style.letterSpacing = "0.16em";
         E("head").style.lineHeight = "1.6";
@@ -162,7 +167,7 @@
           const [ts, tc] = typed(TOPSEQ, t); topS.textContent = ts; topS.style.color = tc || "#c8c8c8";
           const [bs, bc] = typed(BOTSEQ, t); botS.textContent = bs; botS.style.color = bc || "#a8a8a8";
           const L2 = "HE KEPT MAKING ROOM.", L3 = "SHE KEPT TAKING MORE.";
-          E("head").innerHTML = `<div>LOVE IS A COUCH. PART 2</div><div>${L2.slice(0, Math.max(0, Math.floor((t - T_H2) * 30)))}&nbsp;</div><div style="color:#ff6a60">${L3.slice(0, Math.max(0, Math.floor((t - T_H3) * 30)))}&nbsp;</div>`;
+          E("head").innerHTML = `<div>LOVE IS A COUCH. PART 2</div><div>${L2.slice(0, Math.max(0, Math.floor((t - T_H2) * 30)))}&nbsp;</div><div style="color:#ff6a60">${L3.slice(0, Math.max(0, Math.floor((t - T_H3) * 30)))}&nbsp;</div><div style="color:#ffcf7a">${"UNTIL HE STOPPED.".slice(0, Math.max(0, Math.floor((t - T_STOP) * 30)))}&nbsp;</div>`;
           const TT = "#53 TOMORROW";
           tom.textContent = TT.slice(0, Math.max(0, Math.floor((t - T_TAP - 0.4) * 28)));
           fade.style.opacity = win(t, DUR - 0.3, DUR - 0.02).toFixed(3);

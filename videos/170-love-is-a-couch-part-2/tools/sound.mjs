@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const SR = 48000, DUR = 13, N = SR * DUR;
+const SR = 48000, DUR = 16, N = SR * DUR;
 const L = new Float32Array(N), R = new Float32Array(N);
 let seed = 71;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
@@ -89,7 +89,7 @@ function bed(chords, tq = 10.6, drone = 55) {
 const typing = (t0, n, cps = 26) => { for (let c = 0; c < n; c++) noise(t0 + c / cps, 0.012, 0.05, 0, 0.9, (p) => Math.exp(-p * 5)); };
 
 // ---- "love is a couch. part 2": quiet room tone + clock tick; top: cushion creak, warm chord + bells at the heart; bottom: bag thump on frame 1, cushion squeaks each time he moves over, her feet thump onto the seat, the shove + his fall thump on the floor, low drone; typing; FOLLOW: remote drop clack + tap + bells ----
-const FEET = 1.9, M = [0.35, 2.6], PUSH = 4.6, FALL = 5.3, T_GLOW = 2.4, T_HEART = 2.8, T_H2 = 0.05, T_H3 = 0.8, T_TAG = 9.0, T_TAP = 10.0;
+const FEET = 1.9, M = [0.35, 2.6], PUSH = 4.6, FALL = 5.3, T_GLOW = 2.4, T_HEART = 2.8, T_H2 = 0.05, T_H3 = 0.8, T_TAG = 12.4, T_TAP = 13.2;
 { let lp = 0; for (let i = 0; i < N; i++) { const t = i / SR; lp += (rnd() * 0.5 - lp) * 0.002; add(i, lp * 0.06 * Math.min(1, t / 0.3) * (1 - smooth(t, DUR - 0.8, DUR)), 0); } }
 for (let t = 0.5; t < 12.5; t += 1.0) tone(t, 2400, 0.03, 0.006, 0.4, 0.001, 80);
 thump(0.3, 0.07, 90, -0.2); noise(0.3, 0.12, 0.03, -0.2, 0.3, (p) => Math.exp(-p * 6));
@@ -105,6 +105,13 @@ typing(T_H2, 20, 30); typing(T_H3, 21, 30);
 thump(T_TAG + 0.4, 0.05, 140, -0.4); click(T_TAG + 0.4, 0.05, -0.4);
 click(T_TAP, 0.06, -0.3);
 [[0.1, 84], [0.17, 88], [0.24, 91]].forEach(([d, m]) => bell(T_TAP + d, m, 0.024, -0.3, 1.4));
+
+// twist: he gets up, steps out, door; her lonely sigh tone
+noise(6.6, 0.4, 0.02, 0.3, 0.2, (p) => Math.sin(Math.PI * p));
+for (let t = 7.6; t < 9.4; t += 0.42) step(t, 0.016, 0.6);
+thump(9.6, 0.05, 70, 0.8); wood(9.62, 0.03, 0.8);
+tone(7.0, 330, 0.5, 0.012, 0, 0.05, 6);
+[[9.9, 57], [10.1, 55], [10.3, 52]].forEach(([t, m]) => bell(t, m, 0.016, 0, 2.6));
 
 // ---- light reverb ----
 function reverb(buf, delays, fb, mix) {
