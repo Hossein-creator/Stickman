@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const SR = 48000, DUR = 13, N = SR * DUR;
+const SR = 48000, DUR = 16, N = SR * DUR;
 const L = new Float32Array(N), R = new Float32Array(N);
 let seed = 71;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
@@ -99,10 +99,13 @@ noise(3.1, 0.15, 0.04, 0.3, 0.5, (p) => Math.exp(-p * 6));
 sweep(5.9, 0.5, 0.06, -0.3, 0.6, 0.1); tone(6.0, 420, 0.12, 0.024, -0.3, 0.002, 12); tone(6.18, 330, 0.24, 0.022, -0.3, 0.002, 10);
 freeze(7.7, 0.2);
 tone(7.95, 640, 0.12, 0.024, 0.3, 0.002, 14); tone(8.1, 560, 0.2, 0.022, 0.3, 0.002, 12);
-{ const s0 = Math.floor(9.0 * SR), n = Math.floor(2.8 * SR); for (let i = 0; i < n; i++) { const tt = i / SR, e = Math.min(1, tt / 0.6) * Math.min(1, (n / SR - tt) / 1.0); add(s0 + i, (Math.sin(2 * Math.PI * 49 * tt) + 0.3 * Math.sin(2 * Math.PI * 98 * tt)) * 0.03 * e, 0); } }
-[9.7, 9.85, 10.0].forEach((t) => tone(t, 1300, 0.08, 0.012, 0, 0.001, 30));
-click(10.5, 0.06, 0.1); tone(10.5, 1500, 0.08, 0.02, 0.1, 0.001, 30);
-[[0.1, 84], [0.17, 88], [0.24, 91]].forEach(([d, m]) => bell(10.5 + d, m, 0.024, 0.1, 1.4));
+{ const s0 = Math.floor(9.0 * SR), n = Math.floor(3.6 * SR); for (let i = 0; i < n; i++) { const tt = i / SR, e = Math.min(1, tt / 0.6) * Math.min(1, (n / SR - tt) / 1.0); add(s0 + i, (Math.sin(2 * Math.PI * 49 * tt) + 0.3 * Math.sin(2 * Math.PI * 98 * tt)) * 0.03 * e, 0); } }
+tone(9.65, 700, 0.12, 0.024, 0.3, 0.002, 14); tone(9.82, 520, 0.24, 0.022, 0.3, 0.002, 10);
+for (let t = 10.7; t < 12.4; t += 0.42) step(t, 0.016, -0.5);
+thump(12.5, 0.05, 70, -0.7); wood(12.52, 0.03, -0.7);
+[12.6, 12.75, 12.9].forEach((t) => tone(t, 1300, 0.08, 0.012, 0, 0.001, 30));
+click(13.4, 0.06, 0.1); tone(13.4, 1500, 0.08, 0.02, 0.1, 0.001, 30);
+[[0.1, 84], [0.17, 88], [0.24, 91]].forEach(([d, m]) => bell(13.4 + d, m, 0.024, 0.1, 1.4));
 
 // ---- light reverb ----
 function reverb(buf, delays, fb, mix) {

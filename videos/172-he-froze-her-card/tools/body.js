@@ -1,5 +1,5 @@
         //#include rig3
-        // ---------- "he froze her card" (viral remake, run 32, Ngozi Drama 2.1M "My Billionaire Husband Froze My Card, He Didn't Know Everything Was Mine" https://youtube.com/watch?v=Cn_J_SHyEnI, imbalance shape, 13 s, 60 fps): kitchen island at night. Frame 1: he slams her card on the counter and it freezes into an ice block, "I FROZE YOUR CARD." / "MY HOUSE. MY MONEY.". She smiles, opens a folder: "HOUSE - OWNER: HER ✓", "COMPANY - CEO: HER ✓". "WAIT... WHAT?". She takes his card and freezes it: "NOW YOURS IS FROZEN." He slumps. FOLLOW: her ice block melts and the card underneath reads "+ FOLLOW", she taps it. ----------
+        // ---------- "he froze her card" (viral remake, run 32, rebuilt 2026-12-15b: 16 s, extra twist "THE DOOR IS THAT WAY." + he walks out, Ngozi Drama 2.1M "My Billionaire Husband Froze My Card, He Didn't Know Everything Was Mine" https://youtube.com/watch?v=Cn_J_SHyEnI, imbalance shape, 13 s, 60 fps): kitchen island at night. Frame 1: he slams her card on the counter and it freezes into an ice block, "I FROZE YOUR CARD." / "MY HOUSE. MY MONEY.". She smiles, opens a folder: "HOUSE - OWNER: HER ✓", "COMPANY - CEO: HER ✓". "WAIT... WHAT?". She takes his card and freezes it: "NOW YOURS IS FROZEN." He slumps. FOLLOW: her ice block melts and the card underneath reads "+ FOLLOW", she taps it. ----------
         E("svg").children[1].style.display = "none";
         const SVG = E("svg");
         const defs = SVG.querySelector("defs");
@@ -53,7 +53,7 @@
         const XH = 420, XS = 840;
 
         // ---------- beats ----------
-        const T_SLAM = 0.25, T_SAY1 = 0.3, T_SAY2 = 1.75, T_FOLD = 3.1, T_P1 = 3.5, T_P2 = 4.7, T_WHAT = 5.9, T_HIS = 7.1, T_FRZ2 = 7.7, T_SAY3 = 7.9, T_SLUMP = 9.0, T_CTA = 9.7, T_TAP = 10.5;
+        const T_SLAM = 0.25, T_SAY1 = 0.3, T_SAY2 = 1.75, T_FOLD = 3.1, T_P1 = 3.5, T_P2 = 4.7, T_WHAT = 5.9, T_HIS = 7.1, T_FRZ2 = 7.7, T_SAY3 = 7.9, T_SLUMP = 9.0, T_DOOR = 9.6, T_LEAVE = 10.6, T_GONE = 12.4, T_CTA = 12.6, T_TAP = 13.4;
         const CARD1 = [540, TY - 22], CARD2 = [760, TY - 22], CTAP = [640, TY - 190];
         function him(t) {
           let s = standOn(XH, 1, FY);
@@ -71,7 +71,9 @@
           if (ww > 0) { reach(s, ww, [XH + 30, FY - 400]); reach(s, ww, [XH - 20, FY - 400], "b"); s.torso -= 10 * ww; }
           // his card in his hand, she takes it
           const hc = hold3(t, T_HIS - 0.3, T_HIS + 0.4, 0.2); if (hc > 0) reach(s, hc, [CARD2[0] - 120, TY - 60]);
-          const sk = sm3(t, T_SLUMP, T_SLUMP + 0.8); s.head = lerp(s.head, 34, sk); s.torso += 16 * sk; s.hy += 10 * sk;
+          const sk = sm3(t, T_SLUMP, T_SLUMP + 0.8) * (1 - 0.5 * sm3(t, T_LEAVE - 0.3, T_LEAVE)); s.head = lerp(s.head, 34, sk); s.torso += 16 * sk; s.hy += 10 * sk;
+          // TWIST 2: she shows him the door, he walks out
+          if (t > T_LEAVE - 0.3) { const w = walk3(XH, -1, walkD(t, T_LEAVE, T_GONE + 0.6, 320), FY); w.head = 26; w.torso += 8; s = mixPose(s, w, sm3(t, T_LEAVE - 0.3, T_LEAVE + 0.2)); }
           return s;
         }
         function her(t) {
@@ -86,6 +88,8 @@
           // takes his card, freezes it
           const tk = hold3(t, T_HIS, T_FRZ2 + 0.3, 0.25); if (tk > 0) reach(s, tk, [lerp(CARD2[0] - 110, CARD2[0] + 10, sm3(t, T_HIS + 0.2, T_FRZ2 - 0.1)), lerp(TY - 60, TY - 30, sm3(t, T_HIS + 0.2, T_FRZ2 - 0.1))]);
           s.head = lerp(s.head, -10, hold3(t, T_SAY3, T_SLUMP + 0.5, 0.3));
+          // points at the door
+          const pt = hold3(t, T_DOOR, T_LEAVE + 1.4, 0.3); if (pt > 0) { reach(s, pt, [XS - 330, FY - 360]); s.head = lerp(s.head, -6, pt); }
           // CTA tap
           const tp = hold3(t, T_TAP - 0.35, T_TAP + 0.45, 0.25); if (tp > 0) reach(s, tp, [CTAP[0] + 40, CTAP[1] + 10]);
           return s;
@@ -123,7 +127,7 @@
         const div = (css, cls = "bold") => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; E("stage").appendChild(d); return d; };
         const T1 = div("left:0;width:1080px;top:300px;text-align:center;font-size:74px;color:#fff;letter-spacing:-0.01em"); T1.textContent = "HE FROZE HER CARD.";
         const T2 = div("left:0;width:1080px;top:392px;text-align:center;font-size:74px;color:#ff7eb6;letter-spacing:-0.01em;text-shadow:0 0 26px rgba(255,126,182,0.5);opacity:0"); T2.textContent = "IT WAS ALL HERS.";
-        const ASK = div("left:0;width:1080px;top:1300px;text-align:center;font-size:36px;color:#9fd8ff;opacity:0"); ASK.textContent = "WAS SHE TOO HARSH? YES OR NO?";
+        const ASK = div("left:0;width:1080px;top:1300px;text-align:center;font-size:36px;color:#9fd8ff;opacity:0"); ASK.textContent = "TOO HARSH OR DID HE DESERVE IT?";
         const fade = div("left:0;top:0;width:1080px;height:1920px;background:#000;opacity:0", ""); fade.style.position = "absolute";
 
         function freezeFx(arr, c, t, t0) { arr.forEach((f, j) => { const q = clamp((t - t0) / 0.7, 0, 1), a = (j / 12) * Math.PI * 2; f.setAttribute("opacity", q > 0 && q < 1 ? (1 - q).toFixed(3) : 0); f.setAttribute("transform", `translate(${r1(c[0] + Math.cos(a) * 130 * q)} ${r1(c[1] + Math.sin(a) * 80 * q)}) rotate(${r1(90 * q)})`); }); }
@@ -135,7 +139,7 @@
 
         function render(t) {
           const hp = livePose(him, t, 0.4), sp = livePose(her, t, 1.4);
-          const qh = drawFig(pH, hp, 1);
+          const qh = drawFig(pH, hp, t > T_LEAVE ? -1 : 1);
           const qs = drawFig(pS, sp, -1);
           bun.setAttribute("cx", r1(qs.head[0] + 24)); bun.setAttribute("cy", r1(qs.head[1] - 18));
           // her card: slammed on frame 1, freezes
@@ -163,14 +167,15 @@
           const a1 = hold3(t, T_P1, T_WHAT, 0.3), a2 = hold3(t, T_P2, T_WHAT, 0.3);
           pap1.setAttribute("opacity", a1.toFixed(3)); pap1.setAttribute("transform", `translate(${r1(lerp(700, PAP1[0], sm3(t, T_P1, T_P1 + 0.45)))} ${r1(lerp(TY - 30, PAP1[1], sm3(t, T_P1, T_P1 + 0.45)))}) rotate(${r1(-4 * sm3(t, T_P1, T_P1 + 0.45))}) scale(${(0.4 + 0.6 * sm3(t, T_P1, T_P1 + 0.45)).toFixed(3)})`);
           pap2.setAttribute("opacity", a2.toFixed(3)); pap2.setAttribute("transform", `translate(${r1(lerp(700, PAP2[0], sm3(t, T_P2, T_P2 + 0.45)))} ${r1(lerp(TY - 30, PAP2[1], sm3(t, T_P2, T_P2 + 0.45)))}) rotate(${r1(4 * sm3(t, T_P2, T_P2 + 0.45))}) scale(${(0.4 + 0.6 * sm3(t, T_P2, T_P2 + 0.45)).toFixed(3)})`);
-          sweat.forEach((d, j) => { const q = ((t - T_WHAT) * 1.3 + j / 3) % 1; const on = hold3(t, T_WHAT, T_SLUMP + 2, 0.2); d.setAttribute("opacity", (on * (1 - q)).toFixed(3)); d.setAttribute("transform", `translate(${r1(qh.head[0] + 40 + 10 * j)} ${r1(qh.head[1] - 20 + 50 * q)})`); });
+          sweat.forEach((d, j) => { const q = ((t - T_WHAT) * 1.3 + j / 3) % 1; const on = hold3(t, T_WHAT, T_LEAVE, 0.2); d.setAttribute("opacity", (on * (1 - q)).toFixed(3)); d.setAttribute("transform", `translate(${r1(qh.head[0] + 40 + 10 * j)} ${r1(qh.head[1] - 20 + 50 * q)})`); });
           bub(bubs[0], "I FROZE YOUR CARD.", qh.head[0] + 120, qh.head[1] - 90, t, T_SAY1, 1.35);
           bub(bubs[1], "MY HOUSE. MY MONEY.", qh.head[0] + 140, qh.head[1] - 90, t, T_SAY2, 1.3);
           bub(bubs[2], "WAIT... WHAT?", qh.head[0] + 60, qh.head[1] - 90, t, T_WHAT, 1.2);
           bub(bubs[3], "NOW YOURS IS FROZEN.", qs.head[0] - 160, qs.head[1] - 90, t, T_SAY3, 1.5);
+          bub(bubs[4], "THE DOOR IS THAT WAY.", qs.head[0] - 200, qs.head[1] - 90, t, T_DOOR, 1.6);
           dark.setAttribute("opacity", (0.3 * sm3(t, T_SLUMP, T_SLUMP + 1.2)).toFixed(3));
           T2.style.opacity = sm3(t, T_P1, T_P1 + 0.4).toFixed(3);
-          ASK.style.opacity = sm3(t, 11.0, 11.4).toFixed(3);
+          ASK.style.opacity = sm3(t, 14.0, 14.4).toFixed(3);
           fade.style.opacity = sm3(t, DUR - 0.35, DUR - 0.02).toFixed(3);
         }
         window.__timelines = window.__timelines || {};
